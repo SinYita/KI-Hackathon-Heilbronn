@@ -1,0 +1,3221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planbar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E4B6E'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia' font-size='16'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Palette aligned with aim-akademie.org brand tokens */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ink: { DEFAULT: '#0E4B6E', soft: '#4A6F86', muted: '#7A94A6', faint: '#B0C0CB' },
+            paper: { DEFAULT: '#F5F7F9', 2: '#EAEEF2', 3: '#D5DCE3', 4: '#BFC9D3' },
+            pine: { DEFAULT: '#0E4B6E', 2: '#134C6E', 3: '#2A6A8E', 4: '#E8F1F6' },
+            clay: { DEFAULT: '#E76F51', 2: '#FDEEE9', 3: '#C45A40' },
+            gold: { DEFAULT: '#E9C46A', 2: '#FBF6E8', 3: '#B8923A' },
+            moss: { DEFAULT: '#5CB85C', 2: '#EAF7EA' },
+            cyan: { DEFAULT: '#25B8CD', 2: '#E5F7FA' },
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(14,75,110,.06), 0 8px 24px rgba(14,75,110,.06)',
+            pop: '0 10px 40px rgba(14,75,110,.16)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    html, body { background: #F5F7F9; color: #0E4B6E; }
+    body { font-family: "Noto Sans", ui-sans-serif, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    .serif { font-family: "Noto Serif", Georgia, serif; }
+    ::selection { background: #C5DCE8; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: #BFC9D3; border-radius: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: 52px repeat(7, minmax(0, 1fr));
+    }
+    .holiday-col {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E3E9EF,
+        #E3E9EF 7px,
+        #EEF2F6 7px,
+        #EEF2F6 14px
+      );
+    }
+    .cal-body {
+      display: grid;
+      grid-template-columns: 52px repeat(7, minmax(0, 1fr));
+      position: relative;
+    }
+    .cal-time-rail {
+      border-right: 1px solid #D5DCE3;
+      background: #fff;
+    }
+    .cal-time-label {
+      height: 28px;
+      font-size: 10px;
+      color: #7A94A6;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 4px 0 0;
+      text-align: right;
+      box-sizing: border-box;
+      border-top: 1px solid #EAEEF2;
+    }
+    .cal-time-label:first-child { border-top: none; }
+    .cal-day-col {
+      position: relative;
+      border-left: 1px solid #D5DCE3;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 27px,
+        #EAEEF2 27px,
+        #EAEEF2 28px
+      );
+    }
+    .cal-day-col.holiday-col {
+      background-image:
+        repeating-linear-gradient(-45deg, #E3E9EF, #E3E9EF 7px, #EEF2F6 7px, #EEF2F6 14px),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(213,220,227,.7) 27px, rgba(213,220,227,.7) 28px);
+    }
+    .cal-event {
+      position: absolute;
+      z-index: 2;
+      border-left: 3px solid var(--lang, #0E4B6E);
+      background: #FFFFFF;
+      border: 1px solid #D5DCE3;
+      border-left-width: 3px;
+      border-radius: 6px;
+      padding: 4px 6px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 1px 2px rgba(14,75,110,.06);
+      transition: box-shadow .12s ease, transform .12s ease;
+    }
+    .cal-event:hover { z-index: 5; box-shadow: 0 6px 16px rgba(14,75,110,.14); transform: translateY(-1px); }
+    .cal-event.is-on { background: #E8F1F6; border-color: #0E4B6E; }
+    .cal-event.is-dim { opacity: .4; }
+    .cal-event .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cal-hover-tip {
+      position: fixed;
+      z-index: 80;
+      min-width: 200px;
+      max-width: 300px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0E4B6E;
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(14,75,110,.28);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity .12s ease, transform .12s ease;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .cal-hover-tip.is-on { opacity: 1; transform: none; }
+    .cal-hover-tip .tip-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+    .cal-hover-tip .tip-meta { color: rgba(255,255,255,.82); margin-top: 2px; }
+    .cal-hover-tip .tip-tags { margin-bottom: 6px; }
+    .slot-card {
+      border-left: 3px solid var(--lang, #0E4B6E);
+      background: #FFFFFF;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .slot-card:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(14,75,110,.12); }
+    .quota-track { background: #D5DCE3; height: 8px; border-radius: 99px; overflow: hidden; position: relative; }
+    .quota-fill { height: 100%; border-radius: 99px; transition: width .4s ease; }
+    .quota-stack { display: flex; height: 100%; width: 100%; }
+    .quota-stack > div { height: 100%; flex-shrink: 0; }
+    .toast-enter { animation: toastIn .28s ease; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    .ai-panel { box-shadow: 0 16px 50px rgba(14,75,110,.22); }
+    .tab-active { color: #FFFFFF; box-shadow: inset 0 -2px 0 #E76F51; }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid #25B8CD;
+      outline-offset: 2px;
+    }
+    .chip { font-size: 11px; letter-spacing: .02em; font-weight: 600; }
+    .sem-tag {
+      display: inline-flex; align-items: center; font-size: 10px; font-weight: 700;
+      letter-spacing: .04em; padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .sem-tag.wise-2627 { background: #E8F1F6; color: #0E4B6E; }
+    .sem-tag.sose-27 { background: #EAF7EA; color: #3A7A3A; }
+    .sem-tag.wise-2728 { background: #FBF6E8; color: #8A6A20; }
+    .mono-num { font-variant-numeric: tabular-nums; }
+    .surface { background: #FFFFFF; }
+    .chat-scroll { scrollbar-gutter: stable; }
+    .msg-user { background: #0E4B6E; color: #fff; border-radius: 16px 16px 4px 16px; }
+    .msg-bot { background: #FFFFFF; border: 1px solid #D5DCE3; border-radius: 16px 16px 16px 4px; }
+    .flow-rail { display: flex; align-items: flex-start; gap: 0; overflow-x: auto; padding: 4px 0; }
+    .flow-node { display: flex; flex-direction: column; align-items: center; min-width: 88px; flex-shrink: 0; }
+    .flow-node.person { min-width: 108px; }
+    .flow-dot {
+      width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; border: 2px solid #D5DCE3; background: #fff; color: #7A94A6;
+    }
+    .flow-dot.done { background: #0E4B6E; border-color: #0E4B6E; color: #fff; }
+    .flow-dot.current { background: #fff; border-color: #E76F51; color: #E76F51; box-shadow: 0 0 0 3px rgba(231,111,81,.18); }
+    .flow-dot.fail { background: #FDEEE9; border-color: #E76F51; color: #C45A40; }
+    .flow-dot.avatar-wrap { padding: 0; overflow: hidden; border-width: 2px; background: transparent; }
+    .flow-dot.avatar-wrap.done, .flow-dot.avatar-wrap.current { border-color: #0E4B6E; }
+    .flow-dot.avatar-wrap.fail { border-color: #E76F51; }
+    .flow-dot.avatar-wrap.current { box-shadow: 0 0 0 3px rgba(231,111,81,.18); border-color: #E76F51; }
+    .flow-label { margin-top: 6px; font-size: 11px; font-weight: 600; color: #7A94A6; text-align: center; line-height: 1.2; max-width: 108px; }
+    .flow-node.done .flow-label, .flow-node.current .flow-label { color: #0E4B6E; }
+    .flow-node.fail .flow-label { color: #C45A40; }
+    .flow-conn { flex: 1; min-width: 24px; height: 2px; margin-top: 13px; background: #D5DCE3; }
+    .flow-conn.done { background: #0E4B6E; }
+    .flow-conn.fail { background: #E76F51; }
+    .slot-pick {
+      cursor: pointer; user-select: none; width: 100%; text-align: left;
+      border-radius: 6px; padding: 6px; margin-bottom: 4px; border: 1px solid #D5DCE3;
+      border-left: 3px solid var(--lang, #0E4B6E); background: #fff;
+      transition: background .12s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+    .slot-pick:hover { box-shadow: 0 4px 12px rgba(14,75,110,.1); }
+    .slot-pick.is-on { background: #E8F1F6; border-color: #0E4B6E; box-shadow: inset 0 0 0 1px #0E4B6E; }
+    .slot-pick.is-dim { opacity: .45; }
+    .cal-cell-pick { min-height: 64px; padding: 4px; border-left: 1px solid #D5DCE3; border-top: 1px solid #D5DCE3; background: #fff; }
+    .cal-cell-pick.drag-hover { background: #FDEEE9; }
+    .cal-selecting { cursor: crosshair; user-select: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-ink antialiased">
+  <div id="app"></div>
+  <script>
+(function () {
+  'use strict';
+
+  const TODAY = '2027-03-08';
+  const YEAR = 2027;
+  const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  const LANGS = ['German', 'English'];
+  const PREF_DAYS = [1, 2, 3, 4, 5, 6];
+  const LANG_DE = { German: 'Deutsch', English: 'English', French: 'Français', Spanish: 'Español', Italian: 'Italiano', Arabic: 'Arabisch' };
+  const LANG_COLOR = { German: '#0E4B6E', English: '#25B8CD', French: '#319FC0', Spanish: '#E76F51', Italian: '#F4A261', Arabic: '#5CB85C' };
+  const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const WEEKDAYS_DE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const TIMES = ["08:30-11:45", "08:30-12:45", "08:45-12:00", "09:00-11:15", "09:00-12:30", "09:00-13:15", "09:30-12:45", "10:00-13:15", "11:15-14:30", "12:30-15:45", "12:45-16:00", "13:00-17:00", "13:15-16:30", "13:30-16:45", "13:45-17:00", "14:00-17:00", "14:00-17:15", "14:00-16:30", "15:00-18:15", "15:15-16:45", "17:15-20:30"];
+  const ROOMS = ['R 1.01', 'R 1.12', 'R 2.04', 'R 2.14', 'R 3.08', 'Medienraum', 'Aula', 'PC-Raum'];
+  const REASONS = ['Illness', 'Special leave', 'Unplanned absence', 'Other'];
+
+  const PUBLIC_HOLIDAYS = {
+    '2027-01-01': "Neujahr (New Year's Day)",
+    '2027-01-06': 'Heilige Drei Könige (Epiphany)',
+    '2027-03-26': 'Karfreitag (Good Friday)',
+    '2027-03-29': 'Ostermontag (Easter Monday)',
+    '2027-05-01': 'Tag der Arbeit (Labour Day)',
+    '2027-05-06': 'Christi Himmelfahrt (Ascension)',
+    '2027-05-17': 'Pfingstmontag (Whit Monday)',
+    '2027-05-27': 'Fronleichnam (Corpus Christi)',
+    '2027-10-03': 'Tag der Deutschen Einheit (German Unity Day)',
+    '2027-11-01': 'Allerheiligen (All Saints)',
+    '2027-12-25': '1. Weihnachtstag (Christmas Day)',
+    '2027-12-26': '2. Weihnachtstag (Boxing Day)'
+  };
+
+  /* Sample Baden-Württemberg school holidays 2027 - labelled as sample in the UI */
+  const SCHOOL_BREAKS = [
+    { from: '2026-12-23', to: '2027-01-09', name: 'Weihnachtsferien (Christmas break)' },
+    { from: '2027-02-15', to: '2027-02-19', name: 'Faschingsferien (Winter break)' },
+    { from: '2027-03-27', to: '2027-04-10', name: 'Osterferien (Easter break)' },
+    { from: '2027-05-25', to: '2027-06-05', name: 'Pfingstferien (Pentecost break)' },
+    { from: '2027-07-29', to: '2027-09-11', name: 'Sommerferien (Summer break)' },
+    { from: '2027-10-25', to: '2027-10-30', name: 'Herbstferien (Autumn break)' },
+    { from: '2027-12-23', to: '2028-01-08', name: 'Weihnachtsferien (Christmas break)' }
+  ];
+
+  const TEACHER_COLORS = ['#0E4B6E', '#25B8CD', '#319FC0', '#E76F51', '#F4A261', '#5CB85C', '#134C6E', '#E9C46A', '#2A6A8E', '#C45A40'];
+  const SEMESTERS = [
+    { id: "wise-2627", label: "26W-27S" },
+    { id: "sose-27", label: "27S-27W" },
+    { id: "wise-2728", label: "27W-28S" }
+  ];
+
+  const TEACHER_SEED = [
+    { id: "t1", firstName: "Lena", lastName: "Hoffmann", languages: ["German", "English"], maxLevel: "C1", quota: 754, color: "#0E4B6E", preferredDays: [1, 2, 3, 4, 5] },
+    { id: "t2", firstName: "Markus", lastName: "Weber", languages: ["German"], maxLevel: "B1", quota: 244, color: "#25B8CD", preferredDays: [1, 3, 5] },
+    { id: "t3", firstName: "Anna", lastName: "Schneider", languages: ["German"], maxLevel: "C1", quota: 303, color: "#319FC0", preferredDays: [1, 2, 3, 4, 5] },
+    { id: "t4", firstName: "Jonas", lastName: "Becker", languages: ["German", "English"], maxLevel: "C1", quota: 1002, color: "#E76F51", preferredDays: [1, 2, 3, 4, 5, 6] },
+    { id: "t5", firstName: "Sofia", lastName: "Wagner", languages: ["German", "English"], maxLevel: "B1", quota: 1002, color: "#F4A261", preferredDays: [1, 2, 3, 4, 5] },
+    { id: "t6", firstName: "Tim", lastName: "Fischer", languages: ["German", "English"], maxLevel: "B2", quota: 808, color: "#5CB85C", preferredDays: [2, 4, 6] },
+    { id: "t7", firstName: "Clara", lastName: "Meyer", languages: ["German"], maxLevel: "C1", quota: 879, color: "#134C6E", preferredDays: [1, 2, 3, 4, 5] },
+  ];
+
+  const COURSE_DEFS = [
+    { id: "c01", name: "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte", language: "German", level: "C1", weekday: 1, weekdays: [1], time: "09:00-13:15", start: "2026-09-21", end: "2027-01-29", units: 6, room: "R 1.01", teacherId: "t1", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 30, ue2028: 0 },
+    { id: "c02", name: "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)", language: "German", level: "B2", weekday: 3, weekdays: [3], time: "14:00-17:00", start: "2026-10-07", end: "2027-02-03", units: 4, room: "R 1.12", teacherId: "t1", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 16, ue2028: 0 },
+    { id: "c03", name: "C1.2 für NSST (Mo/Mi) - ONLINE", language: "German", level: "C1", weekday: 1, weekdays: [1,3], time: "17:15-20:30", start: "2027-01-25", end: "2027-03-22", units: 4, room: "R 2.04", teacherId: "t1", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 68, ue2028: 0 },
+    { id: "c04", name: "Deutsch A2-Intensiv in den Semesterferien", language: "German", level: "A2", weekday: 1, weekdays: [1,2,3,4,5], time: "09:00-13:15", start: "2027-02-08", end: "2027-03-05", units: 6, room: "R 2.14", teacherId: "t1", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 100, ue2028: 0 },
+    { id: "c05", name: "Fachsprache und Sprachpraxis für zugewanderte Lehrkräfte (Fr)", language: "German", level: "B1", weekday: 5, weekdays: [5], time: "09:00-13:15", start: "2027-03-12", end: "2027-07-23", units: 6, room: "R 3.08", teacherId: "t1", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 75, ue2028: 0 },
+    { id: "c06", name: "Deutsch B1 für Studierende (Mo/Mi)", language: "German", level: "B1", weekday: 1, weekdays: [1,3], time: "08:30-11:45", start: "2027-03-15", end: "2027-07-14", units: 4, room: "Medienraum", teacherId: "t1", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c07", name: "English for Academic Purposes (B2+) (Mo/Mi)", language: "English", level: "B2", weekday: 1, weekdays: [1,3], time: "17:15-20:30", start: "2027-04-26", end: "2027-06-23", units: 4, room: "Aula", teacherId: "t1", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 56, ue2028: 0 },
+    { id: "c08", name: "Communication in English B2/C1 (Fr)", language: "English", level: "C1", weekday: 5, weekdays: [5], time: "14:00-17:15", start: "2027-04-16", end: "2027-06-18", units: 4, room: "PC-Raum", teacherId: "t1", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 28, ue2028: 0 },
+    { id: "c09", name: "Grammatik kompakt C1 (Di)", language: "German", level: "C1", weekday: 2, weekdays: [2], time: "09:00-11:15", start: "2027-04-05", end: "2027-06-21", units: 3, room: "R 1.01", teacherId: "t1", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 30, ue2028: 0 },
+    { id: "c10", name: "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte (Do/Fr)", language: "German", level: "C1", weekday: 4, weekdays: [4,5], time: "09:00-13:15", start: "2027-09-20", end: "2028-01-28", units: 6, room: "R 1.12", teacherId: "t1", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 120, ue2028: 30 },
+    { id: "c11", name: "English for Academic Purposes (B2+) (Mo/Mi)", language: "English", level: "B2", weekday: 1, weekdays: [1,3], time: "17:15-20:30", start: "2027-10-25", end: "2027-12-15", units: 4, room: "R 2.04", teacherId: "t1", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 56, ue2028: 0 },
+    { id: "c12", name: "Communication in English B2/C1 (Fr)", language: "English", level: "C1", weekday: 5, weekdays: [5], time: "14:00-17:15", start: "2027-10-29", end: "2027-12-17", units: 4, room: "R 2.14", teacherId: "t1", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 28, ue2028: 0 },
+    { id: "c13", name: "Grammatik kompakt C1 (Mo)", language: "German", level: "C1", weekday: 1, weekdays: [1], time: "08:30-11:45", start: "2027-11-08", end: "2027-12-13", units: 4, room: "R 3.08", teacherId: "t1", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 24, ue2028: 0 },
+    { id: "c14", name: "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)", language: "German", level: "B2", weekday: 3, weekdays: [3], time: "14:00-17:00", start: "2027-10-06", end: "2028-02-02", units: 4, room: "Medienraum", teacherId: "t1", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 40, ue2028: 16 },
+    { id: "c15", name: "Deutsch B1 für Auszubildende und Studierende", language: "German", level: "B1", weekday: 3, weekdays: [3], time: "17:15-20:30", start: "2026-10-14", end: "2027-02-22", units: 4, room: "Aula", teacherId: "t2", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 52, ue2028: 0 },
+    { id: "c16", name: "Deutsch B1 für Auszubildende und Studierende", language: "German", level: "B1", weekday: 1, weekdays: [1], time: "17:15-20:30", start: "2027-03-15", end: "2027-07-14", units: 4, room: "PC-Raum", teacherId: "t2", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c17", name: "Deutsch B1 für Auszubildende und Studierende", language: "German", level: "B1", weekday: 1, weekdays: [1], time: "17:15-20:30", start: "2027-10-11", end: "2028-02-16", units: 4, room: "R 1.01", teacherId: "t2", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c18", name: "Deutsch C1 für Studierende und Auszubildende", language: "German", level: "C1", weekday: 1, weekdays: [1], time: "17:15-20:30", start: "2026-10-12", end: "2027-02-17", units: 4, room: "R 1.12", teacherId: "t3", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 48, ue2028: 0 },
+    { id: "c19", name: "Alumnikurs für zugewanderte LK - Konversation C1+ (Fr 10x4 UE)", language: "German", level: "C1", weekday: 5, weekdays: [5], time: "17:15-20:30", start: "2027-02-19", end: "2027-07-23", units: 4, room: "R 2.04", teacherId: "t3", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 40, ue2028: 0 },
+    { id: "c20", name: "Deutsch C1 für Studierende und Auszubildende", language: "German", level: "C1", weekday: 1, weekdays: [1], time: "17:15-20:30", start: "2027-03-15", end: "2027-07-14", units: 4, room: "R 2.14", teacherId: "t3", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c21", name: "Einführung in das telc-Prüfungsformat C1 (5x4UE)", language: "German", level: "C1", weekday: 1, weekdays: [1], time: "15:00-18:15", start: "2027-09-13", end: "2027-09-17", units: 4, room: "R 3.08", teacherId: "t3", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 20, ue2028: 0 },
+    { id: "c22", name: "Deutsch C1 für Studierende und Auszubildende", language: "German", level: "C1", weekday: 1, weekdays: [1], time: "17:15-20:30", start: "2027-10-11", end: "2028-02-16", units: 4, room: "Medienraum", teacherId: "t3", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c23", name: "German for Beginners A1 for Students", language: "German", level: "A1", weekday: 1, weekdays: [1], time: "17:15-20:30", start: "2026-10-12", end: "2027-02-17", units: 4, room: "Aula", teacherId: "t4", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 48, ue2028: 0 },
+    { id: "c24", name: "Deutsch B1 für Studierende und Auszubildende", language: "German", level: "B1", weekday: 1, weekdays: [1], time: "09:30-12:45", start: "2026-10-12", end: "2027-02-17", units: 4, room: "PC-Raum", teacherId: "t4", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 48, ue2028: 0 },
+    { id: "c25", name: "Deutsch B2 für Studierende und Auszubildende", language: "German", level: "B2", weekday: 4, weekdays: [4], time: "17:15-20:30", start: "2026-10-08", end: "2027-02-23", units: 4, room: "R 1.01", teacherId: "t4", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 48, ue2028: 0 },
+    { id: "c26", name: "Grammatik B2-C1 Kompakt für Studierende und Auszubildende", language: "German", level: "C1", weekday: 5, weekdays: [5], time: "13:30-16:45", start: "2027-01-15", end: "2027-02-19", units: 4, room: "R 1.12", teacherId: "t4", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 28, ue2028: 0 },
+    { id: "c27", name: "German for Beginners A1 for Students", language: "German", level: "A1", weekday: 1, weekdays: [1], time: "17:15-20:30", start: "2027-03-15", end: "2027-07-14", units: 4, room: "R 2.04", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c28", name: "Deutsch B1 für Studierende und Auszubildende", language: "German", level: "B1", weekday: 2, weekdays: [2], time: "10:00-13:15", start: "2027-03-16", end: "2027-07-20", units: 4, room: "R 2.14", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c29", name: "Deutsch B2 für Studierende und Auszubildende", language: "German", level: "B2", weekday: 2, weekdays: [2], time: "17:15-20:30", start: "2027-03-16", end: "2027-07-20", units: 4, room: "R 3.08", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c30", name: "Konversations- und Wortschatztraining Deutsch C1 für Studierende und Auszubildende", language: "German", level: "C1", weekday: 5, weekdays: [5], time: "13:30-16:45", start: "2027-04-09", end: "2027-06-11", units: 4, room: "Medienraum", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 24, ue2028: 0 },
+    { id: "c31", name: "Grammatik B2 Kompakt für Studierende und Auszubildende", language: "German", level: "B2", weekday: 5, weekdays: [5], time: "13:30-16:45", start: "2027-06-18", end: "2027-07-23", units: 4, room: "Aula", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 24, ue2028: 0 },
+    { id: "c32", name: "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)", language: "German", level: "B1", weekday: 1, weekdays: [1], time: "15:15-16:45", start: "2027-02-15", end: "2027-03-08", units: 2, room: "PC-Raum", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 8, ue2028: 0 },
+    { id: "c33", name: "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)", language: "German", level: "B1", weekday: 3, weekdays: [3], time: "15:15-16:45", start: "2027-02-17", end: "2027-03-10", units: 2, room: "R 1.01", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 8, ue2028: 0 },
+    { id: "c34", name: "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)", language: "German", level: "B1", weekday: 1, weekdays: [1], time: "15:15-16:45", start: "2027-04-05", end: "2027-04-19", units: 2, room: "R 1.12", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 6, ue2028: 0 },
+    { id: "c35", name: "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)", language: "German", level: "B1", weekday: 3, weekdays: [3], time: "15:15-16:45", start: "2027-04-07", end: "2027-04-21", units: 2, room: "R 2.04", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 6, ue2028: 0 },
+    { id: "c36", name: "Sprachsensible Vorbereitung auf die HSA Deutsch - Schriftliche Prüfung (Mo/Mi)", language: "German", level: "B1", weekday: 1, weekdays: [1,3], time: "15:15-16:45", start: "2027-05-31", end: "2027-06-16", units: 2, room: "R 2.14", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 12, ue2028: 0 },
+    { id: "c37", name: "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS", language: "German", level: "A2", weekday: 2, weekdays: [2], time: "09:00-12:30", start: "2027-05-18", end: "2027-05-21", units: 5, room: "R 3.08", teacherId: "t4", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 19, ue2028: 0 },
+    { id: "c38", name: "Deutsch + Beruf 2027", language: "German", level: "B1", weekday: 0, weekdays: [0], time: "08:30-12:45", start: "2027-07-25", end: "2027-08-14", units: 6, room: "Medienraum", teacherId: "t4", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 65, ue2028: 0 },
+    { id: "c39", name: "Intensiv:Workshop Grammatik und Wortschatz B2", language: "German", level: "B2", weekday: 1, weekdays: [1,2,3,4,5], time: "17:15-20:30", start: "2027-09-27", end: "2027-10-08", units: 4, room: "Aula", teacherId: "t4", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 50, ue2028: 0 },
+    { id: "c40", name: "German for Beginners A1 for Students", language: "German", level: "A1", weekday: 1, weekdays: [1], time: "17:15-20:30", start: "2027-10-11", end: "2028-02-16", units: 4, room: "PC-Raum", teacherId: "t4", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c41", name: "Deutsch B1 für Studierende und Auszubildende", language: "German", level: "B1", weekday: 1, weekdays: [1], time: "17:15-20:30", start: "2027-10-11", end: "2028-02-16", units: 4, room: "R 1.01", teacherId: "t4", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c42", name: "Deutsch B2 für Studierende und Auszubildende", language: "German", level: "B2", weekday: 2, weekdays: [2], time: "17:15-20:30", start: "2027-10-12", end: "2028-02-17", units: 4, room: "R 1.12", teacherId: "t4", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c43", name: "Konversations- und Wortschatztraining Deutsch B2-C1 für Studierende und Auszubildende", language: "German", level: "C1", weekday: 5, weekdays: [5], time: "17:15-20:30", start: "2027-10-01", end: "2028-02-28", units: 4, room: "R 2.04", teacherId: "t4", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 28, ue2028: 0 },
+    { id: "c44", name: "German for Beginners A2 for Students (Mo/Mi)", language: "German", level: "A2", weekday: 1, weekdays: [1,3], time: "17:15-20:30", start: "2026-10-12", end: "2027-02-17", units: 4, room: "R 2.14", teacherId: "t5", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 48, ue2028: 0 },
+    { id: "c45", name: "German for Beginners A2 for Students (Mo/Mi) - Vormittag", language: "German", level: "A2", weekday: 1, weekdays: [1,3], time: "09:30-12:45", start: "2026-10-12", end: "2028-02-17", units: 4, room: "R 3.08", teacherId: "t5", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 48, ue2028: 0 },
+    { id: "c46", name: "Deutsch B1 für Studierende und Auszubildende (Di/Do)", language: "German", level: "B1", weekday: 2, weekdays: [2,4], time: "17:15-20:30", start: "2026-10-08", end: "2027-02-23", units: 4, room: "Medienraum", teacherId: "t5", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 48, ue2028: 0 },
+    { id: "c47", name: "Deutsch B1+ Intensiv für Studierende (Mo-Fr)", language: "German", level: "B1", weekday: 1, weekdays: [1,2,3,4,5], time: "13:30-16:45", start: "2027-02-22", end: "2027-03-10", units: 4, room: "Aula", teacherId: "t5", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 65, ue2028: 0 },
+    { id: "c48", name: "German for Beginners A2 for Students (Mo/Mi)", language: "German", level: "A2", weekday: 1, weekdays: [1,3], time: "17:15-20:30", start: "2027-03-15", end: "2027-07-14", units: 4, room: "PC-Raum", teacherId: "t5", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c49", name: "German for Beginners A2 for Students (Mo/Mi) - Vormittag", language: "German", level: "A2", weekday: 1, weekdays: [1,3], time: "10:00-13:15", start: "2027-03-15", end: "2027-07-14", units: 4, room: "R 1.01", teacherId: "t5", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c50", name: "Deutsch B1 für Studierende und Auszubildende (Di/Do)", language: "German", level: "B1", weekday: 2, weekdays: [2,4], time: "17:15-20:30", start: "2027-03-16", end: "2027-07-20", units: 4, room: "R 1.12", teacherId: "t5", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c51", name: "Konversations- und Wortschatztraining Deutsch B2 für Studierende und Auszubildende", language: "German", level: "B2", weekday: 5, weekdays: [5], time: "13:30-16:45", start: "2027-04-09", end: "2027-06-18", units: 4, room: "R 2.04", teacherId: "t5", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 28, ue2028: 0 },
+    { id: "c52", name: "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS", language: "German", level: "A2", weekday: 2, weekdays: [2], time: "09:00-12:30", start: "2027-05-18", end: "2027-05-21", units: 5, room: "R 2.14", teacherId: "t5", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 19, ue2028: 0 },
+    { id: "c53", name: "Deutsch+Beruf 2027", language: "German", level: "B1", weekday: 0, weekdays: [0], time: "08:30-12:45", start: "2027-07-25", end: "2027-08-14", units: 6, room: "R 3.08", teacherId: "t5", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 65, ue2028: 0 },
+    { id: "c54", name: "A1-Intensiv in den Semesterferien", language: "German", level: "A1", weekday: 1, weekdays: [1,2,3,4,5], time: "17:15-20:30", start: "2027-09-13", end: "2027-10-08", units: 4, room: "Medienraum", teacherId: "t5", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 100, ue2028: 0 },
+    { id: "c55", name: "German for Beginners A2 for Students (Mo/Mi)", language: "German", level: "A2", weekday: 1, weekdays: [1,3], time: "17:15-20:30", start: "2027-10-11", end: "2028-02-16", units: 4, room: "Aula", teacherId: "t5", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c56", name: "German for Beginners A2 for Students (Mo/Mi) - Vormittag", language: "German", level: "A2", weekday: 1, weekdays: [1,3], time: "10:00-13:15", start: "2027-10-11", end: "2028-02-16", units: 4, room: "PC-Raum", teacherId: "t5", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c57", name: "Deutsch B1 für Studierende und Auszubildende (Di/Do)", language: "German", level: "B1", weekday: 2, weekdays: [2,4], time: "17:15-20:30", start: "2027-10-12", end: "2028-02-17", units: 4, room: "R 1.01", teacherId: "t5", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c58", name: "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)", language: "German", level: "B2", weekday: 3, weekdays: [3], time: "14:00-17:00", start: "2026-10-07", end: "2027-02-03", units: 4, room: "R 1.12", teacherId: "t6", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 16, ue2028: 0 },
+    { id: "c59", name: "Deutsch B2 für Studierende (Mo/Mi) - Vormittag", language: "German", level: "B2", weekday: 1, weekdays: [1,3], time: "09:30-12:45", start: "2026-10-05", end: "2028-02-17", units: 4, room: "R 2.04", teacherId: "t6", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 40, ue2028: 0 },
+    { id: "c60", name: "German for Beginners A2 for Students (Di/Do)", language: "German", level: "A2", weekday: 2, weekdays: [2,4], time: "17:15-20:30", start: "2026-10-08", end: "2027-02-23", units: 4, room: "R 2.14", teacherId: "t6", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 48, ue2028: 0 },
+    { id: "c61", name: "Einführung in das telc-Prüfungsformat B2 (Mo/Mi)", language: "German", level: "B2", weekday: 1, weekdays: [1,3], time: "17:15-20:30", start: "2027-04-05", end: "2027-04-14", units: 4, room: "R 3.08", teacherId: "t6", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 16, ue2028: 0 },
+    { id: "c62", name: "Deutsch A1 - Intensiv für Studierende (Mo und Fr)", language: "German", level: "A1", weekday: 1, weekdays: [1,5], time: "13:00-17:00", start: "2027-02-01", end: "2027-02-26", units: 5, room: "Medienraum", teacherId: "t6", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 40, ue2028: 0 },
+    { id: "c63", name: "German for Beginners A2 for Students (Di/Do)", language: "German", level: "A2", weekday: 2, weekdays: [2,4], time: "17:15-20:30", start: "2027-03-16", end: "2027-07-20", units: 4, room: "Aula", teacherId: "t6", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c64", name: "Deutsch B2 für Studierende (Mo/Mi) - Vormittag", language: "German", level: "B2", weekday: 1, weekdays: [1,3], time: "09:30-12:45", start: "2027-03-15", end: "2027-07-14", units: 4, room: "PC-Raum", teacherId: "t6", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c65", name: "Einführung in das telc-Prüfungsformat B2 (2x4 UE und 2x5 UE)", language: "German", level: "B2", weekday: 1, weekdays: [1], time: "15:00-18:15", start: "2027-09-13", end: "2027-09-16", units: 4, room: "R 1.01", teacherId: "t6", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 18, ue2028: 0 },
+    { id: "c66", name: "Deutsch B2.2 für Avdual Schülerinnen und Schüler (Mi)", language: "German", level: "B2", weekday: 3, weekdays: [3], time: "14:00-17:00", start: "2027-02-17", end: "2027-07-07", units: 4, room: "R 1.12", teacherId: "t6", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 64, ue2028: 0 },
+    { id: "c67", name: "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause", language: "German", level: "B1", weekday: 2, weekdays: [2], time: "08:45-12:00", start: "2027-05-18", end: "2027-05-21", units: 4, room: "R 2.04", teacherId: "t6", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 17, ue2028: 0 },
+    { id: "c68", name: "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause", language: "German", level: "B1", weekday: 2, weekdays: [2], time: "12:45-16:00", start: "2027-05-18", end: "2027-05-21", units: 4, room: "R 2.14", teacherId: "t6", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 17, ue2028: 0 },
+    { id: "c69", name: "Vorbereitung B1 Sprachstanderhebung (B1-Intensivkurs Prüfungsvorbereitung) (6x3 UE) inkl. Pause (Di, Do)", language: "German", level: "B1", weekday: 2, weekdays: [2,4], time: "14:00-16:30", start: "2027-06-08", end: "2027-06-24", units: 3, room: "R 3.08", teacherId: "t6", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 20, ue2028: 0 },
+    { id: "c70", name: "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)", language: "German", level: "B2", weekday: 3, weekdays: [3], time: "14:00-17:00", start: "2027-10-06", end: "2028-02-02", units: 4, room: "Medienraum", teacherId: "t6", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 40, ue2028: 16 },
+    { id: "c71", name: "German for Beginners A1 for Students (Di/Do) am Mittag", language: "German", level: "A1", weekday: 2, weekdays: [2,4], time: "12:30-15:45", start: "2027-10-12", end: "2028-02-17", units: 4, room: "Aula", teacherId: "t6", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c72", name: "Deutsch B2 für Studierende (Mo/Mi) - Vormittag", language: "German", level: "B2", weekday: 1, weekdays: [1,3], time: "09:30-12:45", start: "2027-10-11", end: "2028-02-16", units: 4, room: "PC-Raum", teacherId: "t6", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c73", name: "German for Beginners A2 for Students (Di/Do)", language: "German", level: "A2", weekday: 2, weekdays: [2,4], time: "17:15-20:30", start: "2027-10-12", end: "2028-02-17", units: 4, room: "R 1.01", teacherId: "t6", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 72, ue2028: 48 },
+    { id: "c74", name: "Deutsch C1 für Studierende", language: "German", level: "C1", weekday: 1, weekdays: [1], time: "14:00-17:15", start: "2026-09-14", end: "2027-01-20", units: 4, room: "R 1.12", teacherId: "t7", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 16, ue2028: 0 },
+    { id: "c75", name: "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte", language: "German", level: "C1", weekday: 1, weekdays: [1], time: "09:00-13:15", start: "2026-09-21", end: "2027-01-29", units: 6, room: "R 2.04", teacherId: "t7", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 45, ue2028: 0 },
+    { id: "c76", name: "Einführung in das telc-Prüfungsformat C1 (Di/Do)", language: "German", level: "C1", weekday: 2, weekdays: [2,4], time: "17:15-20:30", start: "2027-04-06", end: "2027-04-15", units: 4, room: "R 2.14", teacherId: "t7", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 16, ue2028: 0 },
+    { id: "c77", name: "Deutsch A1 Intensiv für Studierende (Di-Do)", language: "German", level: "A1", weekday: 2, weekdays: [2,3,4], time: "13:00-17:00", start: "2027-02-01", end: "2027-02-26", units: 5, room: "R 3.08", teacherId: "t7", semester: "wise-2627", semesterLabel: "26W-27S", ue2027: 60, ue2028: 0 },
+    { id: "c78", name: "Deutsch B2 für Studierende und Auszubildende (Di/Do)", language: "German", level: "B2", weekday: 2, weekdays: [2,4], time: "13:45-17:00", start: "2027-03-11", end: "2027-07-15", units: 4, room: "Medienraum", teacherId: "t7", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c79", name: "Deutsch B2 für Studierende und Auszubildende (Mo/Mi)", language: "German", level: "B2", weekday: 1, weekdays: [1,3], time: "17:15-20:30", start: "2027-03-15", end: "2027-07-14", units: 4, room: "Aula", teacherId: "t7", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c80", name: "Deutsch C1 für Studierende (Mo/Mi am Mittag)", language: "German", level: "C1", weekday: 1, weekdays: [1,3], time: "13:15-16:30", start: "2027-03-15", end: "2027-07-14", units: 4, room: "PC-Raum", teacherId: "t7", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 120, ue2028: 0 },
+    { id: "c81", name: "telc-Workshop: Dein Weg zum Prüfungserfolg (C1) (Di)", language: "German", level: "C1", weekday: 2, weekdays: [2], time: "11:15-14:30", start: "2027-04-27", end: "2027-06-22", units: 4, room: "R 1.01", teacherId: "t7", semester: "sose-27", semesterLabel: "27S-27W", ue2027: 24, ue2028: 0 },
+    { id: "c82", name: "Deutsch + Beruf 2027 (???)", language: "German", level: "B1", weekday: 0, weekdays: [0], time: "17:15-20:30", start: "2027-07-25", end: "2027-08-14", units: 4, room: "R 1.12", teacherId: "t7", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 65, ue2028: 0 },
+    { id: "c83", name: "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte", language: "German", level: "C1", weekday: 1, weekdays: [1], time: "09:00-13:15", start: "2027-09-20", end: "2028-01-28", units: 6, room: "R 2.04", teacherId: "t7", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 180, ue2028: 45 },
+    { id: "c84", name: "Deutsch C1 für Studierende (Mo/Mi)", language: "German", level: "C1", weekday: 1, weekdays: [1,3], time: "14:00-17:15", start: "2027-10-18", end: "2028-02-23", units: 4, room: "R 2.14", teacherId: "t7", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 64, ue2028: 56 },
+    { id: "c85", name: "telc-Workshop: Dein Weg zum Prüfungserfolg (B2) (Do)", language: "German", level: "B2", weekday: 4, weekdays: [4], time: "13:30-16:45", start: "2027-10-01", end: "2028-02-28", units: 4, room: "R 3.08", teacherId: "t7", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 24, ue2028: 0 },
+    { id: "c86", name: "Alumnikurs: Deutsch C1+ für zugewanderte Lehrkräfte", language: "German", level: "C1", weekday: 4, weekdays: [4], time: "17:15-20:30", start: "2027-09-30", end: "2028-02-03", units: 4, room: "Medienraum", teacherId: "t7", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 44, ue2028: 16 },
+    { id: "c87", name: "Einführung in das telc-Prüfungsformat C1 (Di/Do)", language: "German", level: "C1", weekday: 2, weekdays: [2,4], time: "17:15-20:30", start: "2027-10-01", end: "2028-02-28", units: 4, room: "Aula", teacherId: "t7", semester: "wise-2728", semesterLabel: "27W-28S", ue2027: 0, ue2028: 20 },
+  ];
+
+
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function parseISO(s) {
+    const p = s.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function toISO(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function addDays(iso, n) {
+    const d = parseISO(iso);
+    d.setDate(d.getDate() + n);
+    return toISO(d);
+  }
+  function cmpISO(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  function inRange(iso, from, to) { return iso >= from && iso <= to; }
+  function fmtDate(iso, withWeekday) {
+    const d = parseISO(iso);
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return (withWeekday ? WEEKDAYS_SHORT[d.getDay()] + ' ' : '') + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function fmtShort(iso) {
+    const d = parseISO(iso);
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return d.getDate() + ' ' + months[d.getMonth()];
+  }
+  function mondayOf(iso) {
+    const d = parseISO(iso);
+    const day = d.getDay();
+    const diff = day === 0 ? -6 : 1 - day;
+    d.setDate(d.getDate() + diff);
+    return toISO(d);
+  }
+  function weekDates(weekStart) {
+    const out = [];
+    for (let i = 0; i < 7; i++) out.push(addDays(weekStart, i));
+    return out;
+  }
+  function schoolBreak(iso) {
+    for (let i = 0; i < SCHOOL_BREAKS.length; i++) {
+      const b = SCHOOL_BREAKS[i];
+      if (inRange(iso, b.from, b.to)) return b;
+    }
+    return null;
+  }
+  function holidayInfo(iso) {
+    if (PUBLIC_HOLIDAYS[iso]) return { type: 'public', name: PUBLIC_HOLIDAYS[iso] };
+    const b = schoolBreak(iso);
+    if (b) return { type: 'school', name: b.name };
+    return null;
+  }
+  function isHoliday(iso) { return !!holidayInfo(iso); }
+  function parseTimeRange(t) {
+    const parts = t.split(/[--]/).map(function (s) { return s.trim(); });
+    function toMin(s) {
+      const hm = s.split(':').map(Number);
+      return hm[0] * 60 + hm[1];
+    }
+    return [toMin(parts[0]), toMin(parts[1])];
+  }
+  function timesOverlap(t1, t2) {
+    const a = parseTimeRange(t1), b = parseTimeRange(t2);
+    return a[0] < b[1] && b[0] < a[1];
+  }
+  function levelIndex(lv) { return LEVELS.indexOf(lv); }
+  function canTeach(teacher, language, level) {
+    if (teacher.languages.indexOf(language) === -1) return false;
+    return levelIndex(level) <= levelIndex(teacher.maxLevel);
+  }
+  function teacherById(id) {
+    for (let i = 0; i < state.teachers.length; i++) if (state.teachers[i].id === id) return state.teachers[i];
+    return null;
+  }
+  function fullName(t) { return t ? (t.firstName + ' ' + t.lastName) : '-'; }
+  function courseDaysLabel(c) {
+    const days = courseWeekdays(c);
+    return days.map(function (d) { return WEEKDAYS_SHORT[d]; }).join('/');
+  }
+  function initials(t) { return t ? (t.firstName.charAt(0) + t.lastName.charAt(0)) : '?'; }
+  function courseById(id) {
+    const list = state.courses;
+    for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function sessionById(id) {
+    const list = state.sessions;
+    for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function uid(prefix) {
+    state._seq += 1;
+    return prefix + state._seq;
+  }
+
+  function courseWeekdays(course) {
+    if (course.weekdays && course.weekdays.length) return course.weekdays;
+    return [course.weekday];
+  }
+
+  function generateSessions(course) {
+    const sessions = [];
+    const days = courseWeekdays(course);
+    let d = parseISO(course.start);
+    const end = parseISO(course.end);
+    while (d <= end) {
+      const iso = toISO(d);
+      if (days.indexOf(d.getDay()) !== -1 && !isHoliday(iso)) {
+        sessions.push({
+          id: course.id + '-' + iso,
+          courseId: course.id,
+          date: iso,
+          time: course.time,
+          units: course.units,
+          room: course.room,
+          teacherId: course.teacherId,
+          originalTeacherId: course.teacherId,
+          status: 'scheduled'
+        });
+      }
+      d.setDate(d.getDate() + 1);
+    }
+    return sessions;
+  }
+
+  function activeSessions() {
+    return state.sessions.filter(function (s) { return s.status !== 'cancelled'; });
+  }
+
+  function activeSemester() {
+    return (state && state.semesterId) || 'all';
+  }
+
+  function courseInActiveSemester(c) {
+    if (!c) return false;
+    const sid = activeSemester();
+    if (sid === 'all') return true;
+    return c.semester === sid;
+  }
+
+  function semesterUnitsById(teacherId) {
+    const map = {};
+    SEMESTERS.forEach(function (s) { map[s.id] = 0; });
+    for (let i = 0; i < state.courses.length; i++) {
+      const c = state.courses[i];
+      if (c.teacherId !== teacherId) continue;
+      const sid = c.semester || 'sose-27';
+      if (map[sid] == null) map[sid] = 0;
+      map[sid] += Number(c.ue2027) || 0;
+    }
+    return map;
+  }
+
+  function teacherUnits(teacherId, sessions) {
+    // Deputat KPI uses planned UE from Excel (2027 column), scoped to active semester.
+    if (!sessions) {
+      const bySem = semesterUnitsById(teacherId);
+      const sid = activeSemester();
+      if (sid === 'all') {
+        return SEMESTERS.reduce(function (n, s) { return n + (bySem[s.id] || 0); }, 0);
+      }
+      return bySem[sid] || 0;
+    }
+    const list = sessions;
+    let sum = 0;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].teacherId !== teacherId) continue;
+      const c = courseById(list[i].courseId);
+      if (!courseInActiveSemester(c)) continue;
+      sum += list[i].units;
+    }
+    return sum;
+  }
+
+  function coursesBySemester(teacherId) {
+    const groups = SEMESTERS.map(function (s) {
+      return { id: s.id, label: s.label, courses: [] };
+    });
+    const map = {};
+    groups.forEach(function (g) { map[g.id] = g; });
+    state.courses.forEach(function (c) {
+      if (teacherId && c.teacherId !== teacherId) return;
+      const g = map[c.semester] || groups[groups.length - 1];
+      g.courses.push(c);
+    });
+    return groups;
+  }
+
+  function semesterForDate(iso) {
+    if (!iso) return SEMESTERS[1];
+    if (iso < '2027-03-01') return SEMESTERS[0];
+    if (iso < '2027-09-01') return SEMESTERS[1];
+    return SEMESTERS[2];
+  }
+
+  function semesterTag(c) {
+    const id = (c && c.semester) || '';
+    const label = (c && c.semesterLabel) || (SEMESTERS.find(function (s) { return s.id === id; }) || {}).label || '';
+    if (!label) return '';
+    return '<span class="sem-tag ' + esc(id) + '">' + esc(label) + '</span>';
+  }
+
+  function renderSemesterCourseList(teacherId, opts) {
+    opts = opts || {};
+    const clickable = !!opts.clickable;
+    const sid = activeSemester();
+    const groups = coursesBySemester(teacherId).filter(function (g) {
+      return sid === 'all' || g.id === sid;
+    });
+    const blocks = groups.map(function (g) {
+      if (!g.courses.length) return '';
+      const ue = g.courses.reduce(function (n, c) { return n + (Number(c.ue2027) || 0); }, 0);
+      const rows = g.courses.map(function (c) {
+        const meta = courseDaysLabel(c) + ' - ' + c.time + (c.ue2027 ? ' - ' + c.ue2027 + ' UE' : '');
+        const body =
+          '<div class="flex items-start gap-2 min-w-0 flex-1">' +
+            semesterTag(c) +
+            '<div class="min-w-0"><div class="text-sm font-semibold truncate">' + esc(c.name) + '</div>' +
+            '<div class="text-xs text-ink-muted">' + esc(meta) + '</div></div>' +
+          '</div>';
+        if (clickable) {
+          return '<button data-course-open="' + c.id + '" class="flex items-center w-full text-left py-2.5 border-b border-paper-2 hover:text-pine">' + body + '</button>';
+        }
+        return '<div class="flex items-center py-2.5 border-b border-paper-2">' + body + '</div>';
+      }).join('');
+      return (
+        '<div class="mb-4 last:mb-0">' +
+          '<div class="flex items-center justify-between gap-2 mb-1">' +
+            '<div class="text-xs font-semibold uppercase tracking-wide text-ink-muted">' + esc(g.label) + '</div>' +
+            '<div class="text-[11px] mono-num text-ink-muted">' + ue + ' UE</div>' +
+          '</div>' + rows +
+        '</div>'
+      );
+    }).join('');
+    return blocks || '<p class="text-sm text-ink-muted">None</p>';
+  }
+
+  function utilization(teacher) {
+    const used = teacherUnits(teacher.id);
+    const bySem = semesterUnitsById(teacher.id);
+    return {
+      used: used,
+      quota: teacher.quota,
+      remaining: teacher.quota - used,
+      pct: teacher.quota ? used / teacher.quota : 0,
+      bySem: bySem
+    };
+  }
+
+  function teacherConflict(teacherId, date, time, exceptSessionId) {
+    const list = activeSessions();
+    for (let i = 0; i < list.length; i++) {
+      const s = list[i];
+      if (s.teacherId !== teacherId || s.date !== date) continue;
+      if (exceptSessionId && s.id === exceptSessionId) continue;
+      if (timesOverlap(s.time, time)) return s;
+    }
+    return null;
+  }
+
+  function roomConflict(room, date, time, exceptSessionId) {
+    const list = activeSessions();
+    for (let i = 0; i < list.length; i++) {
+      const s = list[i];
+      if (s.room !== room || s.date !== date) continue;
+      if (exceptSessionId && s.id === exceptSessionId) continue;
+      if (timesOverlap(s.time, time)) return s;
+    }
+    return null;
+  }
+
+  function allConflicts() {
+    const out = [];
+    const list = activeSessions();
+    for (let i = 0; i < list.length; i++) {
+      const s = list[i];
+      const tc = teacherConflict(s.teacherId, s.date, s.time, s.id);
+      if (tc) out.push({ type: 'teacher', session: s, other: tc });
+      const rc = roomConflict(s.room, s.date, s.time, s.id);
+      if (rc) out.push({ type: 'room', session: s, other: rc });
+    }
+    return out;
+  }
+
+  function suggestSubstitutes(session) {
+    const course = courseById(session.courseId);
+    if (!course) return [];
+    const rows = [];
+    for (let i = 0; i < state.teachers.length; i++) {
+      const t = state.teachers[i];
+      if (t.id === session.teacherId) continue;
+      const qualified = canTeach(t, course.language, course.level);
+      if (!qualified) continue;
+      const conflict = teacherConflict(t.id, session.date, session.time, session.id);
+      const used = teacherUnits(t.id);
+      const after = used + session.units;
+      rows.push({
+        teacher: t,
+        qualified: true,
+        conflict: conflict,
+        used: used,
+        after: after,
+        overflow: after > t.quota,
+        remaining: t.quota - used,
+        pctBefore: used / t.quota,
+        pctAfter: after / t.quota
+      });
+    }
+    rows.sort(function (a, b) {
+      if (!!a.conflict !== !!b.conflict) return a.conflict ? 1 : -1;
+      if (a.overflow !== b.overflow) return a.overflow ? 1 : -1;
+      return b.remaining - a.remaining;
+    });
+    return rows;
+  }
+
+  function coursesLackingSubstitutes() {
+    const out = [];
+    for (let i = 0; i < state.courses.length; i++) {
+      const c = state.courses[i];
+      let n = 0;
+      const names = [];
+      for (let j = 0; j < state.teachers.length; j++) {
+        const t = state.teachers[j];
+        if (t.id === c.teacherId) continue;
+        if (canTeach(t, c.language, c.level)) { n++; names.push(fullName(t)); }
+      }
+      if (n === 0) out.push({ course: c, count: 0, names: names, severity: 'high' });
+      else if (n === 1) out.push({ course: c, count: 1, names: names, severity: 'med' });
+    }
+    return out;
+  }
+
+  function forecastRisks() {
+    const over = [], under = [];
+    for (let i = 0; i < state.teachers.length; i++) {
+      const t = state.teachers[i];
+      const u = utilization(t);
+      if (u.pct > 1) over.push({ teacher: t, u: u });
+      else if (u.pct < 0.7) under.push({ teacher: t, u: u });
+    }
+    return { over: over, under: under };
+  }
+
+  const MONTHS_MAP = {
+    january: 1, jan: 1, februar: 2, february: 2, feb: 2,
+    march: 3, maerz: 3, marz: 3, mar: 3, april: 4, apr: 4,
+    may: 5, mai: 5, june: 6, juni: 6, jun: 6, july: 7, juli: 7, jul: 7,
+    august: 8, aug: 8, september: 9, sep: 9, sept: 9,
+    october: 10, oktober: 10, oct: 10, okt: 10, november: 11, nov: 11,
+    december: 12, dezember: 12, dec: 12, dez: 12
+  };
+
+  function parseAssistant(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return { ok: false, error: 'Type a sentence first, e.g. "Lena Hoffmann is sick 10-14 March".' };
+    const lower = raw.toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
+    let teacher = null;
+    const sorted = state.teachers.slice().sort(function (a, b) {
+      return (b.firstName + b.lastName).length - (a.firstName + a.lastName).length;
+    });
+    for (let i = 0; i < sorted.length; i++) {
+      const t = sorted[i];
+      const n1 = t.firstName.toLowerCase();
+      const n2 = t.lastName.toLowerCase();
+      const full = (t.firstName + ' ' + t.lastName).toLowerCase();
+      if (lower.indexOf(full) !== -1 || lower.indexOf(n1) !== -1 || lower.indexOf(n2) !== -1) {
+        teacher = t;
+        break;
+      }
+    }
+    if (!teacher) return { ok: false, error: 'Could not match a teacher. Try "Lena Hoffmann" or "Jonas Becker"...' };
+
+    let reason = 'Unplanned absence';
+    if (/\b(sick|ill|illness|krank|krankheit)\b/.test(lower)) reason = 'Illness';
+    else if (/\b(leave|urlaub|special leave|vacation|ferien)\b/.test(lower)) reason = 'Special leave';
+    else if (/\b(absent|absence|fehlt|abwesend)\b/.test(lower)) reason = 'Unplanned absence';
+
+    let from = null, to = null;
+    const isoPair = raw.match(/(\d{4}-\d{2}-\d{2})\s*(?:to|-|-|bis)\s*(\d{4}-\d{2}-\d{2})/i);
+    const isoOne = raw.match(/(\d{4}-\d{2}-\d{2})/);
+    const named = raw.match(/(\d{1,2})(?:\.|st|nd|rd|th)?\s*(?:\.|-|-|to|bis)?\s*(\d{1,2})?(?:\.|st|nd|rd|th)?\s*\.?\s*(January|February|March|April|May|June|July|August|September|October|November|December|Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jan|Feb|Mar|Mär|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Okt|Nov|Dec|Dez)\.?/i);
+    const namedRev = raw.match(/(January|February|March|April|May|June|July|August|September|October|November|December|Januar|Februar|März|Jan|Feb|Mar|Mär)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|-|to|bis)?\s*(\d{1,2})?/i);
+    const dotDate = raw.match(/(\d{1,2})\.(\d{1,2})\.(?:(\d{4}))?\s*(?:-|-|to|bis)\s*(\d{1,2})\.(\d{1,2})\.(?:(\d{4}))?/);
+
+    function ymd(y, m, d) {
+      return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    }
+    if (isoPair) {
+      from = isoPair[1]; to = isoPair[2];
+    } else if (dotDate) {
+      const y1 = dotDate[3] ? Number(dotDate[3]) : YEAR;
+      const y2 = dotDate[6] ? Number(dotDate[6]) : y1;
+      from = ymd(y1, Number(dotDate[2]), Number(dotDate[1]));
+      to = ymd(y2, Number(dotDate[5]), Number(dotDate[4]));
+    } else if (named) {
+      let monKey = named[3].toLowerCase().replace('ä', 'a');
+      const mon = MONTHS_MAP[monKey];
+      const d1 = Number(named[1]);
+      const d2 = named[2] ? Number(named[2]) : d1;
+      from = ymd(YEAR, mon, d1);
+      to = ymd(YEAR, mon, d2);
+    } else if (namedRev) {
+      let monKey = namedRev[1].toLowerCase().replace('ä', 'a');
+      const mon = MONTHS_MAP[monKey];
+      const d1 = Number(namedRev[2]);
+      const d2 = namedRev[3] ? Number(namedRev[3]) : d1;
+      from = ymd(YEAR, mon, d1);
+      to = ymd(YEAR, mon, d2);
+    } else if (isoOne) {
+      from = isoOne[1]; to = isoOne[1];
+    }
+
+    if (!from || !to) return { ok: false, error: 'Could not find a date range. Try "10-14 March" or "10.-14. März".' };
+    if (from > to) { const tmp = from; from = to; to = tmp; }
+    return { ok: true, teacher: teacher, from: from, to: to, reason: reason };
+  }
+
+  let state = null;
+
+  function buildInitial() {
+    const courses = clone(COURSE_DEFS);
+    let sessions = [];
+    for (let i = 0; i < courses.length; i++) {
+      sessions = sessions.concat(generateSessions(courses[i]));
+    }
+    const seedId = 'c03-2027-03-08';
+    for (let i = 0; i < sessions.length; i++) {
+      if (sessions[i].id === seedId) {
+        sessions[i].teacherId = 't2';
+        sessions[i].originalTeacherId = 't1';
+        sessions[i].status = 'substituted';
+      }
+    }
+    return {
+      _seq: 100,
+      role: 'admin',
+      view: 'dashboard',
+      semesterId: 'all',
+      weekStart: mondayOf(TODAY),
+      demoDate: TODAY,
+      teachers: clone(TEACHER_SEED),
+      teacherEditor: null,
+      teacherForm: { firstName: '', lastName: '', languages: ['German'], maxLevel: 'B1', quota: 480, color: '#0E4B6E', preferredDays: [1, 2, 3, 4, 5, 6] },
+      courses: courses,
+      sessions: sessions,
+      requests: [
+        {
+          id: 'cr-seed',
+          teacherId: 't1',
+          from: '2027-03-08',
+          to: '2027-03-08',
+          reason: 'Illness',
+          note: 'Short notice - winter cold.',
+          mode: 'period',
+          changeType: 'substitute',
+          courseId: null,
+          postponeWeeks: null,
+          createdAt: '2027-02-21T16:40:00',
+          status: 'approved',
+          items: [{ sessionId: seedId, proposedTeacherId: 't2', substituteStatus: 'accepted', adminStatus: 'approved' }],
+          history: [
+            { ts: '2027-03-07T16:40:00', step: 'filed', title: 'Request filed', detail: 'Substitute - Illness - 8 Mar' },
+            { ts: '2027-03-07T18:10:00', step: 'substitute', title: 'Markus Weber accepted', detail: 'C1.2 für NSST' },
+            { ts: '2027-03-08T09:00:00', step: 'admin', title: 'Admin approved', detail: '1 session substituted' }
+          ]
+        }
+      ],
+      events: [
+        { id: 'e1', ts: '2027-01-04T10:00:00', type: 'plan', title: 'Annual 2027 plan published', detail: '30 courses - 10 teachers', teacherIds: [], courseIds: [], requestId: null },
+        { id: 'e2', ts: '2027-01-11T08:30:00', type: 'slot', title: 'Winter semester started', detail: 'First teaching week', teacherIds: [], courseIds: [], requestId: null },
+        { id: 'e3', ts: '2027-03-08T09:00:00', type: 'approve', title: 'Absence approved: Lena Hoffmann', detail: 'C1.2 für NSST -> Markus Weber', teacherIds: ['t1', 't2'], courseIds: ['c03'], requestId: 'cr-seed' }
+      ],
+      toasts: [],
+      chat: [
+        { id: 'm0', role: 'assistant', text: 'I use the Excel knowledge graph and can open a real Change request.\nTry: "Lena Hoffmann is sick 10-14 March" or "Show quotas".' }
+      ],
+      chatInput: '',
+      chatBusy: false,
+      logFilterTeacher: '',
+      logFilterCourse: '',
+      openTicketLog: null,
+      listExpand: { upcoming: false, requests: false },
+      selectedSlotId: null,
+      focusTeacherId: null,
+      focusCourseId: null,
+      createForm: { name: '', language: 'German', level: 'A1', weekday: 1, time: '17:15-20:30', start: '2027-04-12', end: '2027-07-16', units: 4, room: 'R 1.01', teacherId: '' },
+      changeForm: {
+        teacherId: 't1',
+        mode: 'course',
+        courseId: '',
+        changeType: 'substitute',
+        ui: 'list',
+        from: '',
+        to: '',
+        postponeWeeks: 1,
+        reason: 'Illness',
+        note: '',
+        listFilter: '',
+        selected: {},
+        include: {}
+      }
+    };
+  }
+
+  function toast(msg, type) {
+    const id = uid('t');
+    state.toasts.push({ id: id, msg: msg, type: type || 'info' });
+    render();
+    setTimeout(function () {
+      state.toasts = state.toasts.filter(function (t) { return t.id !== id; });
+      render();
+    }, 4200);
+  }
+
+  function logEvent(type, title, detail, meta) {
+    meta = meta || {};
+    state.events.unshift({
+      id: uid('e'),
+      ts: state.demoDate + 'T12:00:00',
+      type: type,
+      title: title,
+      detail: detail || '',
+      teacherIds: meta.teacherIds || [],
+      courseIds: meta.courseIds || [],
+      requestId: meta.requestId || null
+    });
+  }
+
+  function pushRequestHistory(req, step, title, detail) {
+    if (!req.history) req.history = [];
+    req.history.push({
+      ts: state.demoDate + 'T12:00:00',
+      step: step,
+      title: title,
+      detail: detail || ''
+    });
+  }
+
+  function primarySubstitute(req) {
+    const items = req.items || [];
+    const preferred = items.find(function (it) { return it.substituteStatus === 'accepted'; })
+      || items.find(function (it) { return it.substituteStatus === 'pending'; })
+      || items[0];
+    if (!preferred || !preferred.proposedTeacherId) return null;
+    return teacherById(preferred.proposedTeacherId);
+  }
+
+  function requestFlowModel(req) {
+    const status = req.status;
+    const items = req.items || [];
+    const changeType = req.changeType || 'substitute';
+    const needsSub = changeType === 'substitute';
+    const anyAcc = items.some(function (it) { return it.substituteStatus === 'accepted'; });
+    const anyPend = items.some(function (it) { return it.substituteStatus === 'pending'; });
+    const allDec = items.length && items.every(function (it) { return it.substituteStatus === 'declined'; });
+    const closedFail = status === 'declined';
+    const closedOk = status === 'approved';
+    const subTeacher = primarySubstitute(req);
+
+    function node(key, label, stateKey, extra) {
+      return Object.assign({ key: key, label: label, state: stateKey }, extra || {});
+    }
+
+    const filed = node('filed', 'Filed', 'done');
+    const steps = [filed];
+
+    if (needsSub) {
+      let subState = 'todo';
+      if (anyPend) subState = 'current';
+      else if (allDec && closedFail) subState = 'fail';
+      else if (anyAcc || status === 'pending_admin' || closedOk || (closedFail && !anyPend)) subState = 'done';
+      else if (status === 'pending_substitute') subState = 'current';
+      const subLabel = subTeacher ? fullName(subTeacher) : 'Substitute';
+      steps.push(node('substitute', subLabel, subState, { teacher: subTeacher }));
+    } else {
+      steps.push(node('action', changeTypeLabel(changeType), status === 'pending_admin' || closedOk || closedFail ? 'done' : 'current'));
+    }
+
+    let adminState = 'todo';
+    if (status === 'pending_admin') adminState = 'current';
+    else if (closedOk) adminState = 'done';
+    else if (closedFail && (!needsSub || !allDec)) adminState = 'fail';
+    else if (closedFail && allDec) adminState = 'todo';
+    else if (needsSub && status === 'pending_substitute') adminState = 'todo';
+    steps.push(node('admin', 'Admin', adminState));
+
+    let endState = 'todo';
+    let endLabel = 'Done';
+    if (closedOk) { endState = 'done'; endLabel = 'Approved'; }
+    else if (closedFail) { endState = 'fail'; endLabel = 'Rejected'; }
+    steps.push(node('end', endLabel, endState));
+
+    return steps;
+  }
+
+  function renderRequestFlow(req) {
+    const steps = requestFlowModel(req);
+    let html = '<div class="flow-rail mt-4" data-testid="ticket-flow">';
+    for (let i = 0; i < steps.length; i++) {
+      const s = steps[i];
+      const cls = s.state === 'done' || s.state === 'current' || s.state === 'fail' ? s.state : '';
+      const isPerson = s.key === 'substitute' && s.teacher;
+      let mark;
+      if (isPerson) {
+        mark = avatar(s.teacher, 28);
+      } else {
+        mark = s.state === 'done' ? 'OK' : (s.state === 'fail' ? 'x' : String(i + 1));
+      }
+      if (i) {
+        const prev = steps[i - 1];
+        const connCls = prev.state === 'fail' ? 'fail' : (prev.state === 'done' ? 'done' : '');
+        html += '<div class="flow-conn ' + connCls + '"></div>';
+      }
+      html +=
+        '<div class="flow-node ' + cls + (isPerson ? ' person' : '') + '">' +
+          '<div class="flow-dot ' + cls + (isPerson ? ' avatar-wrap' : '') + '">' + mark + '</div>' +
+          '<div class="flow-label">' + esc(s.label) + '</div>' +
+        '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderCollapsibleList(key, rows, emptyHtml) {
+    const limit = 5;
+    if (!rows.length) return emptyHtml || '<p class="text-sm text-ink-muted">None</p>';
+    const expanded = !!(state.listExpand && state.listExpand[key]);
+    const shown = expanded ? rows : rows.slice(0, limit);
+    const extra = rows.length - limit;
+    return (
+      shown.join('') +
+      (extra > 0
+        ? '<button data-list-expand="' + key + '" class="mt-3 text-xs font-semibold text-pine hover:underline">' +
+            (expanded ? 'Less' : 'More - ' + extra) +
+          '</button>'
+        : '')
+    );
+  }
+
+  function renderTicketHistory(req) {
+    const hist = (req.history || []).slice().reverse();
+    if (!hist.length) return '<p class="text-sm text-ink-muted mt-3">No history yet.</p>';
+    return (
+      '<div class="mt-3 space-y-0 border border-paper-3 rounded-lg overflow-hidden bg-paper/60">' +
+        hist.map(function (h) {
+          const day = (h.ts || '').slice(0, 10);
+          return (
+            '<div class="flex gap-3 px-3 py-2.5 border-b border-paper-2 last:border-0">' +
+              '<div class="w-14 text-[11px] text-ink-muted mono-num flex-shrink-0 pt-0.5">' + (day ? fmtShort(day) : '-') + '</div>' +
+              '<div class="min-w-0"><div class="text-sm font-semibold">' + esc(h.title) + '</div>' +
+              (h.detail ? '<div class="text-xs text-ink-muted mt-0.5">' + esc(h.detail) + '</div>' : '') +
+              '</div></div>'
+          );
+        }).join('') +
+      '</div>'
+    );
+  }
+
+  function filteredEvents() {
+    const tid = state.logFilterTeacher;
+    const cid = state.logFilterCourse;
+    return state.events.filter(function (e) {
+      if (tid && (e.teacherIds || []).indexOf(tid) === -1) return false;
+      if (cid && (e.courseIds || []).indexOf(cid) === -1) return false;
+      return true;
+    });
+  }
+
+  function apiBase() {
+    if (window.PLANBAR_API) return String(window.PLANBAR_API).replace(/\/$/, '');
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      return location.origin;
+    }
+    return 'http://localhost:8787';
+  }
+
+  function assistantReplyLocal(text) {
+    const raw = String(text || '').trim();
+    const lower = raw.toLowerCase();
+    const parsed = parseAssistant(raw);
+    if (parsed.ok) {
+      return {
+        text: 'Absence for **' + fullName(parsed.teacher) + '** - ' + parsed.reason + ' - ' + fmtShort(parsed.from) + '-' + fmtShort(parsed.to) + '.\nI can open a change request with ranked substitutes.',
+        action: { label: 'Open change request', kind: 'apply-absence', payload: parsed }
+      };
+    }
+    if (/\b(quotas?|utilisation|utilization|deputat|workload|auslastung)\b/.test(lower)) {
+      const lines = state.teachers.map(function (t) {
+        const u = utilization(t);
+        return fullName(t) + ' - ' + u.used + '/' + u.quota + ' (' + Math.round(u.pct * 100) + '%)';
+      });
+      return { text: 'Current Deputat:\n' + lines.join('\n') };
+    }
+    let matchedTeacher = null;
+    for (let i = 0; i < state.teachers.length; i++) {
+      const t = state.teachers[i];
+      if (lower.indexOf(t.firstName.toLowerCase()) !== -1 || lower.indexOf(t.lastName.toLowerCase()) !== -1) {
+        matchedTeacher = t; break;
+      }
+    }
+    if (matchedTeacher && /\b(schedule|sessions?|stunden|unterricht|plan)\b/.test(lower)) {
+      const mine = state.sessions.filter(function (s) {
+        return s.teacherId === matchedTeacher.id && s.status !== 'cancelled' && s.date >= state.demoDate;
+      }).sort(function (a, b) { return cmpISO(a.date, b.date); }).slice(0, 8);
+      const lines = mine.map(function (s) {
+        const c = courseById(s.courseId);
+        return fmtShort(s.date) + ' - ' + s.time + ' - ' + (c ? c.name : s.courseId);
+      });
+      return { text: lines.length ? fullName(matchedTeacher) + ' upcoming:\n' + lines.join('\n') : fullName(matchedTeacher) + ' has no upcoming sessions.' };
+    }
+    if (matchedTeacher) {
+      const u = utilization(matchedTeacher);
+      return { text: fullName(matchedTeacher) + ' - ' + matchedTeacher.languages.map(function (l) { return LANG_DE[l] || l; }).join(', ') + ' up to ' + matchedTeacher.maxLevel + '\n' + u.used + '/' + u.quota + ' UE (' + Math.round(u.pct * 100) + '%)' };
+    }
+    if (/\b(help|hilfe|what can|wie)\b/.test(lower) || !raw) {
+      return { text: 'Try:\n- Lena Hoffmann is sick 10-14 March\n- Show quotas\n- Jonas Becker schedule' };
+    }
+    return { text: "I couldn't match that. Try an absence (\"Lena Hoffmann is sick 10-14 March\"), \"quotas\", or a teacher name + \"schedule\"." };
+  }
+
+  function sendChat() {
+    const text = String(state.chatInput || '').trim();
+    if (!text) return;
+    if (state.chatBusy) return;
+    state.chat.push({ id: uid('m'), role: 'user', text: text });
+    state.chatInput = '';
+    state.chatBusy = true;
+    state.chat.push({ id: uid('m'), role: 'assistant', text: 'Thinking…', pending: true });
+    render();
+    const history = state.chat
+      .filter(function (m) { return !m.pending && (m.role === 'user' || m.role === 'assistant'); })
+      .slice(0, -1)
+      .slice(-12)
+      .map(function (m) { return { role: m.role, text: m.text }; });
+
+    fetch(apiBase() + '/api/assistant', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: text,
+        history: history,
+        context: { role: state.role, semesterId: state.semesterId || 'all' }
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (reply) {
+      state.chat = state.chat.filter(function (m) { return !m.pending; });
+      state.chat.push({
+        id: uid('m'),
+        role: 'assistant',
+        text: reply.text || 'Done.',
+        action: reply.action || null,
+        mode: reply.mode || null
+      });
+      state.chatBusy = false;
+      render();
+      const sc = document.getElementById('chat-scroll');
+      if (sc) sc.scrollTop = sc.scrollHeight;
+    }).catch(function () {
+      const reply = assistantReplyLocal(text);
+      state.chat = state.chat.filter(function (m) { return !m.pending; });
+      state.chat.push({
+        id: uid('m'),
+        role: 'assistant',
+        text: reply.text + '\n\n_(API offline — local fallback)_',
+        action: reply.action || null,
+        mode: 'local-fallback'
+      });
+      state.chatBusy = false;
+      render();
+    });
+  }
+
+  function formTeacherId() {
+    if (state.role === 'admin') return state.changeForm.teacherId;
+    return state.role;
+  }
+
+  function affectedSessions(teacherId, from, to) {
+    if (!teacherId || !from || !to) return [];
+    return state.sessions.filter(function (s) {
+      return s.teacherId === teacherId && s.status !== 'cancelled' && inRange(s.date, from, to);
+    }).sort(function (a, b) { return cmpISO(a.date, b.date) || a.time.localeCompare(b.time); });
+  }
+
+  function courseUpcomingSessions(teacherId, courseId) {
+    if (!teacherId || !courseId) return [];
+    return state.sessions.filter(function (s) {
+      return s.teacherId === teacherId && s.courseId === courseId && s.status !== 'cancelled' && s.date >= state.demoDate;
+    }).sort(function (a, b) { return cmpISO(a.date, b.date) || a.time.localeCompare(b.time); });
+  }
+
+  function changeSessionList() {
+    const f = state.changeForm;
+    const tid = formTeacherId();
+    if (f.mode === 'course') return courseUpcomingSessions(tid, f.courseId);
+    if (f.ui === 'calendar' && (!f.from || !f.to)) {
+      return state.sessions.filter(function (s) {
+        return s.teacherId === tid && s.status !== 'cancelled' && s.date >= state.demoDate;
+      }).sort(function (a, b) { return cmpISO(a.date, b.date) || a.time.localeCompare(b.time); });
+    }
+    return affectedSessions(tid, f.from, f.to);
+  }
+
+  function ensureChangeDefaults() {
+    const f = state.changeForm;
+    const list = changeSessionList();
+    list.forEach(function (s) {
+      if (f.include[s.id] === undefined) f.include[s.id] = f.ui === 'calendar' ? false : true;
+      if (f.changeType === 'substitute' && f.include[s.id] !== false && !f.selected[s.id]) {
+        const sug = suggestSubstitutes(s);
+        const first = sug.find(function (r) { return !r.conflict; }) || sug[0];
+        if (first) f.selected[s.id] = first.teacher.id;
+      }
+    });
+    return list;
+  }
+
+  function selectedChangeSessions() {
+    return changeSessionList().filter(function (s) { return state.changeForm.include[s.id] === true; });
+  }
+
+  function syncPeriodFromPicks() {
+    const f = state.changeForm;
+    if (f.mode !== 'period') return;
+    const dates = Object.keys(f.include).filter(function (id) { return f.include[id] === true; })
+      .map(function (id) { return sessionById(id); })
+      .filter(Boolean)
+      .map(function (s) { return s.date; })
+      .sort();
+    if (!dates.length) {
+      f.from = '';
+      f.to = '';
+      return;
+    }
+    f.from = dates[0];
+    f.to = dates[dates.length - 1];
+  }
+
+  function setPickSlot(sid, on) {
+    const f = state.changeForm;
+    const s = sessionById(sid);
+    if (!s) return;
+    if (f.mode === 'course' && f.courseId && s.courseId !== f.courseId) return;
+    f.include[sid] = !!on;
+    if (on && f.changeType === 'substitute' && !f.selected[sid]) {
+      const sug = suggestSubstitutes(s);
+      const first = sug.find(function (r) { return !r.conflict; }) || sug[0];
+      if (first) f.selected[sid] = first.teacher.id;
+    }
+    if (f.mode === 'period' || f.ui === 'calendar') syncPeriodFromPicks();
+  }
+
+  let slotDrag = null;
+
+  function bindChangeCalendarDrag() {
+    const root = document.querySelector('[data-testid="calendar"].cal-selecting');
+    if (!root) return;
+    function paint(el, on) {
+      if (!el || el.getAttribute('data-pick-allowed') !== '1') return;
+      const sid = el.getAttribute('data-pick-slot');
+      setPickSlot(sid, on);
+      if (on) el.classList.add('is-on');
+      else el.classList.remove('is-on');
+    }
+    root.querySelectorAll('[data-pick-slot]').forEach(function (el) {
+      el.addEventListener('mousedown', function (e) {
+        e.preventDefault();
+        if (el.getAttribute('data-pick-allowed') !== '1') return;
+        const sid = el.getAttribute('data-pick-slot');
+        const next = !(state.changeForm.include[sid] === true);
+        slotDrag = { on: next };
+        paint(el, next);
+      });
+      el.addEventListener('mouseenter', function () {
+        if (!slotDrag) return;
+        paint(el, slotDrag.on);
+      });
+    });
+  }
+
+  document.addEventListener('mouseup', function () {
+    if (!slotDrag) return;
+    slotDrag = null;
+    if (state.view === 'change') render();
+  });
+
+  function changeTypeLabel(type) {
+    if (type === 'cancel') return 'Cancel';
+    if (type === 'postpone') return 'Postpone';
+    return 'Substitute';
+  }
+
+  function requestBadgeAdmin() {
+    return state.requests.filter(function (r) {
+      return r.status === 'pending_admin' || r.status === 'pending_substitute';
+    }).length;
+  }
+  function requestBadgeTeacher(tid) {
+    let n = 0;
+    state.requests.forEach(function (r) {
+      if (r.status !== 'pending_substitute' && r.status !== 'pending_admin') return;
+      r.items.forEach(function (it) {
+        if (it.proposedTeacherId === tid && it.substituteStatus === 'pending') n++;
+      });
+    });
+    return n;
+  }
+
+  function syncRequestStatus(req) {
+    const items = req.items;
+    const allDec = items.every(function (it) { return it.substituteStatus === 'declined' || it.adminStatus === 'rejected'; });
+    const allAppr = items.every(function (it) { return it.adminStatus === 'approved' || it.substituteStatus === 'declined'; });
+    const anyAppr = items.some(function (it) { return it.adminStatus === 'approved'; });
+    const anyAcc = items.some(function (it) { return it.substituteStatus === 'accepted'; });
+    const pendingSub = items.some(function (it) { return it.substituteStatus === 'pending'; });
+    if (allDec) req.status = 'declined';
+    else if (allAppr && anyAppr) req.status = 'approved';
+    else if (pendingSub) req.status = 'pending_substitute';
+    else if (anyAcc) req.status = 'pending_admin';
+    else req.status = 'pending_admin';
+  }
+
+  function applyApprovedItem(item) {
+    const s = sessionById(item.sessionId);
+    if (!s || !item.proposedTeacherId) return;
+    if (!s.originalTeacherId) s.originalTeacherId = s.teacherId;
+    s.teacherId = item.proposedTeacherId;
+    s.status = 'substituted';
+    item.adminStatus = 'approved';
+  }
+
+  function avatar(t, size) {
+    const sz = size || 32;
+    if (!t) return '';
+    return '<span class="inline-flex items-center justify-center rounded-full text-white font-semibold flex-shrink-0" style="width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * 0.36) + 'px;background:' + t.color + '">' + esc(initials(t)) + '</span>';
+  }
+  function quotaRing(u, size) {
+    const sz = size || 148;
+    const stroke = 11;
+    const r = (sz / 2) - stroke;
+    const circ = 2 * Math.PI * r;
+    const pct = Math.max(0, u.pct);
+    const over = pct > 1;
+    const low = pct < 0.7;
+    const color = over ? '#E76F51' : (low ? '#E9C46A' : '#0E4B6E');
+    const SEM_COLORS = { 'wise-2627': '#0E4B6E', 'sose-27': '#5CB85C', 'wise-2728': '#E9C46A' };
+    const label = u.used + ' / ' + u.quota + ' - ' + Math.round(pct * 100) + '%';
+    let arcs = '';
+    if (activeSemester() === 'all' && u.bySem && u.quota) {
+      let offset = 0;
+      SEMESTERS.forEach(function (s) {
+        const ue = u.bySem[s.id] || 0;
+        if (!ue) return;
+        const seg = Math.min(ue / u.quota, Math.max(0, 1 - offset));
+        const dash = seg * circ;
+        const gap = circ - dash;
+        arcs += '<circle cx="' + (sz / 2) + '" cy="' + (sz / 2) + '" r="' + r + '" fill="none" stroke="' + (SEM_COLORS[s.id] || color) + '" stroke-width="' + stroke + '" stroke-linecap="butt" stroke-dasharray="' + dash.toFixed(2) + ' ' + gap.toFixed(2) + '" stroke-dashoffset="' + (-offset * circ).toFixed(2) + '" />';
+        offset += seg;
+      });
+    } else {
+      const shown = Math.min(pct, 1);
+      const dash = shown * circ;
+      arcs = '<circle cx="' + (sz / 2) + '" cy="' + (sz / 2) + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(2) + ' ' + circ.toFixed(2) + '" />';
+    }
+    return (
+      '<div class="relative inline-flex items-center justify-center" style="width:' + sz + 'px;height:' + sz + 'px" title="' + esc(label) + '">' +
+        '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 ' + sz + ' ' + sz + '" class="block -rotate-90">' +
+          '<circle cx="' + (sz / 2) + '" cy="' + (sz / 2) + '" r="' + r + '" fill="none" stroke="#E3E9EF" stroke-width="' + stroke + '" />' +
+          arcs +
+        '</svg>' +
+        '<div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">' +
+          '<div class="serif text-3xl mono-num leading-none">' + Math.round(pct * 100) + '%</div>' +
+          '<div class="text-[11px] text-ink-muted mono-num mt-1">' + u.used + ' / ' + u.quota + '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function quotaBar(u) {
+    const over = u.pct > 1;
+    const low = u.pct < 0.7;
+    const color = over ? '#E76F51' : (low ? '#E9C46A' : '#0E4B6E');
+    const SEM_COLORS = { 'wise-2627': '#0E4B6E', 'sose-27': '#5CB85C', 'wise-2728': '#E9C46A' };
+    const label = u.used + ' / ' + u.quota + ' - ' + Math.round(u.pct * 100) + '%';
+    let fill = '';
+    if (activeSemester() === 'all' && u.bySem && u.quota) {
+      const parts = SEMESTERS.map(function (s) {
+        const ue = u.bySem[s.id] || 0;
+        if (!ue) return '';
+        const w = (ue / u.quota) * 100;
+        return '<div style="width:' + w + '%;background:' + (SEM_COLORS[s.id] || color) + '"></div>';
+      }).join('');
+      fill = '<div class="quota-stack">' + parts + '</div>';
+    } else {
+      const pct = Math.max(0, Math.min(u.pct, 1.35)) * 100;
+      fill = '<div class="quota-fill" style="width:' + Math.min(pct, 100) + '%;background:' + color + '"></div>';
+    }
+    return '<div class="quota-track" title="' + esc(label) + '">' + fill + '</div>';
+  }
+
+  const CAL_UNIT_MIN = 45;
+  const CAL_DAY_START = 8 * 60 + 30;
+  const CAL_DAY_END = 20 * 60 + 30;
+  const CAL_UNIT_H = 28;
+
+  function sessionUnitSpan(s) {
+    const range = parseTimeRange(s.time);
+    const byTime = Math.max(1, Math.round((range[1] - range[0]) / CAL_UNIT_MIN));
+    return Math.max(byTime, Number(s.units) || 1);
+  }
+
+  function layoutDayEvents(sessions) {
+    const items = sessions.map(function (s) {
+      const range = parseTimeRange(s.time);
+      const start = Math.max(CAL_DAY_START, range[0]);
+      const span = sessionUnitSpan(s);
+      const topUnit = (start - CAL_DAY_START) / CAL_UNIT_MIN;
+      return {
+        session: s,
+        start: start,
+        end: start + span * CAL_UNIT_MIN,
+        top: topUnit * CAL_UNIT_H,
+        height: Math.max(CAL_UNIT_H - 2, span * CAL_UNIT_H - 3),
+        lane: 0,
+        lanes: 1
+      };
+    }).sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+
+    const laneEnds = [];
+    items.forEach(function (it) {
+      let lane = 0;
+      while (lane < laneEnds.length && laneEnds[lane] > it.start) lane++;
+      it.lane = lane;
+      laneEnds[lane] = it.end;
+    });
+    const totalLanes = Math.max(1, laneEnds.length);
+    items.forEach(function (it) {
+      let overlap = 1;
+      items.forEach(function (other) {
+        if (other === it) return;
+        if (other.start < it.end && it.start < other.end) {
+          overlap = Math.max(overlap, other.lane + 1, it.lane + 1);
+        }
+      });
+      it.lanes = Math.max(totalLanes, overlap);
+    });
+    // refine lanes count per overlap cluster
+    items.forEach(function (it) {
+      let maxLane = it.lane;
+      items.forEach(function (other) {
+        if (other.start < it.end && it.start < other.end) maxLane = Math.max(maxLane, other.lane);
+      });
+      it.lanes = maxLane + 1;
+    });
+    return items;
+  }
+
+  function renderWeekCalendar(opts) {
+    opts = opts || {};
+    const teacherId = opts.teacherId || null;
+    const selectable = !!opts.selectable;
+    const includeMap = opts.include || {};
+    const filterCourseId = opts.courseId || null;
+    const dates = weekDates(state.weekStart);
+    const weekLabel = fmtShort(dates[0]) + ' - ' + fmtDate(dates[6], false);
+    const unitCount = Math.round((CAL_DAY_END - CAL_DAY_START) / CAL_UNIT_MIN);
+    const bodyH = unitCount * CAL_UNIT_H;
+
+    const timeLabels = [];
+    for (let u = 0; u < unitCount; u++) {
+      const mins = CAL_DAY_START + u * CAL_UNIT_MIN;
+      const hh = String(Math.floor(mins / 60)).padStart(2, '0');
+      const mm = String(mins % 60).padStart(2, '0');
+      const show = (mins % 60 === 0 || mins % 60 === 30);
+      timeLabels.push(
+        '<div class="cal-time-label">' + (show ? (hh + ':' + mm) : '') + '</div>'
+      );
+    }
+
+    const headCells = dates.map(function (iso) {
+      const d = parseISO(iso);
+      const h = holidayInfo(iso);
+      const isToday = iso === state.demoDate;
+      return (
+        '<div class="p-2 text-center border-l border-paper-3 ' + (h ? 'holiday-col' : '') + '">' +
+          '<div class="text-[11px] uppercase tracking-wide text-ink-muted">' + WEEKDAYS_DE[d.getDay()] + '</div>' +
+          '<div class="serif text-lg leading-tight ' + (isToday ? 'text-pine font-semibold' : '') + '">' + d.getDate() + '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    const dayCols = dates.map(function (iso) {
+      const h = holidayInfo(iso);
+      const daySessions = activeSessions().filter(function (s) {
+        if (s.date !== iso) return false;
+        if (teacherId && s.teacherId !== teacherId) return false;
+        return true;
+      });
+      const laid = layoutDayEvents(daySessions);
+      const events = laid.map(function (it) {
+        const s = it.session;
+        const c = courseById(s.courseId);
+        const t = teacherById(s.teacherId);
+        const conflict = teacherConflict(s.teacherId, s.date, s.time, s.id) || roomConflict(s.room, s.date, s.time, s.id);
+        const widthPct = 100 / it.lanes;
+        const leftPct = it.lane * widthPct;
+        const style =
+          'top:' + it.top + 'px;height:' + it.height + 'px;left:calc(' + leftPct + '% + 2px);width:calc(' + widthPct + '% - 4px);' +
+          '--lang:' + (c ? LANG_COLOR[c.language] : '#0E4B6E');
+        const tipPayload = JSON.stringify({
+          name: c ? c.name : s.courseId,
+          time: s.time,
+          ue: sessionUnitSpan(s) + ' UE',
+          teacher: t ? fullName(t) : '',
+          room: s.room || '',
+          semester: c ? (c.semesterLabel || '') : '',
+          semesterId: c ? (c.semester || '') : '',
+          lang: c ? ((LANG_DE[c.language] || c.language) + ' ' + c.level) : ''
+        });
+        const tipAttrs = ' data-cal-tip="' + esc(tipPayload) + '"';
+        if (selectable) {
+          const allowed = !filterCourseId || s.courseId === filterCourseId;
+          const on = allowed && includeMap[s.id] === true;
+          return (
+            '<div data-pick-slot="' + s.id + '" data-pick-date="' + s.date + '" data-pick-allowed="' + (allowed ? '1' : '0') + '"' + tipAttrs + ' class="cal-event' + (on ? ' is-on' : '') + (!allowed ? ' is-dim' : '') + '" style="' + style + '">' +
+              '<div class="text-[11px] font-semibold leading-tight line-clamp-2">' + esc(c ? c.name : s.courseId) + '</div>' +
+              '<div class="text-[10px] text-ink-muted mono-num mt-0.5">' + esc(s.time.split('-')[0]) + ' - ' + sessionUnitSpan(s) + ' UE</div>' +
+            '</div>'
+          );
+        }
+        return (
+          '<button data-slot="' + s.id + '"' + tipAttrs + ' class="cal-event' + (conflict ? ' ring-1 ring-clay/40' : '') + '" style="' + style + '">' +
+            '<div class="text-[11px] font-semibold leading-tight line-clamp-2">' + esc(c ? c.name : s.courseId) + '</div>' +
+            '<div class="text-[10px] text-ink-muted mono-num mt-0.5">' + esc(s.time.split('-')[0]) + ' - ' + sessionUnitSpan(s) + ' UE</div>' +
+          '</button>'
+        );
+      }).join('');
+      return (
+        '<div class="cal-day-col ' + (h ? 'holiday-col' : '') + '" style="height:' + bodyH + 'px" data-cal-day="' + iso + '">' +
+          events +
+        '</div>'
+      );
+    }).join('');
+
+    return (
+      '<div class="rounded-xl border border-paper-3 bg-white overflow-hidden' + (selectable ? ' cal-selecting' : '') + '" data-testid="calendar">' +
+        '<div class="px-4 py-3 flex flex-wrap items-center gap-3 border-b border-paper-3">' +
+          '<div class="flex items-center gap-1">' +
+            '<button data-action="week-prev" class="w-8 h-8 rounded-md border border-paper-3 hover:bg-paper"><</button>' +
+            '<div class="text-sm font-medium px-2 mono-num min-w-[180px] text-center">' + weekLabel + '</div>' +
+            '<button data-action="week-next" class="w-8 h-8 rounded-md border border-paper-3 hover:bg-paper">></button>' +
+          '</div>' +
+          (selectable ? '<div class="text-xs text-ink-muted">Drag across slots to select</div>' : '') +
+          '<div class="text-[11px] text-ink-muted ml-auto mr-2">1 cell = 45 min UE</div>' +
+          '<button data-action="week-today" class="text-xs font-semibold px-3 py-1.5 rounded-md bg-pine-4 text-pine">Today</button>' +
+        '</div>' +
+        '<div class="cal-grid border-b border-paper-3 bg-white"><div class="p-2 text-[11px] text-ink-muted"></div>' + headCells + '</div>' +
+        '<div class="cal-body overflow-x-auto">' +
+          '<div class="cal-time-rail" style="height:' + bodyH + 'px">' + timeLabels.join('') + '</div>' +
+          dayCols +
+        '</div>' +
+      '</div>'
+    );
+  }
+  function statusPill(status) {
+    const map = {
+      scheduled: 'bg-pine-4 text-pine', substituted: 'bg-gold-2 text-gold-3', cancelled: 'bg-paper-2 text-ink-soft',
+      pending_substitute: 'bg-gold-2 text-gold-3', pending_admin: 'bg-clay-2 text-clay-3',
+      approved: 'bg-moss-2 text-moss', declined: 'bg-paper-2 text-ink-soft', accepted: 'bg-moss-2 text-moss',
+      pending: 'bg-gold-2 text-gold-3', rejected: 'bg-clay-2 text-clay-3'
+    };
+    const label = {
+      scheduled: 'OK', substituted: 'Sub', cancelled: 'Off',
+      pending_substitute: 'Pending', pending_admin: 'Review',
+      approved: 'Done', declined: 'No', accepted: 'Yes', pending: '...', rejected: 'No'
+    };
+    return '<span class="chip inline-flex items-center px-2 py-0.5 rounded-md ' + (map[status] || 'bg-paper-2') + '">' + esc(label[status] || status) + '</span>';
+  }
+
+  function renderHeader() {
+    const isAdmin = state.role === 'admin';
+    const adminBadge = requestBadgeAdmin();
+    const tBadge = isAdmin ? 0 : requestBadgeTeacher(state.role);
+    const nav = isAdmin
+      ? [
+          ['dashboard', 'Dashboard'],
+          ['assistant', 'Assistant'],
+          ['approvals', 'Ticket' + (adminBadge ? ' <span class="ml-1 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-clay text-white text-[10px]">' + adminBadge + '</span>' : '')],
+          ['create', 'Create']
+        ]
+      : [
+          ['personal', 'Schedule'],
+          ['change', 'Change'],
+          ['incoming', 'Ticket' + (tBadge ? ' <span class="ml-1 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-clay text-white text-[10px]">' + tBadge + '</span>' : '')]
+        ];
+    const roleOptions = ['<option value="admin"' + (isAdmin ? ' selected' : '') + '>Admin</option>']
+      .concat(state.teachers.map(function (t) {
+        return '<option value="' + t.id + '"' + (state.role === t.id ? ' selected' : '') + '>' + esc(fullName(t)) + '</option>';
+      })).join('');
+    return (
+      '<header class="sticky top-0 z-30 bg-pine shadow-card">' +
+        '<div class="max-w-[1400px] mx-auto px-5 h-16 flex items-center gap-6">' +
+          '<div class="flex items-center gap-3 min-w-max">' +
+            '<div class="text-white text-lg font-semibold tracking-tight">Planbar</div>' +
+          '</div>' +
+          '<nav class="flex-1 flex items-center gap-1 text-sm text-white/75">' +
+            nav.map(function (n) {
+              const active = state.view === n[0] || (n[0] === 'dashboard' && (state.view === 'teacher' || state.view === 'course' || state.view === 'teacher-form'));
+              return '<button data-nav="' + n[0] + '" class="px-3 py-4 font-medium transition ' + (active ? 'tab-active' : 'hover:text-white') + '">' + n[1] + '</button>';
+            }).join('') +
+          '</nav>' +
+          '<div class="flex items-center gap-3">' +
+            '<div class="hidden md:block text-sm font-medium mono-num text-white/80">' + fmtShort(state.demoDate) + '</div>' +
+            '<select id="semester-switch" class="text-sm bg-white/10 border border-white/25 text-white rounded-md px-3 py-2 font-medium [&>option]:text-ink [&>option]:bg-white" title="Semester">' +
+              '<option value="all"' + (activeSemester() === 'all' ? ' selected' : '') + '>All semesters</option>' +
+              SEMESTERS.map(function (s) {
+                return '<option value="' + s.id + '"' + (activeSemester() === s.id ? ' selected' : '') + '>' + esc(s.label) + '</option>';
+              }).join('') +
+            '</select>' +
+            '<select id="role-switch" class="text-sm bg-white/10 border border-white/25 text-white rounded-md px-3 py-2 font-medium max-w-[200px] [&>option]:text-ink [&>option]:bg-white">' + roleOptions + '</select>' +
+          '</div>' +
+        '</div>' +
+      '</header>'
+    );
+  }
+
+  function renderToasts() {
+    if (!state.toasts.length) return '';
+    return (
+      '<div class="fixed top-20 right-5 z-50 space-y-2 w-[340px]">' +
+        state.toasts.map(function (t) {
+          const bg = t.type === 'error' ? 'bg-clay text-white' : (t.type === 'ok' ? 'bg-pine text-white' : 'bg-ink text-white');
+          return '<div class="toast-enter rounded-xl px-4 py-3 text-sm shadow-pop ' + bg + '">' + esc(t.msg) + '</div>';
+        }).join('') +
+      '</div>'
+    );
+  }
+
+  function kpiCard(label, value) {
+    return (
+      '<div class="rounded-xl bg-white border border-paper-3 p-4">' +
+        '<div class="text-xs text-ink-muted font-medium">' + esc(label) + '</div>' +
+        '<div class="serif text-3xl mt-1 mono-num tracking-tight">' + value + '</div>' +
+      '</div>'
+    );
+  }
+
+  function semesterKpiLabel(base) {
+    const sid = activeSemester();
+    if (sid === 'all') return base;
+    const s = SEMESTERS.find(function (x) { return x.id === sid; });
+    return base + (s ? ' - ' + s.label : '');
+  }
+
+  function renderDashboard() {
+    const openReq = requestBadgeAdmin();
+    let totalUnits = 0, totalQuota = 0;
+    state.teachers.forEach(function (t) {
+      totalUnits += teacherUnits(t.id);
+      totalQuota += t.quota;
+    });
+    const avg = totalQuota ? Math.round((totalUnits / totalQuota) * 100) : 0;
+
+    const teacherList = state.teachers.map(function (t) {
+      const u = utilization(t);
+      return (
+        '<div class="flex items-center gap-3 py-2.5 border-b border-paper-2 last:border-0">' +
+          '<button data-teacher-open="' + t.id + '" class="flex items-center gap-3 min-w-0 flex-1 text-left hover:opacity-80" title="Open profile">' +
+            avatar(t, 32) +
+            '<div class="w-28 min-w-0"><div class="text-sm font-semibold truncate">' + esc(fullName(t)) + '</div></div>' +
+            '<div class="flex-1 pr-2">' + quotaBar(u) + '</div>' +
+          '</button>' +
+          '<button data-teacher-edit="' + t.id + '" class="text-xs font-semibold text-pine px-2 py-1 rounded-md hover:bg-pine-4">Edit</button>' +
+        '</div>'
+      );
+    }).join('');
+
+    const upcomingHolidays = Object.keys(PUBLIC_HOLIDAYS)
+      .filter(function (d) { return d >= state.demoDate && d <= '2027-12-31'; })
+      .slice(0, 5)
+      .map(function (d) {
+        return '<button data-jump-week="' + mondayOf(d) + '" class="flex justify-between gap-2 w-full text-left text-xs py-1 hover:text-pine"><span>' + esc(PUBLIC_HOLIDAYS[d].split(' (')[0]) + '</span><span class="mono-num text-ink-muted">' + fmtShort(d) + '</span></button>';
+      }).join('');
+
+    const selected = state.selectedSlotId ? sessionById(state.selectedSlotId) : null;
+    let detail = '';
+    if (selected) {
+      const c = courseById(selected.courseId);
+      const t = teacherById(selected.teacherId);
+      const orig = teacherById(selected.originalTeacherId);
+      const tc = teacherConflict(selected.teacherId, selected.date, selected.time, selected.id);
+      const rc = roomConflict(selected.room, selected.date, selected.time, selected.id);
+      detail =
+        '<div class="rounded-xl bg-white border border-paper-3 p-4">' +
+          '<div class="flex items-start justify-between gap-2"><div><div class="mb-1">' + semesterTag(c) + '</div><div class="serif text-xl leading-tight">' + esc(c.name) + '</div></div><button data-action="clear-slot" class="text-ink-muted text-sm">x</button></div>' +
+          '<div class="text-sm text-ink-soft mt-1">' + fmtDate(selected.date, true) + ' - ' + esc(selected.time) + '</div>' +
+          '<div class="mt-3 space-y-1.5 text-sm">' +
+            '<div>' + esc(LANG_DE[c.language]) + ' ' + esc(c.level) + ' - ' + esc(selected.room) + '</div>' +
+            '<div class="flex items-center gap-2">' + avatar(t, 22) + ' <span>' + esc(fullName(t)) + (orig && orig.id !== t.id ? ' -> ' + esc(fullName(orig)) : '') + '</span></div>' +
+            (tc || rc ? '<div class="text-clay text-xs mt-1">Conflict</div>' : '') +
+          '</div></div>';
+    }
+
+    return (
+      '<div data-testid="dashboard" class="space-y-6">' +
+        '<h1 class="serif text-3xl">Dashboard</h1>' +
+        '<div class="grid grid-cols-3 gap-3">' +
+          kpiCard(semesterKpiLabel('Units'), totalUnits.toLocaleString('en-GB') + ' <span class="text-xl text-ink-muted">/ ' + totalQuota.toLocaleString('en-GB') + '</span>') +
+          kpiCard(semesterKpiLabel('Utilisation'), avg + '%') +
+          kpiCard('Requests', String(openReq)) +
+        '</div>' +
+        renderWeekCalendar() +
+        '<div class="grid lg:grid-cols-3 gap-4">' +
+          '<div class="lg:col-span-2 rounded-xl bg-white border border-paper-3 p-5" data-testid="quota-bars">' +
+            '<div class="flex items-center justify-between gap-3 mb-3">' +
+              '<h2 class="font-semibold">Teachers</h2>' +
+              '<button data-action="teacher-add" class="text-xs font-semibold px-3 py-1.5 rounded-md bg-pine text-white">Add</button>' +
+            '</div>' +
+            teacherList +
+          '</div>' +
+          '<div class="space-y-4">' + detail +
+            '<div class="rounded-xl bg-white border border-paper-3 p-4"><div class="font-semibold mb-2">Holidays</div>' + upcomingHolidays + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function emptyTeacherForm() {
+    return {
+      firstName: '',
+      lastName: '',
+      languages: ['German'],
+      maxLevel: 'B1',
+      quota: 480,
+      color: TEACHER_COLORS[state.teachers.length % TEACHER_COLORS.length],
+      preferredDays: PREF_DAYS.slice()
+    };
+  }
+
+  function openTeacherEditor(id) {
+    if (id === 'new') {
+      state.teacherEditor = 'new';
+      state.teacherForm = emptyTeacherForm();
+    } else {
+      const t = teacherById(id);
+      if (!t) return;
+      state.teacherEditor = id;
+      state.teacherForm = {
+        firstName: t.firstName,
+        lastName: t.lastName,
+        languages: (t.languages || []).filter(function (l) { return LANGS.indexOf(l) !== -1; }),
+        maxLevel: t.maxLevel,
+        quota: t.quota,
+        color: t.color,
+        preferredDays: (t.preferredDays && t.preferredDays.length) ? t.preferredDays.slice() : PREF_DAYS.slice()
+      };
+    }
+    state.view = 'teacher-form';
+    render();
+  }
+
+  function readTeacherForm() {
+    const g = function (id) { return document.getElementById(id); };
+    const f = state.teacherForm;
+    if (g('tf-first')) f.firstName = g('tf-first').value;
+    if (g('tf-last')) f.lastName = g('tf-last').value;
+    if (g('tf-level')) f.maxLevel = g('tf-level').value;
+    if (g('tf-quota')) f.quota = Number(g('tf-quota').value) || 0;
+    if (g('tf-color')) f.color = g('tf-color').value;
+    const langs = [];
+    LANGS.forEach(function (l) {
+      const el = document.getElementById('tf-lang-' + l);
+      if (el && el.checked) langs.push(l);
+    });
+    const days = [];
+    PREF_DAYS.forEach(function (d) {
+      const el = document.getElementById('tf-day-' + d);
+      if (el && el.checked) days.push(d);
+    });
+    if (document.getElementById('tf-first')) {
+      f.languages = langs;
+      f.preferredDays = days;
+    }
+  }
+
+  function saveTeacher() {
+    readTeacherForm();
+    const f = state.teacherForm;
+    if (!f.firstName.trim() || !f.lastName.trim()) { toast('Enter first and last name.', 'error'); return; }
+    if (!f.languages.length) { toast('Select at least one language.', 'error'); return; }
+    if (!f.preferredDays.length) { toast('Select at least one preferred day.', 'error'); return; }
+    if (!f.quota || f.quota < 1) { toast('Quota must be at least 1.', 'error'); return; }
+    if (state.teacherEditor === 'new') {
+      let base = f.firstName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'teacher';
+      let id = base;
+      let n = 1;
+      while (teacherById(id)) { id = base + (++n); }
+      const teacher = {
+        id: id,
+        firstName: f.firstName.trim(),
+        lastName: f.lastName.trim(),
+        languages: f.languages.slice(),
+        maxLevel: f.maxLevel,
+        quota: Number(f.quota),
+        color: f.color || TEACHER_COLORS[state.teachers.length % TEACHER_COLORS.length],
+        preferredDays: f.preferredDays.slice()
+      };
+      state.teachers.push(teacher);
+      logEvent('slot', 'Teacher added: ' + fullName(teacher),
+        teacher.languages.map(function (l) { return LANG_DE[l] || l; }).join(', ') + ' - ' + teacher.maxLevel + ' - ' + teacher.quota + ' UE',
+        { teacherIds: [id], courseIds: [] });
+      toast('Added ' + fullName(teacher) + '.', 'ok');
+      state.teacherEditor = null;
+      openTeacherDetail(id);
+      return;
+    } else {
+      const t = teacherById(state.teacherEditor);
+      if (!t) return;
+      t.firstName = f.firstName.trim();
+      t.lastName = f.lastName.trim();
+      t.languages = f.languages.slice();
+      t.maxLevel = f.maxLevel;
+      t.quota = Number(f.quota);
+      t.color = f.color || t.color;
+      t.preferredDays = f.preferredDays.slice();
+      logEvent('plan', 'Teacher updated: ' + fullName(t),
+        t.languages.map(function (l) { return LANG_DE[l] || l; }).join(', ') + ' - ' + t.maxLevel + ' - ' + t.quota + ' UE',
+        { teacherIds: [t.id], courseIds: [] });
+      toast('Updated ' + fullName(t) + '.', 'ok');
+      state.teacherEditor = null;
+      openTeacherDetail(t.id);
+      return;
+    }
+  }
+
+  function renderTeacherFormPage() {
+    if (state.teacherEditor == null) {
+      return '<div class="space-y-4"><button data-action="back-dashboard" class="text-sm font-semibold text-pine"><- Dashboard</button><p class="text-ink-muted">Nothing to edit.</p></div>';
+    }
+    const f = state.teacherForm;
+    const isNew = state.teacherEditor === 'new';
+    const inp = 'w-full text-sm border border-paper-3 rounded-md px-3 py-2 bg-white';
+    const langChecks = LANGS.map(function (l) {
+      const on = f.languages.indexOf(l) !== -1;
+      return '<label class="inline-flex items-center gap-1.5 text-sm mr-4 mb-2"><input type="checkbox" id="tf-lang-' + l + '" ' + (on ? 'checked' : '') + ' /> ' + esc(LANG_DE[l] || l) + '</label>';
+    }).join('');
+    const dayChecks = PREF_DAYS.map(function (d) {
+      const on = (f.preferredDays || []).indexOf(d) !== -1;
+      return '<label class="inline-flex items-center gap-1.5 text-sm mr-4 mb-2"><input type="checkbox" id="tf-day-' + d + '" ' + (on ? 'checked' : '') + ' /> ' + WEEKDAYS_SHORT[d] + '</label>';
+    }).join('');
+    return (
+      '<div data-testid="teacher-form" class="max-w-2xl space-y-6">' +
+        '<button data-action="teacher-cancel" class="text-sm font-semibold text-pine"><- Back</button>' +
+        '<h1 class="serif text-3xl">' + (isNew ? 'Add teacher' : 'Edit teacher') + '</h1>' +
+        '<div class="rounded-xl bg-white border border-paper-3 p-6 space-y-4">' +
+          '<div class="grid sm:grid-cols-2 gap-4">' +
+            '<label class="block"><span class="text-xs font-medium text-ink-muted">First name</span><input id="tf-first" class="mt-1 ' + inp + '" value="' + esc(f.firstName) + '" /></label>' +
+            '<label class="block"><span class="text-xs font-medium text-ink-muted">Last name</span><input id="tf-last" class="mt-1 ' + inp + '" value="' + esc(f.lastName) + '" /></label>' +
+            '<label class="block sm:col-span-2"><span class="text-xs font-medium text-ink-muted">Languages</span><div class="mt-2">' + langChecks + '</div></label>' +
+            '<label class="block sm:col-span-2"><span class="text-xs font-medium text-ink-muted">Preferred days (Mon-Sat)</span><div class="mt-2">' + dayChecks + '</div></label>' +
+            '<label class="block"><span class="text-xs font-medium text-ink-muted">Max level</span><select id="tf-level" class="mt-1 ' + inp + '">' +
+              LEVELS.map(function (l) { return '<option' + (f.maxLevel === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') +
+            '</select></label>' +
+            '<label class="block"><span class="text-xs font-medium text-ink-muted">Quota (UE)</span><input id="tf-quota" type="number" min="1" max="2000" class="mt-1 ' + inp + '" value="' + esc(f.quota) + '" /></label>' +
+            '<label class="block"><span class="text-xs font-medium text-ink-muted">Color</span><input id="tf-color" type="color" class="mt-1 h-10 w-full border border-paper-3 rounded-md bg-white" value="' + esc(f.color) + '" /></label>' +
+          '</div>' +
+          '<div class="flex gap-2 pt-2">' +
+            '<button data-action="teacher-save" class="px-4 py-2.5 rounded-md bg-pine text-white text-sm font-semibold">Save</button>' +
+            '<button data-action="teacher-cancel" class="px-4 py-2.5 rounded-md border border-paper-3 text-sm font-semibold">Cancel</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function openTeacherDetail(tid) {
+    if (!teacherById(tid)) return;
+    state.focusTeacherId = tid;
+    state.focusCourseId = null;
+    state.selectedSlotId = null;
+    state.teacherEditor = null;
+    state.view = 'teacher';
+    render();
+  }
+
+  function openCourseDetail(courseId, sessionId) {
+    if (!courseById(courseId)) return;
+    state.focusCourseId = courseId;
+    state.focusTeacherId = null;
+    state.selectedSlotId = sessionId || null;
+    state.teacherEditor = null;
+    state.view = 'course';
+    render();
+  }
+
+  function renderTeacherDetail() {
+    const t = teacherById(state.focusTeacherId);
+    if (!t) {
+      return '<div class="space-y-4"><button data-action="back-dashboard" class="text-sm font-semibold text-pine"><- Dashboard</button><p class="text-ink-muted">Teacher not found.</p></div>';
+    }
+    const u = utilization(t);
+    const sessions = state.sessions.filter(function (s) {
+      return s.teacherId === t.id && s.status !== 'cancelled' && s.date >= state.demoDate;
+    }).sort(function (a, b) { return cmpISO(a.date, b.date) || a.time.localeCompare(b.time); });
+    const upcoming = sessions.slice(0, 16);
+    const reqs = state.requests.filter(function (r) { return r.teacherId === t.id; }).slice().reverse();
+    const sessionRows = upcoming.map(function (s) {
+      const c = courseById(s.courseId);
+      return (
+        '<button data-course-open="' + s.courseId + '" data-session-focus="' + s.id + '" class="flex items-center gap-3 w-full text-left py-2.5 border-b border-paper-2 hover:text-pine">' +
+          '<div class="w-14 text-xs font-semibold mono-num">' + fmtShort(s.date) + '</div>' +
+          '<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 min-w-0">' + (c ? semesterTag(c) : '') +
+            '<div class="text-sm font-semibold truncate">' + esc(c ? c.name : s.courseId) + '</div></div>' +
+            '<div class="text-xs text-ink-muted">' + esc(s.time) + ' - ' + esc(s.room) + '</div></div>' +
+          (s.status === 'substituted' ? statusPill('substituted') : '') +
+        '</button>'
+      );
+    });
+    const reqRows = reqs.map(function (r) {
+      return '<div class="flex items-center justify-between py-2 border-b border-paper-2 text-sm"><span>' + esc(r.reason) + ' - ' + fmtShort(r.from) + (r.from !== r.to ? '-' + fmtShort(r.to) : '') + '</span>' + statusPill(r.status) + '</div>';
+    });
+    return (
+      '<div data-testid="teacher-detail" class="space-y-6">' +
+        '<button data-action="back-dashboard" class="text-sm font-semibold text-pine"><- Dashboard</button>' +
+        '<div class="flex flex-wrap items-center justify-between gap-4">' +
+          '<div class="flex items-center gap-4">' + avatar(t, 56) +
+            '<div><h1 class="serif text-3xl">' + esc(fullName(t)) + '</h1>' +
+            '<div class="text-sm text-ink-soft mt-1">' + esc(t.languages.map(function (l) { return LANG_DE[l] || l; }).join(' - ')) + ' - ' + esc(t.maxLevel) +
+              ((t.preferredDays && t.preferredDays.length)
+                ? ' - Pref ' + t.preferredDays.map(function (d) { return WEEKDAYS_SHORT[d]; }).join('/')
+                : '') +
+            '</div></div>' +
+          '</div>' +
+          '<div class="flex gap-2">' +
+            '<button data-teacher-edit-goto="' + t.id + '" class="px-4 py-2 rounded-md border border-paper-3 text-sm font-semibold">Edit</button>' +
+            '<button data-teacher-change="' + t.id + '" class="px-4 py-2 rounded-md bg-pine text-white text-sm font-semibold">Request change</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid md:grid-cols-3 gap-4">' +
+          '<div class="rounded-xl bg-white border border-paper-3 p-5 flex flex-col items-center justify-center">' +
+            quotaRing(u, 148) +
+          '</div>' +
+          '<div class="md:col-span-2 rounded-xl bg-white border border-paper-3 p-5">' +
+            '<div class="font-semibold mb-2">Courses by semester</div>' +
+            renderSemesterCourseList(t.id, { clickable: true }) +
+          '</div>' +
+        '</div>' +
+        renderWeekCalendar({ teacherId: t.id }) +
+        '<div class="grid lg:grid-cols-2 gap-4">' +
+          '<div class="rounded-xl bg-white border border-paper-3 p-5">' +
+            '<div class="font-semibold mb-2">Upcoming</div>' +
+            renderCollapsibleList('upcoming', sessionRows) +
+          '</div>' +
+          '<div class="rounded-xl bg-white border border-paper-3 p-5">' +
+            '<div class="font-semibold mb-2">Requests</div>' +
+            renderCollapsibleList('requests', reqRows) +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderCourseDetail() {
+    const c = courseById(state.focusCourseId);
+    if (!c) {
+      return '<div class="space-y-4"><button data-action="back-dashboard" class="text-sm font-semibold text-pine"><- Dashboard</button><p class="text-ink-muted">Course not found.</p></div>';
+    }
+    const t = teacherById(c.teacherId);
+    const sessions = state.sessions.filter(function (s) { return s.courseId === c.id; })
+      .sort(function (a, b) { return cmpISO(a.date, b.date) || a.time.localeCompare(b.time); });
+    const upcoming = sessions.filter(function (s) { return s.date >= state.demoDate && s.status !== 'cancelled'; });
+    const past = sessions.filter(function (s) { return s.date < state.demoDate || s.status === 'cancelled'; });
+    const totalUE = sessions.filter(function (s) { return s.status !== 'cancelled'; }).reduce(function (n, s) { return n + s.units; }, 0);
+    function sessionRow(s) {
+      const sub = s.originalTeacherId && s.originalTeacherId !== s.teacherId ? teacherById(s.teacherId) : null;
+      const focus = state.selectedSlotId === s.id;
+      return (
+        '<button data-jump-session="' + s.id + '" class="flex items-center gap-3 w-full text-left py-2.5 border-b border-paper-2 ' + (focus ? 'bg-pine-4/50 -mx-2 px-2 rounded-md' : 'hover:text-pine') + '">' +
+          '<div class="w-14 text-xs font-semibold mono-num">' + fmtShort(s.date) + '</div>' +
+          '<div class="flex-1 min-w-0"><div class="text-sm font-medium">' + esc(s.time) + ' - ' + esc(s.room) + '</div>' +
+            (sub ? '<div class="text-xs text-ink-muted">Sub: ' + esc(fullName(sub)) + '</div>' : '') +
+          '</div>' +
+          (s.status !== 'scheduled' ? statusPill(s.status) : '') +
+        '</button>'
+      );
+    }
+    return (
+      '<div data-testid="course-detail" class="space-y-6">' +
+        '<button data-action="back-dashboard" class="text-sm font-semibold text-pine"><- Dashboard</button>' +
+        '<div class="flex flex-wrap items-start justify-between gap-4">' +
+          '<div>' +
+            '<div class="flex items-center gap-2 mb-1 flex-wrap">' + semesterTag(c) +
+              '<span class="w-2.5 h-2.5 rounded-full" style="background:' + (LANG_COLOR[c.language] || '#0E4B6E') + '"></span>' +
+              '<span class="text-xs font-semibold text-ink-muted">' + esc(LANG_DE[c.language] || c.language) + ' ' + esc(c.level) + '</span></div>' +
+            '<h1 class="serif text-3xl">' + esc(c.name) + '</h1>' +
+            '<div class="text-sm text-ink-soft mt-1">' + courseDaysLabel(c) + ' - ' + esc(c.time) + ' - ' + esc(c.room) + '</div>' +
+          '</div>' +
+          '<div class="flex gap-2">' +
+            (t ? '<button data-teacher-open="' + t.id + '" class="px-4 py-2 rounded-md border border-paper-3 text-sm font-semibold">' + esc(fullName(t)) + '</button>' : '') +
+            '<button data-jump-week="' + mondayOf(upcoming[0] ? upcoming[0].date : c.start) + '" class="px-4 py-2 rounded-md bg-pine text-white text-sm font-semibold">Show in calendar</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
+          kpiCard('Sessions', String(sessions.filter(function (s) { return s.status !== 'cancelled'; }).length)) +
+          kpiCard('Upcoming', String(upcoming.length)) +
+          kpiCard('Units', totalUE + ' UE') +
+          kpiCard('Period', fmtShort(c.start) + ' - ' + fmtShort(c.end)) +
+        '</div>' +
+        '<div class="grid lg:grid-cols-2 gap-4">' +
+          '<div class="rounded-xl bg-white border border-paper-3 p-5">' +
+            '<div class="font-semibold mb-2">Upcoming sessions</div>' +
+            (upcoming.length ? upcoming.map(sessionRow).join('') : '<p class="text-sm text-ink-muted">None</p>') +
+          '</div>' +
+          '<div class="rounded-xl bg-white border border-paper-3 p-5">' +
+            '<div class="font-semibold mb-2">Teacher</div>' +
+            (t
+              ? '<button data-teacher-open="' + t.id + '" class="flex items-center gap-3 w-full text-left py-2 hover:opacity-80">' + avatar(t, 40) +
+                  '<div><div class="font-semibold">' + esc(fullName(t)) + '</div><div class="text-xs text-ink-muted">' + esc(t.languages.map(function (l) { return LANG_DE[l] || l; }).join(' - ')) + ' - ' + esc(t.maxLevel) + '</div></div></button>' +
+                  '<div class="mt-3">' + quotaBar(utilization(t)) + '</div>'
+              : '<p class="text-sm text-ink-muted">Unassigned</p>') +
+            '<div class="font-semibold mt-6 mb-2">Earlier</div>' +
+            (past.slice(-8).reverse().map(sessionRow).join('') || '<p class="text-sm text-ink-muted">None</p>') +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function previewCreate() {
+    const f = state.createForm;
+    if (!f.start || !f.end) return { sessions: [], skipped: [], units: 0 };
+    const skipped = [], sessions = [];
+    let d = parseISO(f.start);
+    const end = parseISO(f.end);
+    const weekday = Number(f.weekday);
+    const units = Number(f.units) || 2;
+    while (d <= end) {
+      const iso = toISO(d);
+      if (d.getDay() === weekday) {
+        const h = holidayInfo(iso);
+        if (h) skipped.push({ iso: iso, name: h.name });
+        else sessions.push({ date: iso, units: units });
+      }
+      d.setDate(d.getDate() + 1);
+    }
+    return { sessions: sessions, skipped: skipped, units: sessions.length * units };
+  }
+
+  function renderCreate() {
+    const f = state.createForm;
+    const prev = previewCreate();
+    const qualified = state.teachers.filter(function (t) { return canTeach(t, f.language, f.level); });
+    const teacherOpts = ['<option value="">Select a teacher...</option>'].concat(qualified.map(function (t) {
+      return '<option value="' + t.id + '"' + (f.teacherId === t.id ? ' selected' : '') + '>' + esc(fullName(t)) + '</option>';
+    })).join('');
+    let impact = '';
+    if (f.teacherId) {
+      const t = teacherById(f.teacherId);
+      const u = utilization(t);
+      const after = u.used + prev.units;
+      const addUe = prev.units;
+      const addPctOfQuota = t.quota ? (addUe / t.quota) * 100 : 0;
+      const fillW = t.quota ? Math.max(0, Math.min(100, (after / t.quota) * 100)) : 0;
+      const usedShare = after > 0 ? (u.used / after) * 100 : 0;
+      const addShare = after > 0 ? (addUe / after) * 100 : 0;
+      impact = '<div class="mt-4 p-3 rounded-xl bg-paper">' +
+        '<div class="flex justify-between text-sm mb-2 gap-3">' +
+          '<span>' + esc(fullName(t)) + '</span>' +
+          '<span class="mono-num font-semibold text-right">' +
+            '<span class="text-ink-muted">' + u.used + ' / ' + t.quota + '</span>' +
+            (addUe
+              ? ' <span style="color:#3A7A3A">+' + addUe + ' UE · +' + Math.round(addPctOfQuota) + '%</span>'
+              : '') +
+          '</span>' +
+        '</div>' +
+        '<div class="quota-track" title="' + esc(u.used + ' + ' + addUe + ' -> ' + after + ' / ' + t.quota) + '">' +
+          '<div class="quota-stack" style="width:' + fillW + '%">' +
+            (usedShare ? '<div style="width:' + usedShare + '%;background:#0E4B6E"></div>' : '') +
+            (addShare ? '<div style="width:' + addShare + '%;background:#5CB85C"></div>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    const skipList = prev.skipped.slice(0, 8).map(function (s) {
+      return '<li class="flex justify-between gap-2"><span>' + fmtShort(s.iso) + '</span><span class="text-ink-muted truncate">' + esc(s.name.split(' (')[0]) + '</span></li>';
+    }).join('');
+    const field = function (label, inner) {
+      return '<label class="block"><span class="text-xs font-medium text-ink-muted">' + label + '</span><div class="mt-1">' + inner + '</div></label>';
+    };
+    const inp = 'w-full text-sm border border-paper-3 rounded-md px-3 py-2 bg-white';
+    return (
+      '<div data-testid="create-slot" class="grid lg:grid-cols-5 gap-6">' +
+        '<div class="lg:col-span-3 rounded-xl bg-white border border-paper-3 p-6 space-y-4">' +
+          '<h1 class="serif text-3xl">Create</h1>' +
+          '<div class="grid sm:grid-cols-2 gap-3">' +
+            field('Name', '<input id="cf-name" class="' + inp + '" value="' + esc(f.name) + '" placeholder="Deutsch B1 Intensiv" />') +
+            field('Room', '<select id="cf-room" class="' + inp + '">' + ROOMS.map(function (r) { return '<option' + (f.room === r ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') + '</select>') +
+            field('Language', '<select id="cf-language" class="' + inp + '">' + LANGS.map(function (l) { return '<option value="' + l + '"' + (f.language === l ? ' selected' : '') + '>' + esc(LANG_DE[l] || l) + '</option>'; }).join('') + '</select>') +
+            field('Level', '<select id="cf-level" class="' + inp + '">' + LEVELS.map(function (l) { return '<option' + (f.level === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select>') +
+            field('Weekday', '<select id="cf-weekday" class="' + inp + '">' + [1,2,3,4,5,6].map(function (d) { return '<option value="' + d + '"' + (Number(f.weekday) === d ? ' selected' : '') + '>' + WEEKDAYS[d] + '</option>'; }).join('') + '</select>') +
+            field('Time', '<select id="cf-time" class="' + inp + '">' + TIMES.map(function (t) { return '<option' + (f.time === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>') +
+            field('Start', '<input id="cf-start" type="date" min="2027-01-01" max="2027-12-31" class="' + inp + '" value="' + esc(f.start) + '" />') +
+            field('End', '<input id="cf-end" type="date" min="2027-01-01" max="2027-12-31" class="' + inp + '" value="' + esc(f.end) + '" />') +
+            field('UE', '<input id="cf-units" type="number" min="1" max="8" class="' + inp + '" value="' + esc(f.units) + '" />') +
+            field('Teacher', '<select id="cf-teacher" class="' + inp + '">' + teacherOpts + '</select>') +
+          '</div>' + impact +
+          '<button data-action="create-slot" class="px-4 py-2.5 rounded-md bg-pine text-white text-sm font-semibold">Create</button>' +
+        '</div>' +
+        '<div class="lg:col-span-2 rounded-xl bg-white border border-paper-3 p-6">' +
+          '<div class="serif text-4xl mono-num">' + prev.sessions.length + '</div>' +
+          '<div class="text-sm text-ink-soft mt-1">' + prev.units + ' UE - ' + WEEKDAYS[Number(f.weekday)] + 's</div>' +
+          (prev.skipped.length
+            ? '<div class="mt-5 text-sm font-semibold">' + prev.skipped.length + ' skipped</div><ul class="mt-2 text-xs space-y-0.5 max-h-56 overflow-auto text-ink-soft">' + skipList + (prev.skipped.length > 8 ? '<li>+' + (prev.skipped.length - 8) + '</li>' : '') + '</ul>'
+            : '') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderPersonal() {
+    const t = teacherById(state.role);
+    if (!t) return '<p>Switch to a teacher role to see a personal schedule.</p>';
+    const u = utilization(t);
+    const mine = state.sessions.filter(function (s) {
+      return s.teacherId === t.id && s.status !== 'cancelled' && s.date >= state.demoDate;
+    }).sort(function (a, b) { return cmpISO(a.date, b.date) || a.time.localeCompare(b.time); });
+    const upcoming = mine.slice(0, 16);
+    const myReqs = state.requests.filter(function (r) { return r.teacherId === t.id; }).slice().reverse();
+    const rows = upcoming.map(function (s) {
+      const c = courseById(s.courseId);
+      return (
+        '<div class="flex items-center gap-3 py-2.5 border-b border-paper-2">' +
+          '<div class="w-14 text-xs font-semibold mono-num">' + fmtShort(s.date) + '</div>' +
+          '<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 min-w-0">' + (c ? semesterTag(c) : '') +
+            '<div class="text-sm font-semibold truncate">' + esc(c ? c.name : s.courseId) + '</div></div>' +
+            '<div class="text-xs text-ink-muted">' + esc(s.time) + ' - ' + esc(s.room) + '</div></div>' +
+          (s.status === 'substituted' ? statusPill('substituted') : '') +
+        '</div>'
+      );
+    });
+    const reqList = myReqs.map(function (r) {
+      return '<div class="flex items-center justify-between py-2 border-b border-paper-2 text-sm"><span>' + esc(r.reason) + ' - ' + fmtShort(r.from) + (r.from !== r.to ? '-' + fmtShort(r.to) : '') + '</span>' + statusPill(r.status) + '</div>';
+    });
+    return (
+      '<div data-testid="personal" class="space-y-6">' +
+        '<div class="flex flex-wrap items-center justify-between gap-4">' +
+          '<div class="flex items-center gap-4">' + avatar(t, 56) +
+            '<div><h1 class="serif text-3xl">' + esc(fullName(t)) + '</h1>' +
+            '<div class="text-sm text-ink-soft mt-1">' + esc(t.languages.map(function (l) { return LANG_DE[l] || l; }).join(' - ')) + ' - ' + esc(t.maxLevel) + '</div></div>' +
+          '</div>' +
+          '<button data-nav="change" data-testid="report-absence" class="px-4 py-2.5 rounded-md bg-pine text-white text-sm font-semibold">Request change</button>' +
+        '</div>' +
+        '<div class="rounded-xl bg-white border border-paper-3 p-5 flex flex-wrap items-start gap-6">' +
+          '<div class="flex-shrink-0 pt-2">' + quotaRing(u, 132) + '</div>' +
+          '<div class="flex-1 min-w-[220px]">' +
+            '<div class="font-semibold mb-2">Courses by semester</div>' +
+            renderSemesterCourseList(t.id, { clickable: false }) +
+          '</div>' +
+        '</div>' +
+        renderWeekCalendar({ teacherId: t.id }) +
+        '<div class="grid lg:grid-cols-2 gap-4">' +
+          '<div class="rounded-xl bg-white border border-paper-3 p-5">' +
+            '<div class="font-semibold mb-2">Upcoming</div>' +
+            renderCollapsibleList('upcoming', rows) +
+          '</div>' +
+          '<div class="rounded-xl bg-white border border-paper-3 p-5">' +
+            '<div class="font-semibold mb-2">Requests</div>' +
+            renderCollapsibleList('requests', reqList) +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderChange() {
+    const isAdmin = state.role === 'admin';
+    const f = state.changeForm;
+    if (!isAdmin) f.teacherId = state.role;
+    const tid = formTeacherId();
+    const myCourses = state.courses.filter(function (c) { return c.teacherId === tid; });
+    if (f.mode === 'course' && !f.courseId && myCourses[0]) f.courseId = myCourses[0].id;
+    const list = ensureChangeDefaults();
+    const included = list.filter(function (s) { return f.include[s.id] === true || (f.ui !== 'calendar' && f.include[s.id] !== false); });
+    const needsSub = f.changeType === 'substitute';
+    const inp = 'mt-1 w-full text-sm border border-paper-3 rounded-md px-3 py-2 bg-white';
+    const calUi = f.ui === 'calendar';
+
+    const modeTabs =
+      '<div class="inline-flex rounded-lg border border-paper-3 p-1 bg-paper-2/60">' +
+        [['course', 'By course'], ['period', 'By period']].map(function (m) {
+          const on = f.mode === m[0];
+          return '<button data-change-mode="' + m[0] + '" class="px-3 py-1.5 rounded-md text-sm font-semibold ' + (on ? 'bg-white text-pine shadow-sm' : 'text-ink-muted hover:text-ink') + '">' + m[1] + '</button>';
+        }).join('') +
+      '</div>';
+
+    const uiTabs =
+      '<div class="inline-flex rounded-lg border border-paper-3 p-1 bg-paper-2/60">' +
+        [['list', 'List'], ['calendar', 'Calendar']].map(function (m) {
+          const on = f.ui === m[0];
+          return '<button data-change-ui="' + m[0] + '" class="px-3 py-1.5 rounded-md text-sm font-semibold ' + (on ? 'bg-white text-pine shadow-sm' : 'text-ink-muted hover:text-ink') + '">' + m[1] + '</button>';
+        }).join('') +
+      '</div>';
+
+    const typeTabs =
+      '<div class="flex flex-wrap gap-2">' +
+        [['substitute', 'Substitute'], ['postpone', 'Postpone'], ['cancel', 'Cancel']].map(function (m) {
+          const on = f.changeType === m[0];
+          return '<button data-change-type="' + m[0] + '" class="px-3 py-1.5 rounded-md text-sm font-semibold border ' + (on ? 'bg-pine text-white border-pine' : 'border-paper-3 text-ink-soft hover:bg-paper') + '">' + m[1] + '</button>';
+        }).join('') +
+      '</div>';
+
+    const teacherSelect = isAdmin
+      ? '<label class="block"><span class="text-xs font-medium text-ink-muted">Teacher</span><select id="ch-teacher" class="' + inp + '">' +
+          state.teachers.map(function (x) { return '<option value="' + x.id + '"' + (f.teacherId === x.id ? ' selected' : '') + '>' + esc(fullName(x)) + '</option>'; }).join('') +
+        '</select></label>'
+      : '';
+
+    const courseSelect = f.mode === 'course'
+      ? '<label class="block"><span class="text-xs font-medium text-ink-muted">Course</span><select id="ch-course" class="' + inp + '">' +
+          (myCourses.length
+            ? coursesBySemester(tid).map(function (g) {
+                if (!g.courses.length) return '';
+                return '<optgroup label="' + esc(g.label) + '">' +
+                  g.courses.map(function (c) {
+                    return '<option value="' + c.id + '"' + (f.courseId === c.id ? ' selected' : '') + '>' +
+                      esc('[' + g.label + '] ' + c.name) + '</option>';
+                  }).join('') +
+                '</optgroup>';
+              }).join('')
+            : '<option value="">No courses</option>') +
+        '</select></label>'
+      : '';
+
+    const periodFields = f.mode === 'period' && !calUi
+      ? '<label class="block"><span class="text-xs font-medium text-ink-muted">From</span><input id="ch-from" type="date" min="2027-01-01" max="2027-12-31" class="' + inp + '" value="' + esc(f.from) + '" /></label>' +
+        '<label class="block"><span class="text-xs font-medium text-ink-muted">To</span><input id="ch-to" type="date" min="2027-01-01" max="2027-12-31" class="' + inp + '" value="' + esc(f.to) + '" /></label>'
+      : (f.mode === 'period' && calUi && f.from && f.to
+        ? '<div class="text-sm text-ink-soft flex items-end pb-2"><span class="mono-num font-semibold">' + fmtShort(f.from) + (f.from !== f.to ? ' - ' + fmtShort(f.to) : '') + '</span><span class="text-xs text-ink-muted ml-2">from calendar</span></div>'
+        : '');
+
+    const postponeField = f.changeType === 'postpone'
+      ? '<label class="block"><span class="text-xs font-medium text-ink-muted">Postpone by</span><select id="ch-postpone" class="' + inp + '">' +
+          [1, 2, 3, 4].map(function (w) {
+            return '<option value="' + w + '"' + (Number(f.postponeWeeks) === w ? ' selected' : '') + '>' + w + ' week' + (w > 1 ? 's' : '') + '</option>';
+          }).join('') +
+        '</select></label>'
+      : '';
+
+    function sessionExtra(s, on) {
+      if (!on) return '';
+      if (needsSub) {
+        const selectedId = f.selected[s.id];
+        const sug = suggestSubstitutes(s);
+        const cards = sug.slice(0, 4).map(function (r) {
+          const active = selectedId === r.teacher.id;
+          return (
+            '<button data-pick-sub="' + s.id + ':' + r.teacher.id + '" class="text-left w-full rounded-md border p-3 transition ' +
+              (active ? 'border-pine bg-pine-4' : 'border-paper-3 bg-white hover:border-paper-4') + (r.conflict ? ' opacity-50' : '') + '">' +
+              '<div class="flex items-center gap-2">' + avatar(r.teacher, 28) +
+                '<div class="flex-1 min-w-0">' +
+                  '<div class="text-sm font-semibold truncate">' + esc(fullName(r.teacher)) + '</div>' +
+                  '<div class="text-[11px] text-ink-muted mono-num">' + r.used + ' -> ' + r.after + ' / ' + r.teacher.quota + '</div>' +
+                '</div>' +
+                (r.conflict ? '<span class="text-clay text-xs font-semibold">Busy</span>' : '') +
+                (r.overflow && !r.conflict ? '<span class="text-clay text-xs font-semibold">Over</span>' : '') +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+        return '<div class="grid sm:grid-cols-2 gap-2 mt-3" data-testid="substitutes">' + (cards || '<p class="text-sm text-clay">No substitute</p>') + '</div>';
+      }
+      if (f.changeType === 'postpone') {
+        return '<div class="mt-2 text-xs text-ink-muted">New date: <span class="mono-num font-semibold text-ink-soft">' + fmtShort(addDays(s.date, 7 * (Number(f.postponeWeeks) || 1))) + '</span></div>';
+      }
+      if (f.changeType === 'cancel') {
+        return '<div class="mt-2 text-xs text-clay font-semibold">Will be cancelled</div>';
+      }
+      return '';
+    }
+
+    function sessionMatchesFilter(s) {
+      const q = String(f.listFilter || '').trim().toLowerCase();
+      if (!q) return true;
+      const c = courseById(s.courseId);
+      const hay = [
+        c ? c.name : s.courseId,
+        s.date,
+        fmtShort(s.date),
+        fmtDate(s.date, true),
+        s.time,
+        s.room,
+        c ? (LANG_DE[c.language] || c.language) : '',
+        c ? c.level : ''
+      ].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }
+
+    const visibleList = list.filter(sessionMatchesFilter);
+    const sessionBlocks = visibleList.map(function (s) {
+      const c = courseById(s.courseId);
+      const on = calUi ? f.include[s.id] === true : f.include[s.id] !== false;
+      return (
+        '<div class="rounded-xl border border-paper-3 bg-white p-4 ' + (on ? '' : 'opacity-50') + '" data-testid="affected-session">' +
+          '<div class="flex items-start gap-3">' +
+            '<input type="checkbox" data-toggle-include="' + s.id + '" ' + (on ? 'checked' : '') + ' class="mt-1" />' +
+            '<div class="flex-1">' +
+              '<div class="font-semibold">' + esc(c ? c.name : s.courseId) + '</div>' +
+              '<div class="text-xs text-ink-muted mt-0.5">' + fmtDate(s.date, true) + ' - ' + esc(s.time) + ' - ' + esc(s.room) + '</div>' +
+              sessionExtra(s, on) +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    const picked = included.filter(function (s) { return calUi ? f.include[s.id] === true : f.include[s.id] !== false; });
+    const ready = calUi
+      ? picked.length > 0
+      : (f.mode === 'course' ? !!f.courseId : !!(f.from && f.to));
+    const emptyHint = f.mode === 'course' ? 'Select a course' : (calUi ? 'Drag slots on the calendar' : 'Select a date range');
+
+    const listToolbar =
+      '<div class="flex flex-wrap items-center gap-2">' +
+        '<div class="font-semibold mr-auto">' + picked.length + ' session' + (picked.length === 1 ? '' : 's') + ' - ' + changeTypeLabel(f.changeType) +
+          (f.listFilter && visibleList.length !== list.length ? ' <span class="text-ink-muted font-medium"> - ' + visibleList.length + ' shown</span>' : '') +
+        '</div>' +
+        '<button type="button" data-change-select="all" class="text-xs font-semibold px-2.5 py-1.5 rounded-md border border-paper-3 hover:bg-paper">Select all</button>' +
+        '<button type="button" data-change-select="none" class="text-xs font-semibold px-2.5 py-1.5 rounded-md border border-paper-3 hover:bg-paper">Deselect</button>' +
+        '<input id="ch-list-filter" type="search" placeholder="Filter..." class="text-sm border border-paper-3 rounded-md px-3 py-1.5 bg-white min-w-[140px] w-44" value="' + esc(f.listFilter || '') + '" />' +
+      '</div>';
+
+    const calendarBlock = renderWeekCalendar({
+      teacherId: tid,
+      selectable: true,
+      include: f.include,
+      courseId: f.mode === 'course' ? f.courseId : null
+    });
+
+    const selectedDetail = calUi && picked.length
+      ? '<div class="space-y-3"><div class="font-semibold">' + picked.length + ' selected - ' + changeTypeLabel(f.changeType) + '</div>' +
+          picked.map(function (s) {
+            const c = courseById(s.courseId);
+            return (
+              '<div class="rounded-xl border border-paper-3 bg-white p-4">' +
+                '<div class="font-semibold">' + esc(c ? c.name : s.courseId) + '</div>' +
+                '<div class="text-xs text-ink-muted mt-0.5">' + fmtDate(s.date, true) + ' - ' + esc(s.time) + ' - ' + esc(s.room) + '</div>' +
+                sessionExtra(s, true) +
+              '</div>'
+            );
+          }).join('') +
+        '</div>'
+      : '';
+
+    return (
+      '<div data-testid="change-request" class="space-y-5">' +
+        '<div class="flex flex-wrap items-center justify-between gap-3">' +
+          '<h1 class="serif text-3xl">Change</h1>' +
+          '<div class="flex flex-wrap items-center gap-2">' + modeTabs + uiTabs + '</div>' +
+        '</div>' +
+        '<div class="rounded-xl bg-white border border-paper-3 p-5 space-y-4">' +
+          '<div><div class="text-xs font-medium text-ink-muted mb-2">Action</div>' + typeTabs + '</div>' +
+          '<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">' +
+            teacherSelect + courseSelect + periodFields + postponeField +
+            '<label class="block"><span class="text-xs font-medium text-ink-muted">Reason</span><select id="ch-reason" class="' + inp + '">' +
+              REASONS.map(function (r) { return '<option' + (f.reason === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') +
+            '</select></label>' +
+            '<label class="block sm:col-span-2"><span class="text-xs font-medium text-ink-muted">Note</span><input id="ch-note" class="' + inp + '" value="' + esc(f.note) + '" /></label>' +
+          '</div>' +
+        '</div>' +
+        (calUi
+          ? '<div class="space-y-4">' + calendarBlock + (selectedDetail || '<div class="rounded-xl border border-dashed border-paper-4 p-6 text-center text-ink-muted text-sm">' + emptyHint + '</div>') + '</div>'
+          : (!ready
+            ? '<div class="rounded-xl border border-dashed border-paper-4 p-8 text-center text-ink-muted text-sm">' + emptyHint + '</div>'
+            : '<div class="space-y-3">' + listToolbar + (sessionBlocks || '<p class="text-sm text-ink-muted">' + (list.length ? 'No matches' : 'None') + '</p>') + '</div>'
+          )
+        ) +
+        '<button data-action="send-request" data-testid="send-request" class="px-4 py-2.5 rounded-md bg-pine text-white text-sm font-semibold">Send</button>' +
+      '</div>'
+    );
+  }
+
+  function renderIncoming() {
+    const tid = state.role;
+    const t = teacherById(tid);
+    if (!t) return '<p class="text-sm">Switch to a teacher role to see tickets.</p>';
+    const items = [];
+    state.requests.forEach(function (r) {
+      r.items.forEach(function (it, idx) {
+        if (it.proposedTeacherId === tid) items.push({ req: r, item: it, idx: idx });
+      });
+    });
+    items.sort(function (a, b) { return (a.req.createdAt < b.req.createdAt ? 1 : -1); });
+    const pending = items.filter(function (x) { return x.item.substituteStatus === 'pending' && x.req.status !== 'declined' && x.item.adminStatus !== 'approved'; });
+    const rest = items.filter(function (x) { return pending.indexOf(x) === -1; });
+    function card(x) {
+      const s = sessionById(x.item.sessionId);
+      if (!s) return '';
+      const c = courseById(s.courseId);
+      const from = teacherById(x.req.teacherId);
+      const used = teacherUnits(tid);
+      const after = x.item.substituteStatus === 'accepted' || s.teacherId === tid ? used : used + s.units;
+      const already = s.teacherId === tid && s.status === 'substituted';
+      return (
+        '<div class="rounded-xl bg-white border border-paper-3 p-5" data-testid="incoming-card">' +
+          '<div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3">' + avatar(from, 36) +
+            '<div><div class="font-semibold">' + esc(c.name) + '</div><div class="text-xs text-ink-muted">' + esc(fullName(from)) + ' - ' + esc(changeTypeLabel(x.req.changeType || 'substitute')) + ' - ' + esc(x.req.reason) + '</div></div></div>' +
+            statusPill(x.item.adminStatus === 'approved' ? 'approved' : x.item.substituteStatus) +
+          '</div>' +
+          renderRequestFlow(x.req) +
+          '<div class="mt-3 text-sm text-ink-soft">' + fmtDate(s.date, true) + ' - ' + esc(s.time) + ' - ' + esc(s.room) + '</div>' +
+          '<div class="mt-1 text-xs mono-num text-ink-muted">' + used + ' -> ' + (already ? used : after) + ' / ' + t.quota + '</div>' +
+          (x.item.substituteStatus === 'pending' && x.item.adminStatus !== 'approved'
+            ? '<div class="mt-4 flex gap-2"><button data-respond="' + x.req.id + ':' + x.idx + ':accepted" class="px-3 py-2 rounded-md bg-pine text-white text-sm font-semibold">Accept</button><button data-respond="' + x.req.id + ':' + x.idx + ':declined" class="px-3 py-2 rounded-md border border-paper-3 text-sm font-semibold">Decline</button></div>'
+            : '') +
+        '</div>'
+      );
+    }
+    const mine = state.requests.filter(function (r) { return r.teacherId === tid; }).slice().reverse();
+    const mineCards = mine.map(function (r) {
+      const logOpen = state.openTicketLog === r.id;
+      return (
+        '<div class="rounded-xl bg-white border border-paper-3 p-5">' +
+          '<div class="flex items-start justify-between gap-3">' +
+            '<div><div class="font-semibold">' + esc(changeTypeLabel(r.changeType || 'substitute')) + '</div>' +
+              '<div class="text-xs text-ink-muted">' + esc(r.reason) + ' - ' + fmtShort(r.from) + (r.from !== r.to ? '-' + fmtShort(r.to) : '') + '</div></div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button data-ticket-log="' + r.id + '" class="text-xs font-semibold px-2.5 py-1 rounded-md border border-paper-3 hover:bg-paper ' + (logOpen ? 'bg-pine-4 text-pine border-pine/30' : '') + '">Log</button>' +
+              statusPill(r.status) +
+            '</div>' +
+          '</div>' +
+          renderRequestFlow(r) +
+          (logOpen ? '<div class="mt-4"><div class="text-xs font-semibold text-ink-muted uppercase tracking-wide">Process history</div>' + renderTicketHistory(r) + '</div>' : '') +
+        '</div>'
+      );
+    }).join('');
+    return (
+      '<div data-testid="incoming" class="space-y-6">' +
+        '<h1 class="serif text-3xl">Ticket</h1>' +
+        '<div class="space-y-3">' +
+          '<div class="font-semibold">Incoming</div>' +
+          (pending.length ? pending.map(card).join('') : '<div class="rounded-xl border border-dashed border-paper-4 p-8 text-center text-ink-muted text-sm">None</div>') +
+          (rest.length ? '<div class="font-semibold pt-2 text-sm text-ink-muted">Earlier</div>' + rest.map(card).join('') : '') +
+        '</div>' +
+        '<div class="space-y-3">' +
+          '<div class="font-semibold">My requests</div>' +
+          (mineCards || '<div class="rounded-xl border border-dashed border-paper-4 p-8 text-center text-ink-muted text-sm">None</div>') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderApprovals() {
+    const open = state.requests.filter(function (r) { return r.status === 'pending_admin' || r.status === 'pending_substitute'; });
+    const closed = state.requests.filter(function (r) { return r.status === 'approved' || r.status === 'declined'; });
+    function block(r) {
+      const t = teacherById(r.teacherId);
+      const logOpen = state.openTicketLog === r.id;
+      const canApprove = r.status === 'pending_admin' || r.status === 'pending_substitute';
+      return (
+        '<div class="rounded-xl bg-white border border-paper-3 p-5" data-testid="approval-card">' +
+          '<div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3">' + avatar(t, 36) +
+            '<div><div class="font-semibold">' + esc(fullName(t)) + '</div><div class="text-xs text-ink-muted">' +
+              esc(changeTypeLabel(r.changeType || 'substitute')) + ' - ' + esc(r.reason) + ' - ' + fmtShort(r.from) + (r.from !== r.to ? '-' + fmtShort(r.to) : '') +
+              (r.mode === 'course' && r.courseId && courseById(r.courseId) ? ' - ' + esc(courseById(r.courseId).name) : '') +
+            '</div></div>' +
+          '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button data-ticket-log="' + r.id + '" class="text-xs font-semibold px-2.5 py-1 rounded-md border border-paper-3 hover:bg-paper ' + (logOpen ? 'bg-pine-4 text-pine border-pine/30' : '') + '">Log</button>' +
+              statusPill(r.status) +
+            '</div>' +
+          '</div>' +
+          renderRequestFlow(r) +
+          (logOpen
+            ? '<div class="mt-4"><div class="text-xs font-semibold text-ink-muted uppercase tracking-wide">Process history</div>' + renderTicketHistory(r) + '</div>'
+            : '') +
+          (canApprove
+            ? '<div class="mt-4 flex gap-2"><button data-admin-approve="' + r.id + '" class="px-3 py-2 rounded-md bg-pine text-white text-sm font-semibold">Approve</button><button data-admin-reject="' + r.id + '" class="px-3 py-2 rounded-md border border-paper-3 text-sm font-semibold">Reject</button></div>'
+            : '') +
+        '</div>'
+      );
+    }
+    const events = filteredEvents();
+    const timeline = events.map(function (e) {
+      const day = e.ts.slice(0, 10);
+      const ticketId = e.requestId || '';
+      const left = ticketId
+        ? '<div class="w-16 flex-shrink-0 pt-0.5"><div class="text-[10px] font-semibold mono-num text-pine leading-tight break-all" title="Ticket unique id">' + esc(ticketId) + '</div></div>'
+        : '';
+      return (
+        '<div class="flex gap-3 py-3 border-b border-paper-2 last:border-0">' +
+          left +
+          '<div class="min-w-0"><div class="text-[11px] text-ink-muted mono-num">' + fmtShort(day) + '</div><div class="text-sm font-semibold">' + esc(e.title) + '</div>' +
+          (e.detail ? '<div class="text-xs text-ink-muted mt-0.5">' + esc(e.detail) + '</div>' : '') + '</div>' +
+        '</div>'
+      );
+    }).join('');
+    const teacherOpts = ['<option value="">All teachers</option>'].concat(state.teachers.map(function (t) {
+      return '<option value="' + t.id + '"' + (state.logFilterTeacher === t.id ? ' selected' : '') + '>' + esc(fullName(t)) + '</option>';
+    })).join('');
+    const courseOpts = ['<option value="">All courses</option>'].concat(state.courses.map(function (c) {
+      const tag = c.semesterLabel ? '[' + c.semesterLabel + '] ' : '';
+      return '<option value="' + c.id + '"' + (state.logFilterCourse === c.id ? ' selected' : '') + '>' + esc(tag + c.name) + '</option>';
+    })).join('');
+    return (
+      '<div data-testid="approvals" class="space-y-6">' +
+        '<h1 class="serif text-3xl">Ticket</h1>' +
+        (open.length ? open.map(block).join('') : '<div class="rounded-xl border border-dashed border-paper-4 p-8 text-center text-ink-muted text-sm">None pending</div>') +
+        (closed.length ? '<div class="space-y-3"><div class="font-semibold">Closed</div>' + closed.map(block).join('') + '</div>' : '') +
+        '<div class="rounded-xl bg-white border border-paper-3 p-5" data-testid="event-log">' +
+          '<div class="flex flex-wrap items-end gap-3 mb-4">' +
+            '<div class="font-semibold mr-auto">Log</div>' +
+            '<label class="block"><span class="text-xs font-medium text-ink-muted">Teacher</span><select id="log-teacher" class="mt-1 block text-sm border border-paper-3 rounded-md px-3 py-2 bg-white min-w-[160px]">' + teacherOpts + '</select></label>' +
+            '<label class="block"><span class="text-xs font-medium text-ink-muted">Course</span><select id="log-course" class="mt-1 block text-sm border border-paper-3 rounded-md px-3 py-2 bg-white min-w-[180px]">' + courseOpts + '</select></label>' +
+          '</div>' +
+          (timeline || '<p class="text-sm text-ink-muted">No matching events</p>') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderAssistant() {
+    const suggestions = ['Lena Hoffmann is sick 10-14 March', 'Show quotas', 'Jonas Becker schedule'];
+    const messages = state.chat.map(function (m) {
+      const bubble = m.role === 'user' ? 'msg-user ml-auto' : 'msg-bot';
+      const body = esc(m.text).replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      return (
+        '<div class="flex ' + (m.role === 'user' ? 'justify-end' : 'justify-start') + '">' +
+          '<div class="max-w-[85%] px-4 py-3 text-sm leading-relaxed ' + bubble + '">' + body +
+            (m.action ? '<div class="mt-3"><button data-chat-action="' + esc(m.id) + '" class="px-3 py-1.5 rounded-md bg-pine text-white text-xs font-semibold">' + esc(m.action.label) + '</button></div>' : '') +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+    return (
+      '<div data-testid="assistant" class="max-w-3xl mx-auto flex flex-col" style="height:calc(100vh - 8rem)">' +
+        '<div class="flex items-center justify-between gap-3 mb-4">' +
+          '<h1 class="serif text-3xl">Assistant</h1>' +
+          '<button data-action="reset-demo" class="text-xs font-semibold text-ink-muted hover:text-ink">Reset</button>' +
+        '</div>' +
+        '<div class="flex-1 rounded-xl bg-paper-2/60 border border-paper-3 overflow-hidden flex flex-col min-h-0">' +
+          '<div id="chat-scroll" class="chat-scroll flex-1 overflow-y-auto p-5 space-y-3">' + messages + '</div>' +
+          '<div class="border-t border-paper-3 bg-white p-4 space-y-3">' +
+            '<div class="flex flex-wrap gap-1.5">' +
+              suggestions.map(function (s) {
+                return '<button data-chat-suggest="' + esc(s) + '" class="text-xs px-2.5 py-1 rounded-full bg-paper-2 hover:bg-paper-3 text-ink-soft">' + esc(s) + '</button>';
+              }).join('') +
+            '</div>' +
+            '<div class="flex gap-2">' +
+              '<input id="chat-input" class="flex-1 text-sm border border-paper-3 rounded-md px-3 py-2.5 bg-white" placeholder="Message Assistant..." value="' + esc(state.chatInput) + '"' + (state.chatBusy ? ' disabled' : '') + ' />' +
+              '<button data-action="chat-send" class="px-4 py-2.5 rounded-md bg-pine text-white text-sm font-semibold' + (state.chatBusy ? ' opacity-60' : '') + '"' + (state.chatBusy ? ' disabled' : '') + '>' + (state.chatBusy ? '...' : 'Send') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function render() {
+    const root = document.getElementById('app');
+    const scroll = window.scrollY;
+    const view = state.view;
+    let body = '';
+    if (view === 'dashboard') body = renderDashboard();
+    else if (view === 'create') body = renderCreate();
+    else if (view === 'personal') body = renderPersonal();
+    else if (view === 'change') body = renderChange();
+    else if (view === 'incoming') body = renderIncoming();
+    else if (view === 'approvals') body = renderApprovals();
+    else if (view === 'assistant' || view === 'insights') body = renderAssistant();
+    else if (view === 'teacher') body = renderTeacherDetail();
+    else if (view === 'course') body = renderCourseDetail();
+    else if (view === 'teacher-form') body = renderTeacherFormPage();
+    else body = renderDashboard();
+    root.innerHTML =
+      renderHeader() +
+      '<main class="max-w-[1400px] mx-auto px-5 py-6 pb-10">' + body + '</main>' +
+      renderToasts();
+    bind();
+    window.scrollTo(0, scroll);
+    if (view === 'assistant' || view === 'insights') {
+      const sc = document.getElementById('chat-scroll');
+      if (sc) sc.scrollTop = sc.scrollHeight;
+    }
+  }
+
+  function readCreateForm() {
+    const g = function (id) { return document.getElementById(id); };
+    const f = state.createForm;
+    if (g('cf-name')) f.name = g('cf-name').value;
+    if (g('cf-room')) f.room = g('cf-room').value;
+    if (g('cf-language')) f.language = g('cf-language').value;
+    if (g('cf-level')) f.level = g('cf-level').value;
+    if (g('cf-weekday')) f.weekday = Number(g('cf-weekday').value);
+    if (g('cf-time')) f.time = g('cf-time').value;
+    if (g('cf-start')) f.start = g('cf-start').value;
+    if (g('cf-end')) f.end = g('cf-end').value;
+    if (g('cf-units')) f.units = Number(g('cf-units').value) || 2;
+    if (g('cf-teacher')) f.teacherId = g('cf-teacher').value;
+  }
+
+  function readChangeForm() {
+    const g = function (id) { return document.getElementById(id); };
+    const f = state.changeForm;
+    if (g('ch-teacher')) f.teacherId = g('ch-teacher').value;
+    if (g('ch-course')) f.courseId = g('ch-course').value;
+    if (g('ch-from')) f.from = g('ch-from').value;
+    if (g('ch-to')) f.to = g('ch-to').value;
+    if (g('ch-postpone')) f.postponeWeeks = Number(g('ch-postpone').value) || 1;
+    if (g('ch-reason')) f.reason = g('ch-reason').value;
+    if (g('ch-note')) f.note = g('ch-note').value;
+  }
+
+  function setViewForRole(role, preferred) {
+    const adminViews = { dashboard: 1, create: 1, approvals: 1, assistant: 1, change: 1, teacher: 1, course: 1, 'teacher-form': 1 };
+    const teacherViews = { personal: 1, change: 1, incoming: 1, course: 1 };
+    if (state.view === 'insights') state.view = 'assistant';
+    if (role === 'admin') {
+      state.view = preferred && adminViews[preferred] ? preferred : (adminViews[state.view] ? state.view : 'dashboard');
+    } else {
+      state.focusTeacherId = null;
+      state.focusCourseId = null;
+      state.view = preferred && teacherViews[preferred] ? preferred : (teacherViews[state.view] ? state.view : 'personal');
+    }
+  }
+
+  function sendRequest() {
+    readChangeForm();
+    const f = state.changeForm;
+    const tid = formTeacherId();
+    const changeType = f.changeType || 'substitute';
+    if (!tid) { toast('Choose a teacher.', 'error'); return; }
+    if (f.mode === 'course' && !f.courseId) { toast('Choose a course.', 'error'); return; }
+    if (f.ui !== 'calendar' && f.mode === 'period' && (!f.from || !f.to)) { toast('Choose a date range.', 'error'); return; }
+    if (f.ui === 'calendar') syncPeriodFromPicks();
+    const list = changeSessionList().filter(function (s) {
+      return f.ui === 'calendar' ? f.include[s.id] === true : f.include[s.id] !== false;
+    });
+    if (!list.length) { toast('No sessions selected.', 'error'); return; }
+    const items = [];
+    for (let i = 0; i < list.length; i++) {
+      const sid = list[i].id;
+      if (changeType === 'substitute') {
+        const sub = f.selected[sid];
+        if (!sub) { toast('Pick a substitute for every selected session (or uncheck it).', 'error'); return; }
+        const sug = suggestSubstitutes(list[i]);
+        const row = sug.find(function (r) { return r.teacher.id === sub; });
+        if (row && row.conflict) { toast(fullName(row.teacher) + ' has a conflict on ' + fmtShort(list[i].date) + '. Pick someone else.', 'error'); return; }
+        items.push({ sessionId: sid, proposedTeacherId: sub, substituteStatus: 'pending', adminStatus: 'pending' });
+      } else {
+        items.push({
+          sessionId: sid,
+          proposedTeacherId: null,
+          substituteStatus: 'accepted',
+          adminStatus: 'pending',
+          postponeWeeks: changeType === 'postpone' ? (Number(f.postponeWeeks) || 1) : null
+        });
+      }
+    }
+    const dates = list.map(function (s) { return s.date; }).sort();
+    const from = f.mode === 'period' ? f.from : dates[0];
+    const to = f.mode === 'period' ? f.to : dates[dates.length - 1];
+    const req = {
+      id: uid('cr'),
+      teacherId: tid,
+      mode: f.mode,
+      changeType: changeType,
+      courseId: f.mode === 'course' ? f.courseId : null,
+      postponeWeeks: changeType === 'postpone' ? (Number(f.postponeWeeks) || 1) : null,
+      from: from,
+      to: to,
+      reason: f.reason,
+      note: f.note,
+      createdAt: state.demoDate + 'T12:15:00',
+      status: changeType === 'substitute' ? 'pending_substitute' : 'pending_admin',
+      items: items,
+      history: []
+    };
+    state.requests.push(req);
+    const names = [];
+    items.forEach(function (it) {
+      if (!it.proposedTeacherId) return;
+      const n = fullName(teacherById(it.proposedTeacherId));
+      if (names.indexOf(n) === -1) names.push(n);
+    });
+    const courseIds = [];
+    const teacherIds = [tid];
+    items.forEach(function (it) {
+      const s = sessionById(it.sessionId);
+      if (s && courseIds.indexOf(s.courseId) === -1) courseIds.push(s.courseId);
+      if (it.proposedTeacherId && teacherIds.indexOf(it.proposedTeacherId) === -1) teacherIds.push(it.proposedTeacherId);
+    });
+    let detail = changeTypeLabel(changeType) + ' - ' + f.reason + ' - ' + fmtShort(from) + '-' + fmtShort(to) + ' - ' + items.length + ' session(s)';
+    if (changeType === 'postpone') detail += ' - +' + req.postponeWeeks + 'w';
+    if (names.length) detail += ' -> ' + names.join(', ');
+    pushRequestHistory(req, 'filed', 'Request filed', detail);
+    logEvent('absence', 'Change request filed: ' + fullName(teacherById(tid)), detail,
+      { teacherIds: teacherIds, courseIds: courseIds, requestId: req.id });
+    toast(changeType === 'substitute' ? ('Request sent to ' + names.join(', ') + '.') : (changeTypeLabel(changeType) + ' request sent for review.'), 'ok');
+    f.note = ''; f.selected = {}; f.include = {};
+    if (f.mode === 'period') { f.from = ''; f.to = ''; }
+    if (state.role === 'admin') state.view = 'approvals';
+    else state.view = 'incoming';
+    render();
+  }
+
+  function respondItem(reqId, idx, decision) {
+    const req = state.requests.find(function (r) { return r.id === reqId; });
+    if (!req) return;
+    const it = req.items[idx];
+    if (!it || it.substituteStatus !== 'pending') return;
+    it.substituteStatus = decision;
+    syncRequestStatus(req);
+    const sub = teacherById(it.proposedTeacherId);
+    const s = sessionById(it.sessionId);
+    const c = s ? courseById(s.courseId) : null;
+    const meta = { teacherIds: [req.teacherId, it.proposedTeacherId], courseIds: s ? [s.courseId] : [], requestId: req.id };
+    const detail = c ? c.name + ' - ' + fmtShort(s.date) : '';
+    if (decision === 'accepted') {
+      pushRequestHistory(req, 'substitute', fullName(sub) + ' accepted', detail);
+      logEvent('absence', fullName(sub) + ' accepted', detail, meta);
+      toast('Accepted.', 'ok');
+    } else {
+      pushRequestHistory(req, 'substitute', fullName(sub) + ' declined', detail);
+      logEvent('decline', fullName(sub) + ' declined', detail, meta);
+      toast('Declined.', 'info');
+    }
+    render();
+  }
+
+  function applyCancelItem(item) {
+    const s = sessionById(item.sessionId);
+    if (!s) return;
+    s.status = 'cancelled';
+    item.adminStatus = 'approved';
+  }
+
+  function applyPostponeItem(item, weeks) {
+    const s = sessionById(item.sessionId);
+    if (!s) return;
+    const w = weeks || item.postponeWeeks || 1;
+    s.date = addDays(s.date, 7 * w);
+    item.adminStatus = 'approved';
+  }
+
+  function adminApprove(reqId) {
+    const req = state.requests.find(function (r) { return r.id === reqId; });
+    if (!req) return;
+    if (state.role !== 'admin') { toast('Only Admin can approve. The requester cannot approve their own request.', 'error'); return; }
+    const changeType = req.changeType || 'substitute';
+    let n = 0;
+    req.items.forEach(function (it) {
+      if (changeType === 'substitute') {
+        if (it.substituteStatus === 'declined') return;
+        if (!it.proposedTeacherId) return;
+        applyApprovedItem(it);
+        n++;
+      } else if (changeType === 'cancel') {
+        applyCancelItem(it);
+        n++;
+      } else if (changeType === 'postpone') {
+        applyPostponeItem(it, req.postponeWeeks);
+        n++;
+      }
+    });
+    if (changeType !== 'substitute') {
+      req.status = 'approved';
+    } else {
+      syncRequestStatus(req);
+    }
+    const t = teacherById(req.teacherId);
+    const teacherIds = [req.teacherId];
+    const courseIds = [];
+    req.items.forEach(function (it) {
+      if (it.proposedTeacherId && teacherIds.indexOf(it.proposedTeacherId) === -1) teacherIds.push(it.proposedTeacherId);
+      const s = sessionById(it.sessionId);
+      if (s && courseIds.indexOf(s.courseId) === -1) courseIds.push(s.courseId);
+    });
+    const approveDetail = changeTypeLabel(changeType) + ' - ' + req.reason + ' - ' + fmtShort(req.from) + '-' + fmtShort(req.to) + ' - ' + n + ' session(s)';
+    pushRequestHistory(req, 'admin', 'Admin approved', approveDetail);
+    logEvent('approve', changeTypeLabel(changeType) + ' approved: ' + fullName(t), approveDetail,
+      { teacherIds: teacherIds, courseIds: courseIds, requestId: req.id });
+    toast('Approved.', 'ok');
+    state.view = 'approvals';
+    state.weekStart = mondayOf(req.from);
+    render();
+  }
+
+  function adminReject(reqId) {
+    const req = state.requests.find(function (r) { return r.id === reqId; });
+    if (!req) return;
+    if (state.role !== 'admin') { toast('Only Admin can reject this request.', 'error'); return; }
+    req.items.forEach(function (it) { it.adminStatus = 'rejected'; });
+    req.status = 'declined';
+    const courseIds = [];
+    req.items.forEach(function (it) {
+      const s = sessionById(it.sessionId);
+      if (s && courseIds.indexOf(s.courseId) === -1) courseIds.push(s.courseId);
+    });
+    const rejectDetail = req.reason + ' - ' + fmtShort(req.from) + '-' + fmtShort(req.to);
+    pushRequestHistory(req, 'admin', 'Admin rejected', rejectDetail);
+    logEvent('decline', 'Request rejected: ' + fullName(teacherById(req.teacherId)), rejectDetail,
+      { teacherIds: [req.teacherId], courseIds: courseIds, requestId: req.id });
+    toast('Rejected.', 'info');
+    render();
+  }
+
+  function createSlot() {
+    readCreateForm();
+    const f = state.createForm;
+    if (!f.name.trim()) { toast('Please enter a course name.', 'error'); return; }
+    if (!f.teacherId) { toast('Please assign a qualified teacher.', 'error'); return; }
+    if (!f.start || !f.end || f.start > f.end) { toast('Check the date range.', 'error'); return; }
+    const t = teacherById(f.teacherId);
+    if (!canTeach(t, f.language, f.level)) { toast(fullName(t) + ' is not qualified for this language/level.', 'error'); return; }
+    const sem = semesterForDate(f.start);
+    const course = {
+      id: uid('c'), name: f.name.trim(), language: f.language, level: f.level,
+      weekday: Number(f.weekday), weekdays: [Number(f.weekday)], time: f.time, start: f.start, end: f.end,
+      units: Number(f.units) || 2, room: f.room, teacherId: f.teacherId,
+      semester: sem.id, semesterLabel: sem.label, ue2027: 0, ue2028: 0
+    };
+    const sessions = generateSessions(course);
+    if (!sessions.length) { toast('That range produces no sessions (all dates are holidays, or the weekday never occurs).', 'error'); return; }
+    state.courses.push(course);
+    state.sessions = state.sessions.concat(sessions);
+    logEvent('slot', 'Slot created: ' + course.name,
+      WEEKDAYS[course.weekday] + 's ' + course.time + ' - ' + sessions.length + ' sessions - ' + fullName(t),
+      { teacherIds: [f.teacherId], courseIds: [course.id] });
+    toast('Created ' + sessions.length + ' sessions.', 'ok');
+    state.view = 'dashboard';
+    state.weekStart = mondayOf(sessions[0].date);
+    render();
+  }
+
+  function applyParsed(parsed) {
+    const teacher = parsed.teacher && parsed.teacher.id
+      ? (teacherById(parsed.teacher.id) || parsed.teacher)
+      : parsed.teacher;
+    if (!teacher || !teacher.id) { toast('Missing teacher on change action.', 'error'); return; }
+    state.changeForm.teacherId = teacher.id;
+    state.changeForm.mode = parsed.courseId ? 'course' : 'period';
+    state.changeForm.courseId = parsed.courseId || state.changeForm.courseId || '';
+    state.changeForm.changeType = parsed.changeType || 'substitute';
+    state.changeForm.from = parsed.from;
+    state.changeForm.to = parsed.to;
+    state.changeForm.reason = parsed.reason || 'Unplanned absence';
+    state.changeForm.note = parsed.note || '';
+    state.changeForm.selected = {};
+    state.changeForm.include = {};
+    if (state.role !== 'admin' && state.role !== teacher.id) state.role = teacher.id;
+    state.view = 'change';
+    toast('Pre-filled change request for ' + fullName(teacher) + '.', 'ok');
+    render();
+  }
+
+  function ensureCalHoverTip() {
+    let tip = document.getElementById('cal-hover-tip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'cal-hover-tip';
+      tip.className = 'cal-hover-tip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+    }
+    return tip;
+  }
+
+  function hideCalHoverTip() {
+    const tip = document.getElementById('cal-hover-tip');
+    if (tip) tip.classList.remove('is-on');
+  }
+
+  function showCalHoverTip(el) {
+    let data = null;
+    try { data = JSON.parse(el.getAttribute('data-cal-tip') || ''); } catch (e) { data = null; }
+    if (!data) return;
+    const tip = ensureCalHoverTip();
+    const tag = data.semester
+      ? '<div class="tip-tags"><span class="sem-tag ' + esc(data.semesterId) + '" style="background:rgba(255,255,255,.16);color:#fff">' + esc(data.semester) + '</span></div>'
+      : '';
+    tip.innerHTML =
+      tag +
+      '<div class="tip-title">' + esc(data.name) + '</div>' +
+      '<div class="tip-meta mono-num">' + esc(data.time) + ' - ' + esc(data.ue) + '</div>' +
+      (data.lang ? '<div class="tip-meta">' + esc(data.lang) + '</div>' : '') +
+      '<div class="tip-meta">' + esc([data.teacher, data.room].filter(Boolean).join(' - ')) + '</div>';
+    tip.classList.add('is-on');
+    const rect = el.getBoundingClientRect();
+    const tipW = 260;
+    const tipH = tip.offsetHeight || 96;
+    let left = rect.right + 10;
+    let top = rect.top;
+    if (left + tipW > window.innerWidth - 12) left = Math.max(12, rect.left - tipW - 10);
+    if (top + tipH > window.innerHeight - 12) top = Math.max(12, window.innerHeight - tipH - 12);
+    if (top < 12) top = 12;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+
+  function bindCalHoverTips() {
+    ensureCalHoverTip();
+    document.querySelectorAll('[data-cal-tip]').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { showCalHoverTip(el); });
+      el.addEventListener('mouseleave', hideCalHoverTip);
+      el.addEventListener('focus', function () { showCalHoverTip(el); });
+      el.addEventListener('blur', hideCalHoverTip);
+    });
+    window.addEventListener('scroll', hideCalHoverTip, { passive: true, once: true });
+  }
+
+  function bind() {
+    hideCalHoverTip();
+    const role = document.getElementById('role-switch');
+    if (role) {
+      role.addEventListener('change', function () {
+        state.role = role.value;
+        setViewForRole(state.role);
+        if (state.role !== 'admin') state.changeForm.teacherId = state.role;
+        render();
+      });
+    }
+    const semSwitch = document.getElementById('semester-switch');
+    if (semSwitch) {
+      semSwitch.addEventListener('change', function () {
+        state.semesterId = semSwitch.value || 'all';
+        const starts = { 'wise-2627': '2026-09-21', 'sose-27': '2027-03-15', 'wise-2728': '2027-09-20' };
+        if (starts[state.semesterId]) state.weekStart = mondayOf(starts[state.semesterId]);
+        render();
+      });
+    }
+    document.querySelectorAll('[data-nav]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const v = el.getAttribute('data-nav');
+        if (v === 'change' && state.role !== 'admin') state.changeForm.teacherId = state.role;
+        if (v === 'dashboard') {
+          state.focusTeacherId = null;
+          state.focusCourseId = null;
+        }
+        state.view = v;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-action]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const a = el.getAttribute('data-action');
+        if (a === 'week-prev') { state.weekStart = addDays(state.weekStart, -7); render(); }
+        else if (a === 'week-next') { state.weekStart = addDays(state.weekStart, 7); render(); }
+        else if (a === 'week-today') { state.weekStart = mondayOf(TODAY); render(); }
+        else if (a === 'clear-slot') { state.selectedSlotId = null; render(); }
+        else if (a === 'back-dashboard') {
+          state.focusTeacherId = null;
+          state.focusCourseId = null;
+          state.selectedSlotId = null;
+          state.view = state.role === 'admin' ? 'dashboard' : 'personal';
+          render();
+        } else if (a === 'chat-send') {
+          const inp = document.getElementById('chat-input');
+          if (inp) state.chatInput = inp.value;
+          sendChat();
+        } else if (a === 'create-slot') createSlot();
+        else if (a === 'send-request') sendRequest();
+        else if (a === 'teacher-add') openTeacherEditor('new');
+        else if (a === 'teacher-save') saveTeacher();
+        else if (a === 'teacher-cancel') {
+          const editId = state.teacherEditor;
+          state.teacherEditor = null;
+          if (editId && editId !== 'new' && teacherById(editId)) openTeacherDetail(editId);
+          else {
+            state.view = 'dashboard';
+            render();
+          }
+        }
+        else if (a === 'reset-demo') {
+          state = buildInitial();
+          toast('Demo data reset.', 'ok');
+          render();
+        }
+      });
+    });
+    document.querySelectorAll('[data-teacher-edit]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openTeacherEditor(el.getAttribute('data-teacher-edit'));
+      });
+    });
+    document.querySelectorAll('[data-teacher-edit-goto]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        openTeacherEditor(el.getAttribute('data-teacher-edit-goto'));
+      });
+    });
+    document.querySelectorAll('[data-teacher-change]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const tid = el.getAttribute('data-teacher-change');
+        state.changeForm.teacherId = tid;
+        state.changeForm.from = '';
+        state.changeForm.to = '';
+        state.changeForm.selected = {};
+        state.changeForm.include = {};
+        state.view = 'change';
+        render();
+      });
+    });
+    document.querySelectorAll('[data-teacher-open]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openTeacherDetail(el.getAttribute('data-teacher-open'));
+      });
+    });
+    document.querySelectorAll('[data-course-open]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        openCourseDetail(el.getAttribute('data-course-open'), el.getAttribute('data-session-focus') || null);
+      });
+    });
+    document.querySelectorAll('[data-jump-week]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        state.weekStart = el.getAttribute('data-jump-week');
+        state.view = 'dashboard';
+        state.focusCourseId = null;
+        state.focusTeacherId = null;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-jump-session]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const sid = el.getAttribute('data-jump-session');
+        const s = sessionById(sid);
+        if (!s) return;
+        state.selectedSlotId = sid;
+        state.weekStart = mondayOf(s.date);
+        state.view = 'dashboard';
+        state.focusCourseId = null;
+        state.focusTeacherId = null;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-slot]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const sid = el.getAttribute('data-slot');
+        const s = sessionById(sid);
+        if (!s) return;
+        openCourseDetail(s.courseId, sid);
+      });
+    });
+    document.querySelectorAll('[data-chat-suggest]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        state.chatInput = el.getAttribute('data-chat-suggest');
+        sendChat();
+      });
+    });
+    document.querySelectorAll('[data-chat-action]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const mid = el.getAttribute('data-chat-action');
+        const msg = state.chat.find(function (m) { return m.id === mid; });
+        if (!msg || !msg.action) return;
+        if (msg.action.kind === 'apply-absence' && msg.action.payload) applyParsed(msg.action.payload);
+      });
+    });
+    document.querySelectorAll('[data-change-mode]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        readChangeForm();
+        state.changeForm.mode = el.getAttribute('data-change-mode');
+        state.changeForm.selected = {};
+        state.changeForm.include = {};
+        render();
+      });
+    });
+    document.querySelectorAll('[data-change-ui]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        readChangeForm();
+        const next = el.getAttribute('data-change-ui');
+        state.changeForm.ui = next;
+        state.changeForm.selected = {};
+        state.changeForm.include = {};
+        if (next === 'calendar' && state.changeForm.mode === 'period') {
+          state.changeForm.from = '';
+          state.changeForm.to = '';
+        }
+        render();
+      });
+    });
+    document.querySelectorAll('[data-change-type]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        readChangeForm();
+        state.changeForm.changeType = el.getAttribute('data-change-type');
+        state.changeForm.selected = {};
+        state.changeForm.include = {};
+        render();
+      });
+    });
+    document.querySelectorAll('[data-change-select]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        readChangeForm();
+        const mode = el.getAttribute('data-change-select');
+        const f = state.changeForm;
+        const q = String(f.listFilter || '').trim().toLowerCase();
+        const list = changeSessionList().filter(function (s) {
+          if (!q) return true;
+          const c = courseById(s.courseId);
+          const hay = [
+            c ? c.name : s.courseId, s.date, fmtShort(s.date), fmtDate(s.date, true), s.time, s.room,
+            c ? (LANG_DE[c.language] || c.language) : '', c ? c.level : ''
+          ].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+        list.forEach(function (s) {
+          f.include[s.id] = mode === 'all';
+          if (mode === 'all' && f.changeType === 'substitute' && !f.selected[s.id]) {
+            const sug = suggestSubstitutes(s);
+            const first = sug.find(function (r) { return !r.conflict; }) || sug[0];
+            if (first) f.selected[s.id] = first.teacher.id;
+          }
+        });
+        if (f.mode === 'period') syncPeriodFromPicks();
+        render();
+      });
+    });
+    const listFilter = document.getElementById('ch-list-filter');
+    if (listFilter) {
+      listFilter.addEventListener('input', function () {
+        state.changeForm.listFilter = listFilter.value;
+        render();
+        const again = document.getElementById('ch-list-filter');
+        if (again) {
+          again.focus();
+          const len = again.value.length;
+          again.setSelectionRange(len, len);
+        }
+      });
+    }
+    bindChangeCalendarDrag();
+    document.querySelectorAll('[data-pick-sub]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const parts = el.getAttribute('data-pick-sub').split(':');
+        state.changeForm.selected[parts[0]] = parts[1];
+        render();
+      });
+    });
+    document.querySelectorAll('[data-toggle-include]').forEach(function (el) {
+      el.addEventListener('change', function () {
+        state.changeForm.include[el.getAttribute('data-toggle-include')] = el.checked;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-respond]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const parts = el.getAttribute('data-respond').split(':');
+        respondItem(parts[0], Number(parts[1]), parts[2]);
+      });
+    });
+    document.querySelectorAll('[data-admin-approve]').forEach(function (el) {
+      el.addEventListener('click', function () { adminApprove(el.getAttribute('data-admin-approve')); });
+    });
+    document.querySelectorAll('[data-admin-reject]').forEach(function (el) {
+      el.addEventListener('click', function () { adminReject(el.getAttribute('data-admin-reject')); });
+    });
+    document.querySelectorAll('[data-ticket-log]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const id = el.getAttribute('data-ticket-log');
+        state.openTicketLog = state.openTicketLog === id ? null : id;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-list-expand]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const key = el.getAttribute('data-list-expand');
+        if (!state.listExpand) state.listExpand = { upcoming: false, requests: false };
+        state.listExpand[key] = !state.listExpand[key];
+        render();
+      });
+    });
+    ['cf-name','cf-room','cf-language','cf-level','cf-weekday','cf-time','cf-start','cf-end','cf-units','cf-teacher'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', function () { readCreateForm(); render(); });
+    });
+    ['ch-teacher','ch-course','ch-from','ch-to','ch-postpone','ch-reason','ch-note'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', function () {
+        readChangeForm();
+        if (id === 'ch-teacher' || id === 'ch-course' || id === 'ch-from' || id === 'ch-to') {
+          state.changeForm.selected = {};
+          state.changeForm.include = {};
+        }
+        render();
+      });
+    });
+    const logTeacher = document.getElementById('log-teacher');
+    if (logTeacher) {
+      logTeacher.addEventListener('change', function () {
+        state.logFilterTeacher = logTeacher.value;
+        render();
+      });
+    }
+    const logCourse = document.getElementById('log-course');
+    if (logCourse) {
+      logCourse.addEventListener('change', function () {
+        state.logFilterCourse = logCourse.value;
+        render();
+      });
+    }
+    const chatInput = document.getElementById('chat-input');
+    if (chatInput) {
+      chatInput.addEventListener('input', function () { state.chatInput = chatInput.value; });
+      chatInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          state.chatInput = chatInput.value;
+          sendChat();
+        }
+      });
+      chatInput.focus();
+    }
+    bindCalHoverTips();
+  }
+
+  function applyHash() {
+    const hash = (location.hash || '').replace(/^#/, '');
+    if (hash === 'demo=substitutes' || hash === 'substitutes') {
+      state.role = 't1';
+      state.view = 'change';
+      state.changeForm.teacherId = 't1';
+      state.changeForm.from = '2027-03-10';
+      state.changeForm.to = '2027-03-14';
+      state.changeForm.reason = 'Illness';
+      state.changeForm.selected = {};
+      state.changeForm.include = {};
+    }
+  }
+
+  window.addEventListener('hashchange', function () {
+    applyHash();
+    render();
+  });
+
+  state = buildInitial();
+  applyHash();
+  render();
+
+  window.DeputatApp = {
+    getState: function () { return state; },
+    reset: function () { state = buildInitial(); applyHash(); render(); },
+    parseAssistant: parseAssistant,
+    setRole: function (id) { state.role = id; setViewForRole(id); render(); }
+  };
+})();
+
+  </script>
+</body>
+</html>

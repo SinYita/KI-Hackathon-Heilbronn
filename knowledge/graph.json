@@ -1,0 +1,5259 @@
+{
+  "source": "deputat.xlsx Planung sheets via index.html seed",
+  "generatedAt": "2026-11-19T15:04:51.926Z",
+  "semesters": [
+    {
+      "id": "wise-2627",
+      "label": "26W-27S"
+    },
+    {
+      "id": "sose-27",
+      "label": "27S-27W"
+    },
+    {
+      "id": "wise-2728",
+      "label": "27W-28S"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "t1",
+      "firstName": "Lena",
+      "lastName": "Hoffmann",
+      "languages": [
+        "German",
+        "English"
+      ],
+      "maxLevel": "C1",
+      "quota": 754,
+      "color": "#0E4B6E"
+    },
+    {
+      "id": "t2",
+      "firstName": "Markus",
+      "lastName": "Weber",
+      "languages": [
+        "German"
+      ],
+      "maxLevel": "B1",
+      "quota": 244,
+      "color": "#25B8CD"
+    },
+    {
+      "id": "t3",
+      "firstName": "Anna",
+      "lastName": "Schneider",
+      "languages": [
+        "German"
+      ],
+      "maxLevel": "C1",
+      "quota": 303,
+      "color": "#319FC0"
+    },
+    {
+      "id": "t4",
+      "firstName": "Jonas",
+      "lastName": "Becker",
+      "languages": [
+        "German",
+        "English"
+      ],
+      "maxLevel": "C1",
+      "quota": 1002,
+      "color": "#E76F51"
+    },
+    {
+      "id": "t5",
+      "firstName": "Sofia",
+      "lastName": "Wagner",
+      "languages": [
+        "German",
+        "English"
+      ],
+      "maxLevel": "B1",
+      "quota": 1002,
+      "color": "#F4A261"
+    },
+    {
+      "id": "t6",
+      "firstName": "Tim",
+      "lastName": "Fischer",
+      "languages": [
+        "German",
+        "English"
+      ],
+      "maxLevel": "B2",
+      "quota": 808,
+      "color": "#5CB85C"
+    },
+    {
+      "id": "t7",
+      "firstName": "Clara",
+      "lastName": "Meyer",
+      "languages": [
+        "German"
+      ],
+      "maxLevel": "C1",
+      "quota": 879,
+      "color": "#134C6E"
+    }
+  ],
+  "courses": [
+    {
+      "id": "c01",
+      "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "09:00-13:15",
+      "start": "2026-09-21",
+      "end": "2027-01-29",
+      "units": 6,
+      "room": "R 1.01",
+      "teacherId": "t1",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 30,
+      "ue2028": 0
+    },
+    {
+      "id": "c02",
+      "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 3,
+      "weekdays": [
+        3
+      ],
+      "time": "14:00-17:00",
+      "start": "2026-10-07",
+      "end": "2027-02-03",
+      "units": 4,
+      "room": "R 1.12",
+      "teacherId": "t1",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 16,
+      "ue2028": 0
+    },
+    {
+      "id": "c03",
+      "name": "C1.2 für NSST (Mo/Mi) - ONLINE",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-01-25",
+      "end": "2027-03-22",
+      "units": 4,
+      "room": "R 2.04",
+      "teacherId": "t1",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 68,
+      "ue2028": 0
+    },
+    {
+      "id": "c04",
+      "name": "Deutsch A2-Intensiv in den Semesterferien",
+      "language": "German",
+      "level": "A2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "time": "09:00-13:15",
+      "start": "2027-02-08",
+      "end": "2027-03-05",
+      "units": 6,
+      "room": "R 2.14",
+      "teacherId": "t1",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 100,
+      "ue2028": 0
+    },
+    {
+      "id": "c05",
+      "name": "Fachsprache und Sprachpraxis für zugewanderte Lehrkräfte (Fr)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 5,
+      "weekdays": [
+        5
+      ],
+      "time": "09:00-13:15",
+      "start": "2027-03-12",
+      "end": "2027-07-23",
+      "units": 6,
+      "room": "R 3.08",
+      "teacherId": "t1",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 75,
+      "ue2028": 0
+    },
+    {
+      "id": "c06",
+      "name": "Deutsch B1 für Studierende (Mo/Mi)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "08:30-11:45",
+      "start": "2027-03-15",
+      "end": "2027-07-14",
+      "units": 4,
+      "room": "Medienraum",
+      "teacherId": "t1",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c07",
+      "name": "English for Academic Purposes (B2+) (Mo/Mi)",
+      "language": "English",
+      "level": "B2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-04-26",
+      "end": "2027-06-23",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t1",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 56,
+      "ue2028": 0
+    },
+    {
+      "id": "c08",
+      "name": "Communication in English B2/C1 (Fr)",
+      "language": "English",
+      "level": "C1",
+      "weekday": 5,
+      "weekdays": [
+        5
+      ],
+      "time": "14:00-17:15",
+      "start": "2027-04-16",
+      "end": "2027-06-18",
+      "units": 4,
+      "room": "PC-Raum",
+      "teacherId": "t1",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 28,
+      "ue2028": 0
+    },
+    {
+      "id": "c09",
+      "name": "Grammatik kompakt C1 (Di)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 2,
+      "weekdays": [
+        2
+      ],
+      "time": "09:00-11:15",
+      "start": "2027-04-05",
+      "end": "2027-06-21",
+      "units": 3,
+      "room": "R 1.01",
+      "teacherId": "t1",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 30,
+      "ue2028": 0
+    },
+    {
+      "id": "c10",
+      "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte (Do/Fr)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 4,
+      "weekdays": [
+        4,
+        5
+      ],
+      "time": "09:00-13:15",
+      "start": "2027-09-20",
+      "end": "2028-01-28",
+      "units": 6,
+      "room": "R 1.12",
+      "teacherId": "t1",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 120,
+      "ue2028": 30
+    },
+    {
+      "id": "c11",
+      "name": "English for Academic Purposes (B2+) (Mo/Mi)",
+      "language": "English",
+      "level": "B2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-25",
+      "end": "2027-12-15",
+      "units": 4,
+      "room": "R 2.04",
+      "teacherId": "t1",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 56,
+      "ue2028": 0
+    },
+    {
+      "id": "c12",
+      "name": "Communication in English B2/C1 (Fr)",
+      "language": "English",
+      "level": "C1",
+      "weekday": 5,
+      "weekdays": [
+        5
+      ],
+      "time": "14:00-17:15",
+      "start": "2027-10-29",
+      "end": "2027-12-17",
+      "units": 4,
+      "room": "R 2.14",
+      "teacherId": "t1",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 28,
+      "ue2028": 0
+    },
+    {
+      "id": "c13",
+      "name": "Grammatik kompakt C1 (Mo)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "08:30-11:45",
+      "start": "2027-11-08",
+      "end": "2027-12-13",
+      "units": 4,
+      "room": "R 3.08",
+      "teacherId": "t1",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 24,
+      "ue2028": 0
+    },
+    {
+      "id": "c14",
+      "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 3,
+      "weekdays": [
+        3
+      ],
+      "time": "14:00-17:00",
+      "start": "2027-10-06",
+      "end": "2028-02-02",
+      "units": 4,
+      "room": "Medienraum",
+      "teacherId": "t1",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 40,
+      "ue2028": 16
+    },
+    {
+      "id": "c15",
+      "name": "Deutsch B1 für Auszubildende und Studierende",
+      "language": "German",
+      "level": "B1",
+      "weekday": 3,
+      "weekdays": [
+        3
+      ],
+      "time": "17:15-20:30",
+      "start": "2026-10-14",
+      "end": "2027-02-22",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t2",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 52,
+      "ue2028": 0
+    },
+    {
+      "id": "c16",
+      "name": "Deutsch B1 für Auszubildende und Studierende",
+      "language": "German",
+      "level": "B1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-03-15",
+      "end": "2027-07-14",
+      "units": 4,
+      "room": "PC-Raum",
+      "teacherId": "t2",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c17",
+      "name": "Deutsch B1 für Auszubildende und Studierende",
+      "language": "German",
+      "level": "B1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-11",
+      "end": "2028-02-16",
+      "units": 4,
+      "room": "R 1.01",
+      "teacherId": "t2",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c18",
+      "name": "Deutsch C1 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "17:15-20:30",
+      "start": "2026-10-12",
+      "end": "2027-02-17",
+      "units": 4,
+      "room": "R 1.12",
+      "teacherId": "t3",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 48,
+      "ue2028": 0
+    },
+    {
+      "id": "c19",
+      "name": "Alumnikurs für zugewanderte LK - Konversation C1+ (Fr 10x4 UE)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 5,
+      "weekdays": [
+        5
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-02-19",
+      "end": "2027-07-23",
+      "units": 4,
+      "room": "R 2.04",
+      "teacherId": "t3",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 40,
+      "ue2028": 0
+    },
+    {
+      "id": "c20",
+      "name": "Deutsch C1 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-03-15",
+      "end": "2027-07-14",
+      "units": 4,
+      "room": "R 2.14",
+      "teacherId": "t3",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c21",
+      "name": "Einführung in das telc-Prüfungsformat C1 (5x4UE)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "15:00-18:15",
+      "start": "2027-09-13",
+      "end": "2027-09-17",
+      "units": 4,
+      "room": "R 3.08",
+      "teacherId": "t3",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 20,
+      "ue2028": 0
+    },
+    {
+      "id": "c22",
+      "name": "Deutsch C1 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-11",
+      "end": "2028-02-16",
+      "units": 4,
+      "room": "Medienraum",
+      "teacherId": "t3",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c23",
+      "name": "German for Beginners A1 for Students",
+      "language": "German",
+      "level": "A1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "17:15-20:30",
+      "start": "2026-10-12",
+      "end": "2027-02-17",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t4",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 48,
+      "ue2028": 0
+    },
+    {
+      "id": "c24",
+      "name": "Deutsch B1 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "B1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "09:30-12:45",
+      "start": "2026-10-12",
+      "end": "2027-02-17",
+      "units": 4,
+      "room": "PC-Raum",
+      "teacherId": "t4",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 48,
+      "ue2028": 0
+    },
+    {
+      "id": "c25",
+      "name": "Deutsch B2 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "B2",
+      "weekday": 4,
+      "weekdays": [
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2026-10-08",
+      "end": "2027-02-23",
+      "units": 4,
+      "room": "R 1.01",
+      "teacherId": "t4",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 48,
+      "ue2028": 0
+    },
+    {
+      "id": "c26",
+      "name": "Grammatik B2-C1 Kompakt für Studierende und Auszubildende",
+      "language": "German",
+      "level": "C1",
+      "weekday": 5,
+      "weekdays": [
+        5
+      ],
+      "time": "13:30-16:45",
+      "start": "2027-01-15",
+      "end": "2027-02-19",
+      "units": 4,
+      "room": "R 1.12",
+      "teacherId": "t4",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 28,
+      "ue2028": 0
+    },
+    {
+      "id": "c27",
+      "name": "German for Beginners A1 for Students",
+      "language": "German",
+      "level": "A1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-03-15",
+      "end": "2027-07-14",
+      "units": 4,
+      "room": "R 2.04",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c28",
+      "name": "Deutsch B1 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "B1",
+      "weekday": 2,
+      "weekdays": [
+        2
+      ],
+      "time": "10:00-13:15",
+      "start": "2027-03-16",
+      "end": "2027-07-20",
+      "units": 4,
+      "room": "R 2.14",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c29",
+      "name": "Deutsch B2 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "B2",
+      "weekday": 2,
+      "weekdays": [
+        2
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-03-16",
+      "end": "2027-07-20",
+      "units": 4,
+      "room": "R 3.08",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c30",
+      "name": "Konversations- und Wortschatztraining Deutsch C1 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "C1",
+      "weekday": 5,
+      "weekdays": [
+        5
+      ],
+      "time": "13:30-16:45",
+      "start": "2027-04-09",
+      "end": "2027-06-11",
+      "units": 4,
+      "room": "Medienraum",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 24,
+      "ue2028": 0
+    },
+    {
+      "id": "c31",
+      "name": "Grammatik B2 Kompakt für Studierende und Auszubildende",
+      "language": "German",
+      "level": "B2",
+      "weekday": 5,
+      "weekdays": [
+        5
+      ],
+      "time": "13:30-16:45",
+      "start": "2027-06-18",
+      "end": "2027-07-23",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 24,
+      "ue2028": 0
+    },
+    {
+      "id": "c32",
+      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "15:15-16:45",
+      "start": "2027-02-15",
+      "end": "2027-03-08",
+      "units": 2,
+      "room": "PC-Raum",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 8,
+      "ue2028": 0
+    },
+    {
+      "id": "c33",
+      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 3,
+      "weekdays": [
+        3
+      ],
+      "time": "15:15-16:45",
+      "start": "2027-02-17",
+      "end": "2027-03-10",
+      "units": 2,
+      "room": "R 1.01",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 8,
+      "ue2028": 0
+    },
+    {
+      "id": "c34",
+      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "15:15-16:45",
+      "start": "2027-04-05",
+      "end": "2027-04-19",
+      "units": 2,
+      "room": "R 1.12",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 6,
+      "ue2028": 0
+    },
+    {
+      "id": "c35",
+      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 3,
+      "weekdays": [
+        3
+      ],
+      "time": "15:15-16:45",
+      "start": "2027-04-07",
+      "end": "2027-04-21",
+      "units": 2,
+      "room": "R 2.04",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 6,
+      "ue2028": 0
+    },
+    {
+      "id": "c36",
+      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Schriftliche Prüfung (Mo/Mi)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "15:15-16:45",
+      "start": "2027-05-31",
+      "end": "2027-06-16",
+      "units": 2,
+      "room": "R 2.14",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 12,
+      "ue2028": 0
+    },
+    {
+      "id": "c37",
+      "name": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+      "language": "German",
+      "level": "A2",
+      "weekday": 2,
+      "weekdays": [
+        2
+      ],
+      "time": "09:00-12:30",
+      "start": "2027-05-18",
+      "end": "2027-05-21",
+      "units": 5,
+      "room": "R 3.08",
+      "teacherId": "t4",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 19,
+      "ue2028": 0
+    },
+    {
+      "id": "c38",
+      "name": "Deutsch + Beruf 2027",
+      "language": "German",
+      "level": "B1",
+      "weekday": 0,
+      "weekdays": [
+        0
+      ],
+      "time": "08:30-12:45",
+      "start": "2027-07-25",
+      "end": "2027-08-14",
+      "units": 6,
+      "room": "Medienraum",
+      "teacherId": "t4",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 65,
+      "ue2028": 0
+    },
+    {
+      "id": "c39",
+      "name": "Intensiv:Workshop Grammatik und Wortschatz B2",
+      "language": "German",
+      "level": "B2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-09-27",
+      "end": "2027-10-08",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t4",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 50,
+      "ue2028": 0
+    },
+    {
+      "id": "c40",
+      "name": "German for Beginners A1 for Students",
+      "language": "German",
+      "level": "A1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-11",
+      "end": "2028-02-16",
+      "units": 4,
+      "room": "PC-Raum",
+      "teacherId": "t4",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c41",
+      "name": "Deutsch B1 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "B1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-11",
+      "end": "2028-02-16",
+      "units": 4,
+      "room": "R 1.01",
+      "teacherId": "t4",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c42",
+      "name": "Deutsch B2 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "B2",
+      "weekday": 2,
+      "weekdays": [
+        2
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-12",
+      "end": "2028-02-17",
+      "units": 4,
+      "room": "R 1.12",
+      "teacherId": "t4",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c43",
+      "name": "Konversations- und Wortschatztraining Deutsch B2-C1 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "C1",
+      "weekday": 5,
+      "weekdays": [
+        5
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-01",
+      "end": "2028-02-28",
+      "units": 4,
+      "room": "R 2.04",
+      "teacherId": "t4",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 28,
+      "ue2028": 0
+    },
+    {
+      "id": "c44",
+      "name": "German for Beginners A2 for Students (Mo/Mi)",
+      "language": "German",
+      "level": "A2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "17:15-20:30",
+      "start": "2026-10-12",
+      "end": "2027-02-17",
+      "units": 4,
+      "room": "R 2.14",
+      "teacherId": "t5",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 48,
+      "ue2028": 0
+    },
+    {
+      "id": "c45",
+      "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "language": "German",
+      "level": "A2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "09:30-12:45",
+      "start": "2026-10-12",
+      "end": "2028-02-17",
+      "units": 4,
+      "room": "R 3.08",
+      "teacherId": "t5",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 48,
+      "ue2028": 0
+    },
+    {
+      "id": "c46",
+      "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2026-10-08",
+      "end": "2027-02-23",
+      "units": 4,
+      "room": "Medienraum",
+      "teacherId": "t5",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 48,
+      "ue2028": 0
+    },
+    {
+      "id": "c47",
+      "name": "Deutsch B1+ Intensiv für Studierende (Mo-Fr)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "time": "13:30-16:45",
+      "start": "2027-02-22",
+      "end": "2027-03-10",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t5",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 65,
+      "ue2028": 0
+    },
+    {
+      "id": "c48",
+      "name": "German for Beginners A2 for Students (Mo/Mi)",
+      "language": "German",
+      "level": "A2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-03-15",
+      "end": "2027-07-14",
+      "units": 4,
+      "room": "PC-Raum",
+      "teacherId": "t5",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c49",
+      "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "language": "German",
+      "level": "A2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "10:00-13:15",
+      "start": "2027-03-15",
+      "end": "2027-07-14",
+      "units": 4,
+      "room": "R 1.01",
+      "teacherId": "t5",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c50",
+      "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-03-16",
+      "end": "2027-07-20",
+      "units": 4,
+      "room": "R 1.12",
+      "teacherId": "t5",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c51",
+      "name": "Konversations- und Wortschatztraining Deutsch B2 für Studierende und Auszubildende",
+      "language": "German",
+      "level": "B2",
+      "weekday": 5,
+      "weekdays": [
+        5
+      ],
+      "time": "13:30-16:45",
+      "start": "2027-04-09",
+      "end": "2027-06-18",
+      "units": 4,
+      "room": "R 2.04",
+      "teacherId": "t5",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 28,
+      "ue2028": 0
+    },
+    {
+      "id": "c52",
+      "name": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+      "language": "German",
+      "level": "A2",
+      "weekday": 2,
+      "weekdays": [
+        2
+      ],
+      "time": "09:00-12:30",
+      "start": "2027-05-18",
+      "end": "2027-05-21",
+      "units": 5,
+      "room": "R 2.14",
+      "teacherId": "t5",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 19,
+      "ue2028": 0
+    },
+    {
+      "id": "c53",
+      "name": "Deutsch+Beruf 2027",
+      "language": "German",
+      "level": "B1",
+      "weekday": 0,
+      "weekdays": [
+        0
+      ],
+      "time": "08:30-12:45",
+      "start": "2027-07-25",
+      "end": "2027-08-14",
+      "units": 6,
+      "room": "R 3.08",
+      "teacherId": "t5",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 65,
+      "ue2028": 0
+    },
+    {
+      "id": "c54",
+      "name": "A1-Intensiv in den Semesterferien",
+      "language": "German",
+      "level": "A1",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-09-13",
+      "end": "2027-10-08",
+      "units": 4,
+      "room": "Medienraum",
+      "teacherId": "t5",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 100,
+      "ue2028": 0
+    },
+    {
+      "id": "c55",
+      "name": "German for Beginners A2 for Students (Mo/Mi)",
+      "language": "German",
+      "level": "A2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-11",
+      "end": "2028-02-16",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t5",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c56",
+      "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "language": "German",
+      "level": "A2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "10:00-13:15",
+      "start": "2027-10-11",
+      "end": "2028-02-16",
+      "units": 4,
+      "room": "PC-Raum",
+      "teacherId": "t5",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c57",
+      "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-12",
+      "end": "2028-02-17",
+      "units": 4,
+      "room": "R 1.01",
+      "teacherId": "t5",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c58",
+      "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 3,
+      "weekdays": [
+        3
+      ],
+      "time": "14:00-17:00",
+      "start": "2026-10-07",
+      "end": "2027-02-03",
+      "units": 4,
+      "room": "R 1.12",
+      "teacherId": "t6",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 16,
+      "ue2028": 0
+    },
+    {
+      "id": "c59",
+      "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "language": "German",
+      "level": "B2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "09:30-12:45",
+      "start": "2026-10-05",
+      "end": "2028-02-17",
+      "units": 4,
+      "room": "R 2.04",
+      "teacherId": "t6",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 40,
+      "ue2028": 0
+    },
+    {
+      "id": "c60",
+      "name": "German for Beginners A2 for Students (Di/Do)",
+      "language": "German",
+      "level": "A2",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2026-10-08",
+      "end": "2027-02-23",
+      "units": 4,
+      "room": "R 2.14",
+      "teacherId": "t6",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 48,
+      "ue2028": 0
+    },
+    {
+      "id": "c61",
+      "name": "Einführung in das telc-Prüfungsformat B2 (Mo/Mi)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-04-05",
+      "end": "2027-04-14",
+      "units": 4,
+      "room": "R 3.08",
+      "teacherId": "t6",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 16,
+      "ue2028": 0
+    },
+    {
+      "id": "c62",
+      "name": "Deutsch A1 - Intensiv für Studierende (Mo und Fr)",
+      "language": "German",
+      "level": "A1",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        5
+      ],
+      "time": "13:00-17:00",
+      "start": "2027-02-01",
+      "end": "2027-02-26",
+      "units": 5,
+      "room": "Medienraum",
+      "teacherId": "t6",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 40,
+      "ue2028": 0
+    },
+    {
+      "id": "c63",
+      "name": "German for Beginners A2 for Students (Di/Do)",
+      "language": "German",
+      "level": "A2",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-03-16",
+      "end": "2027-07-20",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t6",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c64",
+      "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "language": "German",
+      "level": "B2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "09:30-12:45",
+      "start": "2027-03-15",
+      "end": "2027-07-14",
+      "units": 4,
+      "room": "PC-Raum",
+      "teacherId": "t6",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c65",
+      "name": "Einführung in das telc-Prüfungsformat B2 (2x4 UE und 2x5 UE)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "15:00-18:15",
+      "start": "2027-09-13",
+      "end": "2027-09-16",
+      "units": 4,
+      "room": "R 1.01",
+      "teacherId": "t6",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 18,
+      "ue2028": 0
+    },
+    {
+      "id": "c66",
+      "name": "Deutsch B2.2 für Avdual Schülerinnen und Schüler (Mi)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 3,
+      "weekdays": [
+        3
+      ],
+      "time": "14:00-17:00",
+      "start": "2027-02-17",
+      "end": "2027-07-07",
+      "units": 4,
+      "room": "R 1.12",
+      "teacherId": "t6",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 64,
+      "ue2028": 0
+    },
+    {
+      "id": "c67",
+      "name": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+      "language": "German",
+      "level": "B1",
+      "weekday": 2,
+      "weekdays": [
+        2
+      ],
+      "time": "08:45-12:00",
+      "start": "2027-05-18",
+      "end": "2027-05-21",
+      "units": 4,
+      "room": "R 2.04",
+      "teacherId": "t6",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 17,
+      "ue2028": 0
+    },
+    {
+      "id": "c68",
+      "name": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+      "language": "German",
+      "level": "B1",
+      "weekday": 2,
+      "weekdays": [
+        2
+      ],
+      "time": "12:45-16:00",
+      "start": "2027-05-18",
+      "end": "2027-05-21",
+      "units": 4,
+      "room": "R 2.14",
+      "teacherId": "t6",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 17,
+      "ue2028": 0
+    },
+    {
+      "id": "c69",
+      "name": "Vorbereitung B1 Sprachstanderhebung (B1-Intensivkurs Prüfungsvorbereitung) (6x3 UE) inkl. Pause (Di, Do)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "14:00-16:30",
+      "start": "2027-06-08",
+      "end": "2027-06-24",
+      "units": 3,
+      "room": "R 3.08",
+      "teacherId": "t6",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 20,
+      "ue2028": 0
+    },
+    {
+      "id": "c70",
+      "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 3,
+      "weekdays": [
+        3
+      ],
+      "time": "14:00-17:00",
+      "start": "2027-10-06",
+      "end": "2028-02-02",
+      "units": 4,
+      "room": "Medienraum",
+      "teacherId": "t6",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 40,
+      "ue2028": 16
+    },
+    {
+      "id": "c71",
+      "name": "German for Beginners A1 for Students (Di/Do) am Mittag",
+      "language": "German",
+      "level": "A1",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "12:30-15:45",
+      "start": "2027-10-12",
+      "end": "2028-02-17",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t6",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c72",
+      "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "language": "German",
+      "level": "B2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "09:30-12:45",
+      "start": "2027-10-11",
+      "end": "2028-02-16",
+      "units": 4,
+      "room": "PC-Raum",
+      "teacherId": "t6",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c73",
+      "name": "German for Beginners A2 for Students (Di/Do)",
+      "language": "German",
+      "level": "A2",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-12",
+      "end": "2028-02-17",
+      "units": 4,
+      "room": "R 1.01",
+      "teacherId": "t6",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 72,
+      "ue2028": 48
+    },
+    {
+      "id": "c74",
+      "name": "Deutsch C1 für Studierende",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "14:00-17:15",
+      "start": "2026-09-14",
+      "end": "2027-01-20",
+      "units": 4,
+      "room": "R 1.12",
+      "teacherId": "t7",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 16,
+      "ue2028": 0
+    },
+    {
+      "id": "c75",
+      "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "09:00-13:15",
+      "start": "2026-09-21",
+      "end": "2027-01-29",
+      "units": 6,
+      "room": "R 2.04",
+      "teacherId": "t7",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 45,
+      "ue2028": 0
+    },
+    {
+      "id": "c76",
+      "name": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-04-06",
+      "end": "2027-04-15",
+      "units": 4,
+      "room": "R 2.14",
+      "teacherId": "t7",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 16,
+      "ue2028": 0
+    },
+    {
+      "id": "c77",
+      "name": "Deutsch A1 Intensiv für Studierende (Di-Do)",
+      "language": "German",
+      "level": "A1",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        3,
+        4
+      ],
+      "time": "13:00-17:00",
+      "start": "2027-02-01",
+      "end": "2027-02-26",
+      "units": 5,
+      "room": "R 3.08",
+      "teacherId": "t7",
+      "semester": "wise-2627",
+      "semesterLabel": "26W-27S",
+      "ue2027": 60,
+      "ue2028": 0
+    },
+    {
+      "id": "c78",
+      "name": "Deutsch B2 für Studierende und Auszubildende (Di/Do)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "13:45-17:00",
+      "start": "2027-03-11",
+      "end": "2027-07-15",
+      "units": 4,
+      "room": "Medienraum",
+      "teacherId": "t7",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c79",
+      "name": "Deutsch B2 für Studierende und Auszubildende (Mo/Mi)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-03-15",
+      "end": "2027-07-14",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t7",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c80",
+      "name": "Deutsch C1 für Studierende (Mo/Mi am Mittag)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "13:15-16:30",
+      "start": "2027-03-15",
+      "end": "2027-07-14",
+      "units": 4,
+      "room": "PC-Raum",
+      "teacherId": "t7",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 120,
+      "ue2028": 0
+    },
+    {
+      "id": "c81",
+      "name": "telc-Workshop: Dein Weg zum Prüfungserfolg (C1) (Di)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 2,
+      "weekdays": [
+        2
+      ],
+      "time": "11:15-14:30",
+      "start": "2027-04-27",
+      "end": "2027-06-22",
+      "units": 4,
+      "room": "R 1.01",
+      "teacherId": "t7",
+      "semester": "sose-27",
+      "semesterLabel": "27S-27W",
+      "ue2027": 24,
+      "ue2028": 0
+    },
+    {
+      "id": "c82",
+      "name": "Deutsch + Beruf 2027 (???)",
+      "language": "German",
+      "level": "B1",
+      "weekday": 0,
+      "weekdays": [
+        0
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-07-25",
+      "end": "2027-08-14",
+      "units": 4,
+      "room": "R 1.12",
+      "teacherId": "t7",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 65,
+      "ue2028": 0
+    },
+    {
+      "id": "c83",
+      "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1
+      ],
+      "time": "09:00-13:15",
+      "start": "2027-09-20",
+      "end": "2028-01-28",
+      "units": 6,
+      "room": "R 2.04",
+      "teacherId": "t7",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 180,
+      "ue2028": 45
+    },
+    {
+      "id": "c84",
+      "name": "Deutsch C1 für Studierende (Mo/Mi)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 1,
+      "weekdays": [
+        1,
+        3
+      ],
+      "time": "14:00-17:15",
+      "start": "2027-10-18",
+      "end": "2028-02-23",
+      "units": 4,
+      "room": "R 2.14",
+      "teacherId": "t7",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 64,
+      "ue2028": 56
+    },
+    {
+      "id": "c85",
+      "name": "telc-Workshop: Dein Weg zum Prüfungserfolg (B2) (Do)",
+      "language": "German",
+      "level": "B2",
+      "weekday": 4,
+      "weekdays": [
+        4
+      ],
+      "time": "13:30-16:45",
+      "start": "2027-10-01",
+      "end": "2028-02-28",
+      "units": 4,
+      "room": "R 3.08",
+      "teacherId": "t7",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 24,
+      "ue2028": 0
+    },
+    {
+      "id": "c86",
+      "name": "Alumnikurs: Deutsch C1+ für zugewanderte Lehrkräfte",
+      "language": "German",
+      "level": "C1",
+      "weekday": 4,
+      "weekdays": [
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-09-30",
+      "end": "2028-02-03",
+      "units": 4,
+      "room": "Medienraum",
+      "teacherId": "t7",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 44,
+      "ue2028": 16
+    },
+    {
+      "id": "c87",
+      "name": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+      "language": "German",
+      "level": "C1",
+      "weekday": 2,
+      "weekdays": [
+        2,
+        4
+      ],
+      "time": "17:15-20:30",
+      "start": "2027-10-01",
+      "end": "2028-02-28",
+      "units": 4,
+      "room": "Aula",
+      "teacherId": "t7",
+      "semester": "wise-2728",
+      "semesterLabel": "27W-28S",
+      "ue2027": 0,
+      "ue2028": 20
+    }
+  ],
+  "nodes": [
+    {
+      "id": "wise-2627",
+      "type": "Semester",
+      "label": "26W-27S",
+      "props": {
+        "id": "wise-2627",
+        "label": "26W-27S"
+      }
+    },
+    {
+      "id": "sose-27",
+      "type": "Semester",
+      "label": "27S-27W",
+      "props": {
+        "id": "sose-27",
+        "label": "27S-27W"
+      }
+    },
+    {
+      "id": "wise-2728",
+      "type": "Semester",
+      "label": "27W-28S",
+      "props": {
+        "id": "wise-2728",
+        "label": "27W-28S"
+      }
+    },
+    {
+      "id": "t1",
+      "type": "Teacher",
+      "label": "Lena Hoffmann",
+      "props": {
+        "firstName": "Lena",
+        "lastName": "Hoffmann",
+        "languages": [
+          "German",
+          "English"
+        ],
+        "maxLevel": "C1",
+        "quota": 754
+      }
+    },
+    {
+      "id": "t2",
+      "type": "Teacher",
+      "label": "Markus Weber",
+      "props": {
+        "firstName": "Markus",
+        "lastName": "Weber",
+        "languages": [
+          "German"
+        ],
+        "maxLevel": "B1",
+        "quota": 244
+      }
+    },
+    {
+      "id": "t3",
+      "type": "Teacher",
+      "label": "Anna Schneider",
+      "props": {
+        "firstName": "Anna",
+        "lastName": "Schneider",
+        "languages": [
+          "German"
+        ],
+        "maxLevel": "C1",
+        "quota": 303
+      }
+    },
+    {
+      "id": "t4",
+      "type": "Teacher",
+      "label": "Jonas Becker",
+      "props": {
+        "firstName": "Jonas",
+        "lastName": "Becker",
+        "languages": [
+          "German",
+          "English"
+        ],
+        "maxLevel": "C1",
+        "quota": 1002
+      }
+    },
+    {
+      "id": "t5",
+      "type": "Teacher",
+      "label": "Sofia Wagner",
+      "props": {
+        "firstName": "Sofia",
+        "lastName": "Wagner",
+        "languages": [
+          "German",
+          "English"
+        ],
+        "maxLevel": "B1",
+        "quota": 1002
+      }
+    },
+    {
+      "id": "t6",
+      "type": "Teacher",
+      "label": "Tim Fischer",
+      "props": {
+        "firstName": "Tim",
+        "lastName": "Fischer",
+        "languages": [
+          "German",
+          "English"
+        ],
+        "maxLevel": "B2",
+        "quota": 808
+      }
+    },
+    {
+      "id": "t7",
+      "type": "Teacher",
+      "label": "Clara Meyer",
+      "props": {
+        "firstName": "Clara",
+        "lastName": "Meyer",
+        "languages": [
+          "German"
+        ],
+        "maxLevel": "C1",
+        "quota": 879
+      }
+    },
+    {
+      "id": "c01",
+      "type": "Course",
+      "label": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "props": {
+        "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+        "language": "German",
+        "level": "C1",
+        "time": "09:00-13:15",
+        "weekdays": [
+          1
+        ],
+        "start": "2026-09-21",
+        "end": "2027-01-29",
+        "units": 6,
+        "room": "R 1.01",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 30,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c02",
+      "type": "Course",
+      "label": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "props": {
+        "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+        "language": "German",
+        "level": "B2",
+        "time": "14:00-17:00",
+        "weekdays": [
+          3
+        ],
+        "start": "2026-10-07",
+        "end": "2027-02-03",
+        "units": 4,
+        "room": "R 1.12",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 16,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c03",
+      "type": "Course",
+      "label": "C1.2 für NSST (Mo/Mi) - ONLINE",
+      "props": {
+        "name": "C1.2 für NSST (Mo/Mi) - ONLINE",
+        "language": "German",
+        "level": "C1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-01-25",
+        "end": "2027-03-22",
+        "units": 4,
+        "room": "R 2.04",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 68,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "Course",
+      "label": "Deutsch A2-Intensiv in den Semesterferien",
+      "props": {
+        "name": "Deutsch A2-Intensiv in den Semesterferien",
+        "language": "German",
+        "level": "A2",
+        "time": "09:00-13:15",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "2027-02-08",
+        "end": "2027-03-05",
+        "units": 6,
+        "room": "R 2.14",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 100,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "Course",
+      "label": "Fachsprache und Sprachpraxis für zugewanderte Lehrkräfte (Fr)",
+      "props": {
+        "name": "Fachsprache und Sprachpraxis für zugewanderte Lehrkräfte (Fr)",
+        "language": "German",
+        "level": "B1",
+        "time": "09:00-13:15",
+        "weekdays": [
+          5
+        ],
+        "start": "2027-03-12",
+        "end": "2027-07-23",
+        "units": 6,
+        "room": "R 3.08",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 75,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c06",
+      "type": "Course",
+      "label": "Deutsch B1 für Studierende (Mo/Mi)",
+      "props": {
+        "name": "Deutsch B1 für Studierende (Mo/Mi)",
+        "language": "German",
+        "level": "B1",
+        "time": "08:30-11:45",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-03-15",
+        "end": "2027-07-14",
+        "units": 4,
+        "room": "Medienraum",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c07",
+      "type": "Course",
+      "label": "English for Academic Purposes (B2+) (Mo/Mi)",
+      "props": {
+        "name": "English for Academic Purposes (B2+) (Mo/Mi)",
+        "language": "English",
+        "level": "B2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-04-26",
+        "end": "2027-06-23",
+        "units": 4,
+        "room": "Aula",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 56,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c08",
+      "type": "Course",
+      "label": "Communication in English B2/C1 (Fr)",
+      "props": {
+        "name": "Communication in English B2/C1 (Fr)",
+        "language": "English",
+        "level": "C1",
+        "time": "14:00-17:15",
+        "weekdays": [
+          5
+        ],
+        "start": "2027-04-16",
+        "end": "2027-06-18",
+        "units": 4,
+        "room": "PC-Raum",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 28,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c09",
+      "type": "Course",
+      "label": "Grammatik kompakt C1 (Di)",
+      "props": {
+        "name": "Grammatik kompakt C1 (Di)",
+        "language": "German",
+        "level": "C1",
+        "time": "09:00-11:15",
+        "weekdays": [
+          2
+        ],
+        "start": "2027-04-05",
+        "end": "2027-06-21",
+        "units": 3,
+        "room": "R 1.01",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 30,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c10",
+      "type": "Course",
+      "label": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte (Do/Fr)",
+      "props": {
+        "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte (Do/Fr)",
+        "language": "German",
+        "level": "C1",
+        "time": "09:00-13:15",
+        "weekdays": [
+          4,
+          5
+        ],
+        "start": "2027-09-20",
+        "end": "2028-01-28",
+        "units": 6,
+        "room": "R 1.12",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 120,
+        "ue2028": 30,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c11",
+      "type": "Course",
+      "label": "English for Academic Purposes (B2+) (Mo/Mi)",
+      "props": {
+        "name": "English for Academic Purposes (B2+) (Mo/Mi)",
+        "language": "English",
+        "level": "B2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-10-25",
+        "end": "2027-12-15",
+        "units": 4,
+        "room": "R 2.04",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 56,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c12",
+      "type": "Course",
+      "label": "Communication in English B2/C1 (Fr)",
+      "props": {
+        "name": "Communication in English B2/C1 (Fr)",
+        "language": "English",
+        "level": "C1",
+        "time": "14:00-17:15",
+        "weekdays": [
+          5
+        ],
+        "start": "2027-10-29",
+        "end": "2027-12-17",
+        "units": 4,
+        "room": "R 2.14",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 28,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c13",
+      "type": "Course",
+      "label": "Grammatik kompakt C1 (Mo)",
+      "props": {
+        "name": "Grammatik kompakt C1 (Mo)",
+        "language": "German",
+        "level": "C1",
+        "time": "08:30-11:45",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-11-08",
+        "end": "2027-12-13",
+        "units": 4,
+        "room": "R 3.08",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 24,
+        "ue2028": 0,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c14",
+      "type": "Course",
+      "label": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "props": {
+        "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+        "language": "German",
+        "level": "B2",
+        "time": "14:00-17:00",
+        "weekdays": [
+          3
+        ],
+        "start": "2027-10-06",
+        "end": "2028-02-02",
+        "units": 4,
+        "room": "Medienraum",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 40,
+        "ue2028": 16,
+        "teacherId": "t1"
+      }
+    },
+    {
+      "id": "c15",
+      "type": "Course",
+      "label": "Deutsch B1 für Auszubildende und Studierende",
+      "props": {
+        "name": "Deutsch B1 für Auszubildende und Studierende",
+        "language": "German",
+        "level": "B1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          3
+        ],
+        "start": "2026-10-14",
+        "end": "2027-02-22",
+        "units": 4,
+        "room": "Aula",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 52,
+        "ue2028": 0,
+        "teacherId": "t2"
+      }
+    },
+    {
+      "id": "c16",
+      "type": "Course",
+      "label": "Deutsch B1 für Auszubildende und Studierende",
+      "props": {
+        "name": "Deutsch B1 für Auszubildende und Studierende",
+        "language": "German",
+        "level": "B1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-03-15",
+        "end": "2027-07-14",
+        "units": 4,
+        "room": "PC-Raum",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t2"
+      }
+    },
+    {
+      "id": "c17",
+      "type": "Course",
+      "label": "Deutsch B1 für Auszubildende und Studierende",
+      "props": {
+        "name": "Deutsch B1 für Auszubildende und Studierende",
+        "language": "German",
+        "level": "B1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-10-11",
+        "end": "2028-02-16",
+        "units": 4,
+        "room": "R 1.01",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t2"
+      }
+    },
+    {
+      "id": "c18",
+      "type": "Course",
+      "label": "Deutsch C1 für Studierende und Auszubildende",
+      "props": {
+        "name": "Deutsch C1 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "C1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1
+        ],
+        "start": "2026-10-12",
+        "end": "2027-02-17",
+        "units": 4,
+        "room": "R 1.12",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 48,
+        "ue2028": 0,
+        "teacherId": "t3"
+      }
+    },
+    {
+      "id": "c19",
+      "type": "Course",
+      "label": "Alumnikurs für zugewanderte LK - Konversation C1+ (Fr 10x4 UE)",
+      "props": {
+        "name": "Alumnikurs für zugewanderte LK - Konversation C1+ (Fr 10x4 UE)",
+        "language": "German",
+        "level": "C1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          5
+        ],
+        "start": "2027-02-19",
+        "end": "2027-07-23",
+        "units": 4,
+        "room": "R 2.04",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 40,
+        "ue2028": 0,
+        "teacherId": "t3"
+      }
+    },
+    {
+      "id": "c20",
+      "type": "Course",
+      "label": "Deutsch C1 für Studierende und Auszubildende",
+      "props": {
+        "name": "Deutsch C1 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "C1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-03-15",
+        "end": "2027-07-14",
+        "units": 4,
+        "room": "R 2.14",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t3"
+      }
+    },
+    {
+      "id": "c21",
+      "type": "Course",
+      "label": "Einführung in das telc-Prüfungsformat C1 (5x4UE)",
+      "props": {
+        "name": "Einführung in das telc-Prüfungsformat C1 (5x4UE)",
+        "language": "German",
+        "level": "C1",
+        "time": "15:00-18:15",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-09-13",
+        "end": "2027-09-17",
+        "units": 4,
+        "room": "R 3.08",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 20,
+        "ue2028": 0,
+        "teacherId": "t3"
+      }
+    },
+    {
+      "id": "c22",
+      "type": "Course",
+      "label": "Deutsch C1 für Studierende und Auszubildende",
+      "props": {
+        "name": "Deutsch C1 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "C1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-10-11",
+        "end": "2028-02-16",
+        "units": 4,
+        "room": "Medienraum",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t3"
+      }
+    },
+    {
+      "id": "c23",
+      "type": "Course",
+      "label": "German for Beginners A1 for Students",
+      "props": {
+        "name": "German for Beginners A1 for Students",
+        "language": "German",
+        "level": "A1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1
+        ],
+        "start": "2026-10-12",
+        "end": "2027-02-17",
+        "units": 4,
+        "room": "Aula",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 48,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c24",
+      "type": "Course",
+      "label": "Deutsch B1 für Studierende und Auszubildende",
+      "props": {
+        "name": "Deutsch B1 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "B1",
+        "time": "09:30-12:45",
+        "weekdays": [
+          1
+        ],
+        "start": "2026-10-12",
+        "end": "2027-02-17",
+        "units": 4,
+        "room": "PC-Raum",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 48,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c25",
+      "type": "Course",
+      "label": "Deutsch B2 für Studierende und Auszubildende",
+      "props": {
+        "name": "Deutsch B2 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "B2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          4
+        ],
+        "start": "2026-10-08",
+        "end": "2027-02-23",
+        "units": 4,
+        "room": "R 1.01",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 48,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c26",
+      "type": "Course",
+      "label": "Grammatik B2-C1 Kompakt für Studierende und Auszubildende",
+      "props": {
+        "name": "Grammatik B2-C1 Kompakt für Studierende und Auszubildende",
+        "language": "German",
+        "level": "C1",
+        "time": "13:30-16:45",
+        "weekdays": [
+          5
+        ],
+        "start": "2027-01-15",
+        "end": "2027-02-19",
+        "units": 4,
+        "room": "R 1.12",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 28,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c27",
+      "type": "Course",
+      "label": "German for Beginners A1 for Students",
+      "props": {
+        "name": "German for Beginners A1 for Students",
+        "language": "German",
+        "level": "A1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-03-15",
+        "end": "2027-07-14",
+        "units": 4,
+        "room": "R 2.04",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c28",
+      "type": "Course",
+      "label": "Deutsch B1 für Studierende und Auszubildende",
+      "props": {
+        "name": "Deutsch B1 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "B1",
+        "time": "10:00-13:15",
+        "weekdays": [
+          2
+        ],
+        "start": "2027-03-16",
+        "end": "2027-07-20",
+        "units": 4,
+        "room": "R 2.14",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c29",
+      "type": "Course",
+      "label": "Deutsch B2 für Studierende und Auszubildende",
+      "props": {
+        "name": "Deutsch B2 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "B2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2
+        ],
+        "start": "2027-03-16",
+        "end": "2027-07-20",
+        "units": 4,
+        "room": "R 3.08",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c30",
+      "type": "Course",
+      "label": "Konversations- und Wortschatztraining Deutsch C1 für Studierende und Auszubildende",
+      "props": {
+        "name": "Konversations- und Wortschatztraining Deutsch C1 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "C1",
+        "time": "13:30-16:45",
+        "weekdays": [
+          5
+        ],
+        "start": "2027-04-09",
+        "end": "2027-06-11",
+        "units": 4,
+        "room": "Medienraum",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 24,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c31",
+      "type": "Course",
+      "label": "Grammatik B2 Kompakt für Studierende und Auszubildende",
+      "props": {
+        "name": "Grammatik B2 Kompakt für Studierende und Auszubildende",
+        "language": "German",
+        "level": "B2",
+        "time": "13:30-16:45",
+        "weekdays": [
+          5
+        ],
+        "start": "2027-06-18",
+        "end": "2027-07-23",
+        "units": 4,
+        "room": "Aula",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 24,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c32",
+      "type": "Course",
+      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+      "props": {
+        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+        "language": "German",
+        "level": "B1",
+        "time": "15:15-16:45",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-02-15",
+        "end": "2027-03-08",
+        "units": 2,
+        "room": "PC-Raum",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 8,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c33",
+      "type": "Course",
+      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+      "props": {
+        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+        "language": "German",
+        "level": "B1",
+        "time": "15:15-16:45",
+        "weekdays": [
+          3
+        ],
+        "start": "2027-02-17",
+        "end": "2027-03-10",
+        "units": 2,
+        "room": "R 1.01",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 8,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c34",
+      "type": "Course",
+      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+      "props": {
+        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+        "language": "German",
+        "level": "B1",
+        "time": "15:15-16:45",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-04-05",
+        "end": "2027-04-19",
+        "units": 2,
+        "room": "R 1.12",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 6,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c35",
+      "type": "Course",
+      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+      "props": {
+        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+        "language": "German",
+        "level": "B1",
+        "time": "15:15-16:45",
+        "weekdays": [
+          3
+        ],
+        "start": "2027-04-07",
+        "end": "2027-04-21",
+        "units": 2,
+        "room": "R 2.04",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 6,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c36",
+      "type": "Course",
+      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Schriftliche Prüfung (Mo/Mi)",
+      "props": {
+        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Schriftliche Prüfung (Mo/Mi)",
+        "language": "German",
+        "level": "B1",
+        "time": "15:15-16:45",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-05-31",
+        "end": "2027-06-16",
+        "units": 2,
+        "room": "R 2.14",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 12,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c37",
+      "type": "Course",
+      "label": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+      "props": {
+        "name": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+        "language": "German",
+        "level": "A2",
+        "time": "09:00-12:30",
+        "weekdays": [
+          2
+        ],
+        "start": "2027-05-18",
+        "end": "2027-05-21",
+        "units": 5,
+        "room": "R 3.08",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 19,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c38",
+      "type": "Course",
+      "label": "Deutsch + Beruf 2027",
+      "props": {
+        "name": "Deutsch + Beruf 2027",
+        "language": "German",
+        "level": "B1",
+        "time": "08:30-12:45",
+        "weekdays": [
+          0
+        ],
+        "start": "2027-07-25",
+        "end": "2027-08-14",
+        "units": 6,
+        "room": "Medienraum",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 65,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c39",
+      "type": "Course",
+      "label": "Intensiv:Workshop Grammatik und Wortschatz B2",
+      "props": {
+        "name": "Intensiv:Workshop Grammatik und Wortschatz B2",
+        "language": "German",
+        "level": "B2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "2027-09-27",
+        "end": "2027-10-08",
+        "units": 4,
+        "room": "Aula",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 50,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c40",
+      "type": "Course",
+      "label": "German for Beginners A1 for Students",
+      "props": {
+        "name": "German for Beginners A1 for Students",
+        "language": "German",
+        "level": "A1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-10-11",
+        "end": "2028-02-16",
+        "units": 4,
+        "room": "PC-Raum",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c41",
+      "type": "Course",
+      "label": "Deutsch B1 für Studierende und Auszubildende",
+      "props": {
+        "name": "Deutsch B1 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "B1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-10-11",
+        "end": "2028-02-16",
+        "units": 4,
+        "room": "R 1.01",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c42",
+      "type": "Course",
+      "label": "Deutsch B2 für Studierende und Auszubildende",
+      "props": {
+        "name": "Deutsch B2 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "B2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2
+        ],
+        "start": "2027-10-12",
+        "end": "2028-02-17",
+        "units": 4,
+        "room": "R 1.12",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c43",
+      "type": "Course",
+      "label": "Konversations- und Wortschatztraining Deutsch B2-C1 für Studierende und Auszubildende",
+      "props": {
+        "name": "Konversations- und Wortschatztraining Deutsch B2-C1 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "C1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          5
+        ],
+        "start": "2027-10-01",
+        "end": "2028-02-28",
+        "units": 4,
+        "room": "R 2.04",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 28,
+        "ue2028": 0,
+        "teacherId": "t4"
+      }
+    },
+    {
+      "id": "c44",
+      "type": "Course",
+      "label": "German for Beginners A2 for Students (Mo/Mi)",
+      "props": {
+        "name": "German for Beginners A2 for Students (Mo/Mi)",
+        "language": "German",
+        "level": "A2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2026-10-12",
+        "end": "2027-02-17",
+        "units": 4,
+        "room": "R 2.14",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 48,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c45",
+      "type": "Course",
+      "label": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "props": {
+        "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+        "language": "German",
+        "level": "A2",
+        "time": "09:30-12:45",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2026-10-12",
+        "end": "2028-02-17",
+        "units": 4,
+        "room": "R 3.08",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 48,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c46",
+      "type": "Course",
+      "label": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "props": {
+        "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+        "language": "German",
+        "level": "B1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2026-10-08",
+        "end": "2027-02-23",
+        "units": 4,
+        "room": "Medienraum",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 48,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c47",
+      "type": "Course",
+      "label": "Deutsch B1+ Intensiv für Studierende (Mo-Fr)",
+      "props": {
+        "name": "Deutsch B1+ Intensiv für Studierende (Mo-Fr)",
+        "language": "German",
+        "level": "B1",
+        "time": "13:30-16:45",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "2027-02-22",
+        "end": "2027-03-10",
+        "units": 4,
+        "room": "Aula",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 65,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c48",
+      "type": "Course",
+      "label": "German for Beginners A2 for Students (Mo/Mi)",
+      "props": {
+        "name": "German for Beginners A2 for Students (Mo/Mi)",
+        "language": "German",
+        "level": "A2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-03-15",
+        "end": "2027-07-14",
+        "units": 4,
+        "room": "PC-Raum",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c49",
+      "type": "Course",
+      "label": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "props": {
+        "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+        "language": "German",
+        "level": "A2",
+        "time": "10:00-13:15",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-03-15",
+        "end": "2027-07-14",
+        "units": 4,
+        "room": "R 1.01",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c50",
+      "type": "Course",
+      "label": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "props": {
+        "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+        "language": "German",
+        "level": "B1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2027-03-16",
+        "end": "2027-07-20",
+        "units": 4,
+        "room": "R 1.12",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c51",
+      "type": "Course",
+      "label": "Konversations- und Wortschatztraining Deutsch B2 für Studierende und Auszubildende",
+      "props": {
+        "name": "Konversations- und Wortschatztraining Deutsch B2 für Studierende und Auszubildende",
+        "language": "German",
+        "level": "B2",
+        "time": "13:30-16:45",
+        "weekdays": [
+          5
+        ],
+        "start": "2027-04-09",
+        "end": "2027-06-18",
+        "units": 4,
+        "room": "R 2.04",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 28,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c52",
+      "type": "Course",
+      "label": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+      "props": {
+        "name": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+        "language": "German",
+        "level": "A2",
+        "time": "09:00-12:30",
+        "weekdays": [
+          2
+        ],
+        "start": "2027-05-18",
+        "end": "2027-05-21",
+        "units": 5,
+        "room": "R 2.14",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 19,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c53",
+      "type": "Course",
+      "label": "Deutsch+Beruf 2027",
+      "props": {
+        "name": "Deutsch+Beruf 2027",
+        "language": "German",
+        "level": "B1",
+        "time": "08:30-12:45",
+        "weekdays": [
+          0
+        ],
+        "start": "2027-07-25",
+        "end": "2027-08-14",
+        "units": 6,
+        "room": "R 3.08",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 65,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c54",
+      "type": "Course",
+      "label": "A1-Intensiv in den Semesterferien",
+      "props": {
+        "name": "A1-Intensiv in den Semesterferien",
+        "language": "German",
+        "level": "A1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "2027-09-13",
+        "end": "2027-10-08",
+        "units": 4,
+        "room": "Medienraum",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 100,
+        "ue2028": 0,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c55",
+      "type": "Course",
+      "label": "German for Beginners A2 for Students (Mo/Mi)",
+      "props": {
+        "name": "German for Beginners A2 for Students (Mo/Mi)",
+        "language": "German",
+        "level": "A2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-10-11",
+        "end": "2028-02-16",
+        "units": 4,
+        "room": "Aula",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c56",
+      "type": "Course",
+      "label": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "props": {
+        "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+        "language": "German",
+        "level": "A2",
+        "time": "10:00-13:15",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-10-11",
+        "end": "2028-02-16",
+        "units": 4,
+        "room": "PC-Raum",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c57",
+      "type": "Course",
+      "label": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "props": {
+        "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+        "language": "German",
+        "level": "B1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2027-10-12",
+        "end": "2028-02-17",
+        "units": 4,
+        "room": "R 1.01",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t5"
+      }
+    },
+    {
+      "id": "c58",
+      "type": "Course",
+      "label": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "props": {
+        "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+        "language": "German",
+        "level": "B2",
+        "time": "14:00-17:00",
+        "weekdays": [
+          3
+        ],
+        "start": "2026-10-07",
+        "end": "2027-02-03",
+        "units": 4,
+        "room": "R 1.12",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 16,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c59",
+      "type": "Course",
+      "label": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "props": {
+        "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+        "language": "German",
+        "level": "B2",
+        "time": "09:30-12:45",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2026-10-05",
+        "end": "2028-02-17",
+        "units": 4,
+        "room": "R 2.04",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 40,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c60",
+      "type": "Course",
+      "label": "German for Beginners A2 for Students (Di/Do)",
+      "props": {
+        "name": "German for Beginners A2 for Students (Di/Do)",
+        "language": "German",
+        "level": "A2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2026-10-08",
+        "end": "2027-02-23",
+        "units": 4,
+        "room": "R 2.14",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 48,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c61",
+      "type": "Course",
+      "label": "Einführung in das telc-Prüfungsformat B2 (Mo/Mi)",
+      "props": {
+        "name": "Einführung in das telc-Prüfungsformat B2 (Mo/Mi)",
+        "language": "German",
+        "level": "B2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-04-05",
+        "end": "2027-04-14",
+        "units": 4,
+        "room": "R 3.08",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 16,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c62",
+      "type": "Course",
+      "label": "Deutsch A1 - Intensiv für Studierende (Mo und Fr)",
+      "props": {
+        "name": "Deutsch A1 - Intensiv für Studierende (Mo und Fr)",
+        "language": "German",
+        "level": "A1",
+        "time": "13:00-17:00",
+        "weekdays": [
+          1,
+          5
+        ],
+        "start": "2027-02-01",
+        "end": "2027-02-26",
+        "units": 5,
+        "room": "Medienraum",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 40,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c63",
+      "type": "Course",
+      "label": "German for Beginners A2 for Students (Di/Do)",
+      "props": {
+        "name": "German for Beginners A2 for Students (Di/Do)",
+        "language": "German",
+        "level": "A2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2027-03-16",
+        "end": "2027-07-20",
+        "units": 4,
+        "room": "Aula",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c64",
+      "type": "Course",
+      "label": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "props": {
+        "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+        "language": "German",
+        "level": "B2",
+        "time": "09:30-12:45",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-03-15",
+        "end": "2027-07-14",
+        "units": 4,
+        "room": "PC-Raum",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c65",
+      "type": "Course",
+      "label": "Einführung in das telc-Prüfungsformat B2 (2x4 UE und 2x5 UE)",
+      "props": {
+        "name": "Einführung in das telc-Prüfungsformat B2 (2x4 UE und 2x5 UE)",
+        "language": "German",
+        "level": "B2",
+        "time": "15:00-18:15",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-09-13",
+        "end": "2027-09-16",
+        "units": 4,
+        "room": "R 1.01",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 18,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c66",
+      "type": "Course",
+      "label": "Deutsch B2.2 für Avdual Schülerinnen und Schüler (Mi)",
+      "props": {
+        "name": "Deutsch B2.2 für Avdual Schülerinnen und Schüler (Mi)",
+        "language": "German",
+        "level": "B2",
+        "time": "14:00-17:00",
+        "weekdays": [
+          3
+        ],
+        "start": "2027-02-17",
+        "end": "2027-07-07",
+        "units": 4,
+        "room": "R 1.12",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 64,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c67",
+      "type": "Course",
+      "label": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+      "props": {
+        "name": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+        "language": "German",
+        "level": "B1",
+        "time": "08:45-12:00",
+        "weekdays": [
+          2
+        ],
+        "start": "2027-05-18",
+        "end": "2027-05-21",
+        "units": 4,
+        "room": "R 2.04",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 17,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c68",
+      "type": "Course",
+      "label": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+      "props": {
+        "name": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+        "language": "German",
+        "level": "B1",
+        "time": "12:45-16:00",
+        "weekdays": [
+          2
+        ],
+        "start": "2027-05-18",
+        "end": "2027-05-21",
+        "units": 4,
+        "room": "R 2.14",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 17,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c69",
+      "type": "Course",
+      "label": "Vorbereitung B1 Sprachstanderhebung (B1-Intensivkurs Prüfungsvorbereitung) (6x3 UE) inkl. Pause (Di, Do)",
+      "props": {
+        "name": "Vorbereitung B1 Sprachstanderhebung (B1-Intensivkurs Prüfungsvorbereitung) (6x3 UE) inkl. Pause (Di, Do)",
+        "language": "German",
+        "level": "B1",
+        "time": "14:00-16:30",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2027-06-08",
+        "end": "2027-06-24",
+        "units": 3,
+        "room": "R 3.08",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 20,
+        "ue2028": 0,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c70",
+      "type": "Course",
+      "label": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "props": {
+        "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+        "language": "German",
+        "level": "B2",
+        "time": "14:00-17:00",
+        "weekdays": [
+          3
+        ],
+        "start": "2027-10-06",
+        "end": "2028-02-02",
+        "units": 4,
+        "room": "Medienraum",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 40,
+        "ue2028": 16,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c71",
+      "type": "Course",
+      "label": "German for Beginners A1 for Students (Di/Do) am Mittag",
+      "props": {
+        "name": "German for Beginners A1 for Students (Di/Do) am Mittag",
+        "language": "German",
+        "level": "A1",
+        "time": "12:30-15:45",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2027-10-12",
+        "end": "2028-02-17",
+        "units": 4,
+        "room": "Aula",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c72",
+      "type": "Course",
+      "label": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "props": {
+        "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+        "language": "German",
+        "level": "B2",
+        "time": "09:30-12:45",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-10-11",
+        "end": "2028-02-16",
+        "units": 4,
+        "room": "PC-Raum",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c73",
+      "type": "Course",
+      "label": "German for Beginners A2 for Students (Di/Do)",
+      "props": {
+        "name": "German for Beginners A2 for Students (Di/Do)",
+        "language": "German",
+        "level": "A2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2027-10-12",
+        "end": "2028-02-17",
+        "units": 4,
+        "room": "R 1.01",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 72,
+        "ue2028": 48,
+        "teacherId": "t6"
+      }
+    },
+    {
+      "id": "c74",
+      "type": "Course",
+      "label": "Deutsch C1 für Studierende",
+      "props": {
+        "name": "Deutsch C1 für Studierende",
+        "language": "German",
+        "level": "C1",
+        "time": "14:00-17:15",
+        "weekdays": [
+          1
+        ],
+        "start": "2026-09-14",
+        "end": "2027-01-20",
+        "units": 4,
+        "room": "R 1.12",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 16,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c75",
+      "type": "Course",
+      "label": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "props": {
+        "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+        "language": "German",
+        "level": "C1",
+        "time": "09:00-13:15",
+        "weekdays": [
+          1
+        ],
+        "start": "2026-09-21",
+        "end": "2027-01-29",
+        "units": 6,
+        "room": "R 2.04",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 45,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c76",
+      "type": "Course",
+      "label": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+      "props": {
+        "name": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+        "language": "German",
+        "level": "C1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2027-04-06",
+        "end": "2027-04-15",
+        "units": 4,
+        "room": "R 2.14",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 16,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c77",
+      "type": "Course",
+      "label": "Deutsch A1 Intensiv für Studierende (Di-Do)",
+      "props": {
+        "name": "Deutsch A1 Intensiv für Studierende (Di-Do)",
+        "language": "German",
+        "level": "A1",
+        "time": "13:00-17:00",
+        "weekdays": [
+          2,
+          3,
+          4
+        ],
+        "start": "2027-02-01",
+        "end": "2027-02-26",
+        "units": 5,
+        "room": "R 3.08",
+        "semester": "wise-2627",
+        "semesterLabel": "26W-27S",
+        "ue2027": 60,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c78",
+      "type": "Course",
+      "label": "Deutsch B2 für Studierende und Auszubildende (Di/Do)",
+      "props": {
+        "name": "Deutsch B2 für Studierende und Auszubildende (Di/Do)",
+        "language": "German",
+        "level": "B2",
+        "time": "13:45-17:00",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2027-03-11",
+        "end": "2027-07-15",
+        "units": 4,
+        "room": "Medienraum",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c79",
+      "type": "Course",
+      "label": "Deutsch B2 für Studierende und Auszubildende (Mo/Mi)",
+      "props": {
+        "name": "Deutsch B2 für Studierende und Auszubildende (Mo/Mi)",
+        "language": "German",
+        "level": "B2",
+        "time": "17:15-20:30",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-03-15",
+        "end": "2027-07-14",
+        "units": 4,
+        "room": "Aula",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c80",
+      "type": "Course",
+      "label": "Deutsch C1 für Studierende (Mo/Mi am Mittag)",
+      "props": {
+        "name": "Deutsch C1 für Studierende (Mo/Mi am Mittag)",
+        "language": "German",
+        "level": "C1",
+        "time": "13:15-16:30",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-03-15",
+        "end": "2027-07-14",
+        "units": 4,
+        "room": "PC-Raum",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 120,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c81",
+      "type": "Course",
+      "label": "telc-Workshop: Dein Weg zum Prüfungserfolg (C1) (Di)",
+      "props": {
+        "name": "telc-Workshop: Dein Weg zum Prüfungserfolg (C1) (Di)",
+        "language": "German",
+        "level": "C1",
+        "time": "11:15-14:30",
+        "weekdays": [
+          2
+        ],
+        "start": "2027-04-27",
+        "end": "2027-06-22",
+        "units": 4,
+        "room": "R 1.01",
+        "semester": "sose-27",
+        "semesterLabel": "27S-27W",
+        "ue2027": 24,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c82",
+      "type": "Course",
+      "label": "Deutsch + Beruf 2027 (???)",
+      "props": {
+        "name": "Deutsch + Beruf 2027 (???)",
+        "language": "German",
+        "level": "B1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          0
+        ],
+        "start": "2027-07-25",
+        "end": "2027-08-14",
+        "units": 4,
+        "room": "R 1.12",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 65,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c83",
+      "type": "Course",
+      "label": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "props": {
+        "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+        "language": "German",
+        "level": "C1",
+        "time": "09:00-13:15",
+        "weekdays": [
+          1
+        ],
+        "start": "2027-09-20",
+        "end": "2028-01-28",
+        "units": 6,
+        "room": "R 2.04",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 180,
+        "ue2028": 45,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c84",
+      "type": "Course",
+      "label": "Deutsch C1 für Studierende (Mo/Mi)",
+      "props": {
+        "name": "Deutsch C1 für Studierende (Mo/Mi)",
+        "language": "German",
+        "level": "C1",
+        "time": "14:00-17:15",
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "2027-10-18",
+        "end": "2028-02-23",
+        "units": 4,
+        "room": "R 2.14",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 64,
+        "ue2028": 56,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c85",
+      "type": "Course",
+      "label": "telc-Workshop: Dein Weg zum Prüfungserfolg (B2) (Do)",
+      "props": {
+        "name": "telc-Workshop: Dein Weg zum Prüfungserfolg (B2) (Do)",
+        "language": "German",
+        "level": "B2",
+        "time": "13:30-16:45",
+        "weekdays": [
+          4
+        ],
+        "start": "2027-10-01",
+        "end": "2028-02-28",
+        "units": 4,
+        "room": "R 3.08",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 24,
+        "ue2028": 0,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c86",
+      "type": "Course",
+      "label": "Alumnikurs: Deutsch C1+ für zugewanderte Lehrkräfte",
+      "props": {
+        "name": "Alumnikurs: Deutsch C1+ für zugewanderte Lehrkräfte",
+        "language": "German",
+        "level": "C1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          4
+        ],
+        "start": "2027-09-30",
+        "end": "2028-02-03",
+        "units": 4,
+        "room": "Medienraum",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 44,
+        "ue2028": 16,
+        "teacherId": "t7"
+      }
+    },
+    {
+      "id": "c87",
+      "type": "Course",
+      "label": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+      "props": {
+        "name": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+        "language": "German",
+        "level": "C1",
+        "time": "17:15-20:30",
+        "weekdays": [
+          2,
+          4
+        ],
+        "start": "2027-10-01",
+        "end": "2028-02-28",
+        "units": 4,
+        "room": "Aula",
+        "semester": "wise-2728",
+        "semesterLabel": "27W-28S",
+        "ue2027": 0,
+        "ue2028": 20,
+        "teacherId": "t7"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "teaches-t1-c01",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c01"
+    },
+    {
+      "id": "in-c01-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c01",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t1-c02",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c02"
+    },
+    {
+      "id": "in-c02-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c02",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t1-c03",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c03"
+    },
+    {
+      "id": "in-c03-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c03",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t1-c04",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c04"
+    },
+    {
+      "id": "in-c04-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c04",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t1-c05",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c05"
+    },
+    {
+      "id": "in-c05-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c05",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t1-c06",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c06"
+    },
+    {
+      "id": "in-c06-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c06",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t1-c07",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c07"
+    },
+    {
+      "id": "in-c07-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c07",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t1-c08",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c08"
+    },
+    {
+      "id": "in-c08-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c08",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t1-c09",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c09"
+    },
+    {
+      "id": "in-c09-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c09",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t1-c10",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c10"
+    },
+    {
+      "id": "in-c10-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c10",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t1-c11",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c11"
+    },
+    {
+      "id": "in-c11-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c11",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t1-c12",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c12"
+    },
+    {
+      "id": "in-c12-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c12",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t1-c13",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c13"
+    },
+    {
+      "id": "in-c13-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c13",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t1-c14",
+      "type": "TEACHES",
+      "from": "t1",
+      "to": "c14"
+    },
+    {
+      "id": "in-c14-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c14",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t2-c15",
+      "type": "TEACHES",
+      "from": "t2",
+      "to": "c15"
+    },
+    {
+      "id": "in-c15-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c15",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t2-c16",
+      "type": "TEACHES",
+      "from": "t2",
+      "to": "c16"
+    },
+    {
+      "id": "in-c16-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c16",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t2-c17",
+      "type": "TEACHES",
+      "from": "t2",
+      "to": "c17"
+    },
+    {
+      "id": "in-c17-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c17",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t3-c18",
+      "type": "TEACHES",
+      "from": "t3",
+      "to": "c18"
+    },
+    {
+      "id": "in-c18-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c18",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t3-c19",
+      "type": "TEACHES",
+      "from": "t3",
+      "to": "c19"
+    },
+    {
+      "id": "in-c19-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c19",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t3-c20",
+      "type": "TEACHES",
+      "from": "t3",
+      "to": "c20"
+    },
+    {
+      "id": "in-c20-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c20",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t3-c21",
+      "type": "TEACHES",
+      "from": "t3",
+      "to": "c21"
+    },
+    {
+      "id": "in-c21-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c21",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t3-c22",
+      "type": "TEACHES",
+      "from": "t3",
+      "to": "c22"
+    },
+    {
+      "id": "in-c22-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c22",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t4-c23",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c23"
+    },
+    {
+      "id": "in-c23-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c23",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t4-c24",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c24"
+    },
+    {
+      "id": "in-c24-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c24",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t4-c25",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c25"
+    },
+    {
+      "id": "in-c25-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c25",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t4-c26",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c26"
+    },
+    {
+      "id": "in-c26-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c26",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t4-c27",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c27"
+    },
+    {
+      "id": "in-c27-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c27",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c28",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c28"
+    },
+    {
+      "id": "in-c28-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c28",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c29",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c29"
+    },
+    {
+      "id": "in-c29-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c29",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c30",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c30"
+    },
+    {
+      "id": "in-c30-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c30",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c31",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c31"
+    },
+    {
+      "id": "in-c31-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c31",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c32",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c32"
+    },
+    {
+      "id": "in-c32-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c32",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c33",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c33"
+    },
+    {
+      "id": "in-c33-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c33",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c34",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c34"
+    },
+    {
+      "id": "in-c34-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c34",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c35",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c35"
+    },
+    {
+      "id": "in-c35-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c35",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c36",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c36"
+    },
+    {
+      "id": "in-c36-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c36",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c37",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c37"
+    },
+    {
+      "id": "in-c37-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c37",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t4-c38",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c38"
+    },
+    {
+      "id": "in-c38-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c38",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t4-c39",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c39"
+    },
+    {
+      "id": "in-c39-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c39",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t4-c40",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c40"
+    },
+    {
+      "id": "in-c40-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c40",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t4-c41",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c41"
+    },
+    {
+      "id": "in-c41-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c41",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t4-c42",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c42"
+    },
+    {
+      "id": "in-c42-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c42",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t4-c43",
+      "type": "TEACHES",
+      "from": "t4",
+      "to": "c43"
+    },
+    {
+      "id": "in-c43-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c43",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t5-c44",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c44"
+    },
+    {
+      "id": "in-c44-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c44",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t5-c45",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c45"
+    },
+    {
+      "id": "in-c45-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c45",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t5-c46",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c46"
+    },
+    {
+      "id": "in-c46-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c46",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t5-c47",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c47"
+    },
+    {
+      "id": "in-c47-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c47",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t5-c48",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c48"
+    },
+    {
+      "id": "in-c48-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c48",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t5-c49",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c49"
+    },
+    {
+      "id": "in-c49-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c49",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t5-c50",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c50"
+    },
+    {
+      "id": "in-c50-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c50",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t5-c51",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c51"
+    },
+    {
+      "id": "in-c51-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c51",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t5-c52",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c52"
+    },
+    {
+      "id": "in-c52-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c52",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t5-c53",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c53"
+    },
+    {
+      "id": "in-c53-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c53",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t5-c54",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c54"
+    },
+    {
+      "id": "in-c54-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c54",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t5-c55",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c55"
+    },
+    {
+      "id": "in-c55-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c55",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t5-c56",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c56"
+    },
+    {
+      "id": "in-c56-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c56",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t5-c57",
+      "type": "TEACHES",
+      "from": "t5",
+      "to": "c57"
+    },
+    {
+      "id": "in-c57-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c57",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t6-c58",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c58"
+    },
+    {
+      "id": "in-c58-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c58",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t6-c59",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c59"
+    },
+    {
+      "id": "in-c59-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c59",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t6-c60",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c60"
+    },
+    {
+      "id": "in-c60-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c60",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t6-c61",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c61"
+    },
+    {
+      "id": "in-c61-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c61",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t6-c62",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c62"
+    },
+    {
+      "id": "in-c62-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c62",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t6-c63",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c63"
+    },
+    {
+      "id": "in-c63-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c63",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t6-c64",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c64"
+    },
+    {
+      "id": "in-c64-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c64",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t6-c65",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c65"
+    },
+    {
+      "id": "in-c65-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c65",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t6-c66",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c66"
+    },
+    {
+      "id": "in-c66-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c66",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t6-c67",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c67"
+    },
+    {
+      "id": "in-c67-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c67",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t6-c68",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c68"
+    },
+    {
+      "id": "in-c68-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c68",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t6-c69",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c69"
+    },
+    {
+      "id": "in-c69-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c69",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t6-c70",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c70"
+    },
+    {
+      "id": "in-c70-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c70",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t6-c71",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c71"
+    },
+    {
+      "id": "in-c71-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c71",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t6-c72",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c72"
+    },
+    {
+      "id": "in-c72-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c72",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t6-c73",
+      "type": "TEACHES",
+      "from": "t6",
+      "to": "c73"
+    },
+    {
+      "id": "in-c73-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c73",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t7-c74",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c74"
+    },
+    {
+      "id": "in-c74-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c74",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t7-c75",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c75"
+    },
+    {
+      "id": "in-c75-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c75",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t7-c76",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c76"
+    },
+    {
+      "id": "in-c76-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c76",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t7-c77",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c77"
+    },
+    {
+      "id": "in-c77-wise-2627",
+      "type": "IN_SEMESTER",
+      "from": "c77",
+      "to": "wise-2627"
+    },
+    {
+      "id": "teaches-t7-c78",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c78"
+    },
+    {
+      "id": "in-c78-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c78",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t7-c79",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c79"
+    },
+    {
+      "id": "in-c79-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c79",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t7-c80",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c80"
+    },
+    {
+      "id": "in-c80-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c80",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t7-c81",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c81"
+    },
+    {
+      "id": "in-c81-sose-27",
+      "type": "IN_SEMESTER",
+      "from": "c81",
+      "to": "sose-27"
+    },
+    {
+      "id": "teaches-t7-c82",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c82"
+    },
+    {
+      "id": "in-c82-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c82",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t7-c83",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c83"
+    },
+    {
+      "id": "in-c83-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c83",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t7-c84",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c84"
+    },
+    {
+      "id": "in-c84-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c84",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t7-c85",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c85"
+    },
+    {
+      "id": "in-c85-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c85",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t7-c86",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c86"
+    },
+    {
+      "id": "in-c86-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c86",
+      "to": "wise-2728"
+    },
+    {
+      "id": "teaches-t7-c87",
+      "type": "TEACHES",
+      "from": "t7",
+      "to": "c87"
+    },
+    {
+      "id": "in-c87-wise-2728",
+      "type": "IN_SEMESTER",
+      "from": "c87",
+      "to": "wise-2728"
+    }
+  ],
+  "indexes": {
+    "byTeacher": {
+      "t1": {
+        "courseCount": 14,
+        "ue2027": 791,
+        "utilisation": 105,
+        "courses": [
+          "c01",
+          "c02",
+          "c03",
+          "c04",
+          "c05",
+          "c06",
+          "c07",
+          "c08",
+          "c09",
+          "c10",
+          "c11",
+          "c12",
+          "c13",
+          "c14"
+        ]
+      },
+      "t2": {
+        "courseCount": 3,
+        "ue2027": 244,
+        "utilisation": 100,
+        "courses": [
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      "t3": {
+        "courseCount": 5,
+        "ue2027": 300,
+        "utilisation": 99,
+        "courses": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22"
+        ]
+      },
+      "t4": {
+        "courseCount": 21,
+        "ue2027": 998,
+        "utilisation": 100,
+        "courses": [
+          "c23",
+          "c24",
+          "c25",
+          "c26",
+          "c27",
+          "c28",
+          "c29",
+          "c30",
+          "c31",
+          "c32",
+          "c33",
+          "c34",
+          "c35",
+          "c36",
+          "c37",
+          "c38",
+          "c39",
+          "c40",
+          "c41",
+          "c42",
+          "c43"
+        ]
+      },
+      "t5": {
+        "courseCount": 14,
+        "ue2027": 997,
+        "utilisation": 100,
+        "courses": [
+          "c44",
+          "c45",
+          "c46",
+          "c47",
+          "c48",
+          "c49",
+          "c50",
+          "c51",
+          "c52",
+          "c53",
+          "c54",
+          "c55",
+          "c56",
+          "c57"
+        ]
+      },
+      "t6": {
+        "courseCount": 16,
+        "ue2027": 792,
+        "utilisation": 98,
+        "courses": [
+          "c58",
+          "c59",
+          "c60",
+          "c61",
+          "c62",
+          "c63",
+          "c64",
+          "c65",
+          "c66",
+          "c67",
+          "c68",
+          "c69",
+          "c70",
+          "c71",
+          "c72",
+          "c73"
+        ]
+      },
+      "t7": {
+        "courseCount": 14,
+        "ue2027": 898,
+        "utilisation": 102,
+        "courses": [
+          "c74",
+          "c75",
+          "c76",
+          "c77",
+          "c78",
+          "c79",
+          "c80",
+          "c81",
+          "c82",
+          "c83",
+          "c84",
+          "c85",
+          "c86",
+          "c87"
+        ]
+      }
+    }
+  }
+}
