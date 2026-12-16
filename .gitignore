@@ -1,8 +1,17 @@
 node_modules/
-server/node_modules/
 .env
+.env.*
+!.env.example
 .venv/
 __pycache__/
+*.pyc
 .DS_Store
 *.pem
 *.key
+
+# Local accounts, schedules and test captures
+.planbar-admin-access.txt
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.staff.json*
+test-evidence/

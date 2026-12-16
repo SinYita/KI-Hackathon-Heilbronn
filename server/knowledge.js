@@ -58,7 +58,7 @@ export function runTool(name, args = {}) {
 
   if (name === 'lookup_teacher') {
     const t = matchTeacher(graph, args);
-    if (!t) return { error: 'Teacher not found', hint: 'Use Planung 1..7 or t1..t7' };
+    if (!t) return { error: 'Teacher not found', hint: 'Use Teacher 1 through Teacher 7 or t1 through t7' };
     const idx = graph.indexes.byTeacher[t.id] || {};
     const courses = graph.courses.filter((c) => c.teacherId === t.id).map((c) => ({
       id: c.id,

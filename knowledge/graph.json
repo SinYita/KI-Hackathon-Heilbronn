@@ -1,6 +1,6 @@
 {
   "source": "deputat.xlsx Planung sheets via index.html seed",
-  "generatedAt": "2026-11-19T15:04:51.926Z",
+  "generatedAt": "2026-12-16T11:48:15.637Z",
   "semesters": [
     {
       "id": "wise-2627",
@@ -26,7 +26,14 @@
       ],
       "maxLevel": "C1",
       "quota": 754,
-      "color": "#0E4B6E"
+      "color": "#0E4B6E",
+      "preferredDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
     },
     {
       "id": "t2",
@@ -37,7 +44,12 @@
       ],
       "maxLevel": "B1",
       "quota": 244,
-      "color": "#25B8CD"
+      "color": "#25B8CD",
+      "preferredDays": [
+        1,
+        3,
+        5
+      ]
     },
     {
       "id": "t3",
@@ -48,7 +60,14 @@
       ],
       "maxLevel": "C1",
       "quota": 303,
-      "color": "#319FC0"
+      "color": "#319FC0",
+      "preferredDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
     },
     {
       "id": "t4",
@@ -60,7 +79,15 @@
       ],
       "maxLevel": "C1",
       "quota": 1002,
-      "color": "#E76F51"
+      "color": "#E76F51",
+      "preferredDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
     },
     {
       "id": "t5",
@@ -72,7 +99,14 @@
       ],
       "maxLevel": "B1",
       "quota": 1002,
-      "color": "#F4A261"
+      "color": "#F4A261",
+      "preferredDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
     },
     {
       "id": "t6",
@@ -84,7 +118,12 @@
       ],
       "maxLevel": "B2",
       "quota": 808,
-      "color": "#5CB85C"
+      "color": "#5CB85C",
+      "preferredDays": [
+        2,
+        4,
+        6
+      ]
     },
     {
       "id": "t7",
@@ -95,13 +134,20 @@
       ],
       "maxLevel": "C1",
       "quota": 879,
-      "color": "#134C6E"
+      "color": "#134C6E",
+      "preferredDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
     }
   ],
   "courses": [
     {
       "id": "c01",
-      "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "name": "German C1 training for internationally trained teachers",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -121,7 +167,7 @@
     },
     {
       "id": "c02",
-      "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "name": "German B2.1 for AVdual students (Wed)",
       "language": "German",
       "level": "B2",
       "weekday": 3,
@@ -141,7 +187,7 @@
     },
     {
       "id": "c03",
-      "name": "C1.2 für NSST (Mo/Mi) - ONLINE",
+      "name": "C1.2 for NSST (Mon/Wed) - Online",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -162,7 +208,7 @@
     },
     {
       "id": "c04",
-      "name": "Deutsch A2-Intensiv in den Semesterferien",
+      "name": "Intensive German A2 during the semester break",
       "language": "German",
       "level": "A2",
       "weekday": 1,
@@ -186,7 +232,7 @@
     },
     {
       "id": "c05",
-      "name": "Fachsprache und Sprachpraxis für zugewanderte Lehrkräfte (Fr)",
+      "name": "Professional language and practice for internationally trained teachers (Fri)",
       "language": "German",
       "level": "B1",
       "weekday": 5,
@@ -206,7 +252,7 @@
     },
     {
       "id": "c06",
-      "name": "Deutsch B1 für Studierende (Mo/Mi)",
+      "name": "German B1 for students (Mon/Wed)",
       "language": "German",
       "level": "B1",
       "weekday": 1,
@@ -218,7 +264,7 @@
       "start": "2027-03-15",
       "end": "2027-07-14",
       "units": 4,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t1",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -227,7 +273,7 @@
     },
     {
       "id": "c07",
-      "name": "English for Academic Purposes (B2+) (Mo/Mi)",
+      "name": "English for Academic Purposes (B2+) (Mon/Wed)",
       "language": "English",
       "level": "B2",
       "weekday": 1,
@@ -239,7 +285,7 @@
       "start": "2027-04-26",
       "end": "2027-06-23",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t1",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -248,7 +294,7 @@
     },
     {
       "id": "c08",
-      "name": "Communication in English B2/C1 (Fr)",
+      "name": "Communication in English B2/C1 (Fri)",
       "language": "English",
       "level": "C1",
       "weekday": 5,
@@ -259,7 +305,7 @@
       "start": "2027-04-16",
       "end": "2027-06-18",
       "units": 4,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t1",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -268,7 +314,7 @@
     },
     {
       "id": "c09",
-      "name": "Grammatik kompakt C1 (Di)",
+      "name": "Compact C1 grammar (Tue)",
       "language": "German",
       "level": "C1",
       "weekday": 2,
@@ -288,7 +334,7 @@
     },
     {
       "id": "c10",
-      "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte (Do/Fr)",
+      "name": "German C1 training for internationally trained teachers (Thu/Fri)",
       "language": "German",
       "level": "C1",
       "weekday": 4,
@@ -309,7 +355,7 @@
     },
     {
       "id": "c11",
-      "name": "English for Academic Purposes (B2+) (Mo/Mi)",
+      "name": "English for Academic Purposes (B2+) (Mon/Wed)",
       "language": "English",
       "level": "B2",
       "weekday": 1,
@@ -330,7 +376,7 @@
     },
     {
       "id": "c12",
-      "name": "Communication in English B2/C1 (Fr)",
+      "name": "Communication in English B2/C1 (Fri)",
       "language": "English",
       "level": "C1",
       "weekday": 5,
@@ -350,7 +396,7 @@
     },
     {
       "id": "c13",
-      "name": "Grammatik kompakt C1 (Mo)",
+      "name": "Compact C1 grammar (Mon)",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -370,7 +416,7 @@
     },
     {
       "id": "c14",
-      "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "name": "German B2.1 for AVdual students (Wed)",
       "language": "German",
       "level": "B2",
       "weekday": 3,
@@ -381,7 +427,7 @@
       "start": "2027-10-06",
       "end": "2028-02-02",
       "units": 4,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t1",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -390,7 +436,7 @@
     },
     {
       "id": "c15",
-      "name": "Deutsch B1 für Auszubildende und Studierende",
+      "name": "German B1 for apprentices and students",
       "language": "German",
       "level": "B1",
       "weekday": 3,
@@ -401,7 +447,7 @@
       "start": "2026-10-14",
       "end": "2027-02-22",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t2",
       "semester": "wise-2627",
       "semesterLabel": "26W-27S",
@@ -410,7 +456,7 @@
     },
     {
       "id": "c16",
-      "name": "Deutsch B1 für Auszubildende und Studierende",
+      "name": "German B1 for apprentices and students",
       "language": "German",
       "level": "B1",
       "weekday": 1,
@@ -421,7 +467,7 @@
       "start": "2027-03-15",
       "end": "2027-07-14",
       "units": 4,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t2",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -430,7 +476,7 @@
     },
     {
       "id": "c17",
-      "name": "Deutsch B1 für Auszubildende und Studierende",
+      "name": "German B1 for apprentices and students",
       "language": "German",
       "level": "B1",
       "weekday": 1,
@@ -450,7 +496,7 @@
     },
     {
       "id": "c18",
-      "name": "Deutsch C1 für Studierende und Auszubildende",
+      "name": "German C1 for students and apprentices",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -470,7 +516,7 @@
     },
     {
       "id": "c19",
-      "name": "Alumnikurs für zugewanderte LK - Konversation C1+ (Fr 10x4 UE)",
+      "name": "C1+ conversation for internationally trained teachers (Fri, 10 x 4 UE)",
       "language": "German",
       "level": "C1",
       "weekday": 5,
@@ -490,7 +536,7 @@
     },
     {
       "id": "c20",
-      "name": "Deutsch C1 für Studierende und Auszubildende",
+      "name": "German C1 for students and apprentices",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -510,7 +556,7 @@
     },
     {
       "id": "c21",
-      "name": "Einführung in das telc-Prüfungsformat C1 (5x4UE)",
+      "name": "Introduction to the telc C1 exam (5 x 4 UE)",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -530,7 +576,7 @@
     },
     {
       "id": "c22",
-      "name": "Deutsch C1 für Studierende und Auszubildende",
+      "name": "German C1 for students and apprentices",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -541,7 +587,7 @@
       "start": "2027-10-11",
       "end": "2028-02-16",
       "units": 4,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t3",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -561,7 +607,7 @@
       "start": "2026-10-12",
       "end": "2027-02-17",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t4",
       "semester": "wise-2627",
       "semesterLabel": "26W-27S",
@@ -570,7 +616,7 @@
     },
     {
       "id": "c24",
-      "name": "Deutsch B1 für Studierende und Auszubildende",
+      "name": "German B1 for students and apprentices",
       "language": "German",
       "level": "B1",
       "weekday": 1,
@@ -581,7 +627,7 @@
       "start": "2026-10-12",
       "end": "2027-02-17",
       "units": 4,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t4",
       "semester": "wise-2627",
       "semesterLabel": "26W-27S",
@@ -590,7 +636,7 @@
     },
     {
       "id": "c25",
-      "name": "Deutsch B2 für Studierende und Auszubildende",
+      "name": "German B2 for students and apprentices",
       "language": "German",
       "level": "B2",
       "weekday": 4,
@@ -610,7 +656,7 @@
     },
     {
       "id": "c26",
-      "name": "Grammatik B2-C1 Kompakt für Studierende und Auszubildende",
+      "name": "Compact B2–C1 grammar for students and apprentices",
       "language": "German",
       "level": "C1",
       "weekday": 5,
@@ -650,7 +696,7 @@
     },
     {
       "id": "c28",
-      "name": "Deutsch B1 für Studierende und Auszubildende",
+      "name": "German B1 for students and apprentices",
       "language": "German",
       "level": "B1",
       "weekday": 2,
@@ -670,7 +716,7 @@
     },
     {
       "id": "c29",
-      "name": "Deutsch B2 für Studierende und Auszubildende",
+      "name": "German B2 for students and apprentices",
       "language": "German",
       "level": "B2",
       "weekday": 2,
@@ -690,7 +736,7 @@
     },
     {
       "id": "c30",
-      "name": "Konversations- und Wortschatztraining Deutsch C1 für Studierende und Auszubildende",
+      "name": "German C1 conversation and vocabulary for students and apprentices",
       "language": "German",
       "level": "C1",
       "weekday": 5,
@@ -701,7 +747,7 @@
       "start": "2027-04-09",
       "end": "2027-06-11",
       "units": 4,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t4",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -710,7 +756,7 @@
     },
     {
       "id": "c31",
-      "name": "Grammatik B2 Kompakt für Studierende und Auszubildende",
+      "name": "Compact B2 grammar for students and apprentices",
       "language": "German",
       "level": "B2",
       "weekday": 5,
@@ -721,7 +767,7 @@
       "start": "2027-06-18",
       "end": "2027-07-23",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t4",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -730,7 +776,7 @@
     },
     {
       "id": "c32",
-      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+      "name": "Language support for the HSA German oral exam (Mon)",
       "language": "German",
       "level": "B1",
       "weekday": 1,
@@ -741,7 +787,7 @@
       "start": "2027-02-15",
       "end": "2027-03-08",
       "units": 2,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t4",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -750,7 +796,7 @@
     },
     {
       "id": "c33",
-      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+      "name": "Language support for the HSA German oral exam (Wed)",
       "language": "German",
       "level": "B1",
       "weekday": 3,
@@ -770,7 +816,7 @@
     },
     {
       "id": "c34",
-      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+      "name": "Language support for the HSA German oral exam (Mon)",
       "language": "German",
       "level": "B1",
       "weekday": 1,
@@ -790,7 +836,7 @@
     },
     {
       "id": "c35",
-      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+      "name": "Language support for the HSA German oral exam (Wed)",
       "language": "German",
       "level": "B1",
       "weekday": 3,
@@ -810,7 +856,7 @@
     },
     {
       "id": "c36",
-      "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Schriftliche Prüfung (Mo/Mi)",
+      "name": "Language support for the HSA German written exam (Mon/Wed)",
       "language": "German",
       "level": "B1",
       "weekday": 1,
@@ -831,7 +877,7 @@
     },
     {
       "id": "c37",
-      "name": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+      "name": "A2 exam preparation during the break for VABO students",
       "language": "German",
       "level": "A2",
       "weekday": 2,
@@ -851,7 +897,7 @@
     },
     {
       "id": "c38",
-      "name": "Deutsch + Beruf 2027",
+      "name": "German for work 2027",
       "language": "German",
       "level": "B1",
       "weekday": 0,
@@ -862,7 +908,7 @@
       "start": "2027-07-25",
       "end": "2027-08-14",
       "units": 6,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t4",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -871,7 +917,7 @@
     },
     {
       "id": "c39",
-      "name": "Intensiv:Workshop Grammatik und Wortschatz B2",
+      "name": "Intensive B2 grammar and vocabulary workshop",
       "language": "German",
       "level": "B2",
       "weekday": 1,
@@ -886,7 +932,7 @@
       "start": "2027-09-27",
       "end": "2027-10-08",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t4",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -906,7 +952,7 @@
       "start": "2027-10-11",
       "end": "2028-02-16",
       "units": 4,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t4",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -915,7 +961,7 @@
     },
     {
       "id": "c41",
-      "name": "Deutsch B1 für Studierende und Auszubildende",
+      "name": "German B1 for students and apprentices",
       "language": "German",
       "level": "B1",
       "weekday": 1,
@@ -935,7 +981,7 @@
     },
     {
       "id": "c42",
-      "name": "Deutsch B2 für Studierende und Auszubildende",
+      "name": "German B2 for students and apprentices",
       "language": "German",
       "level": "B2",
       "weekday": 2,
@@ -955,7 +1001,7 @@
     },
     {
       "id": "c43",
-      "name": "Konversations- und Wortschatztraining Deutsch B2-C1 für Studierende und Auszubildende",
+      "name": "German B2–C1 conversation and vocabulary for students and apprentices",
       "language": "German",
       "level": "C1",
       "weekday": 5,
@@ -975,7 +1021,7 @@
     },
     {
       "id": "c44",
-      "name": "German for Beginners A2 for Students (Mo/Mi)",
+      "name": "German for Beginners A2 for Students (Mon/Wed)",
       "language": "German",
       "level": "A2",
       "weekday": 1,
@@ -996,7 +1042,7 @@
     },
     {
       "id": "c45",
-      "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "name": "German for Beginners A2 for Students (Mon/Wed) - Morning",
       "language": "German",
       "level": "A2",
       "weekday": 1,
@@ -1017,7 +1063,7 @@
     },
     {
       "id": "c46",
-      "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "name": "German B1 for students and apprentices (Tue/Thu)",
       "language": "German",
       "level": "B1",
       "weekday": 2,
@@ -1029,7 +1075,7 @@
       "start": "2026-10-08",
       "end": "2027-02-23",
       "units": 4,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t5",
       "semester": "wise-2627",
       "semesterLabel": "26W-27S",
@@ -1038,7 +1084,7 @@
     },
     {
       "id": "c47",
-      "name": "Deutsch B1+ Intensiv für Studierende (Mo-Fr)",
+      "name": "Intensive German B1+ for students (Mon–Fri)",
       "language": "German",
       "level": "B1",
       "weekday": 1,
@@ -1053,7 +1099,7 @@
       "start": "2027-02-22",
       "end": "2027-03-10",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t5",
       "semester": "wise-2627",
       "semesterLabel": "26W-27S",
@@ -1062,7 +1108,7 @@
     },
     {
       "id": "c48",
-      "name": "German for Beginners A2 for Students (Mo/Mi)",
+      "name": "German for Beginners A2 for Students (Mon/Wed)",
       "language": "German",
       "level": "A2",
       "weekday": 1,
@@ -1074,7 +1120,7 @@
       "start": "2027-03-15",
       "end": "2027-07-14",
       "units": 4,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t5",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -1083,7 +1129,7 @@
     },
     {
       "id": "c49",
-      "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "name": "German for Beginners A2 for Students (Mon/Wed) - Morning",
       "language": "German",
       "level": "A2",
       "weekday": 1,
@@ -1104,7 +1150,7 @@
     },
     {
       "id": "c50",
-      "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "name": "German B1 for students and apprentices (Tue/Thu)",
       "language": "German",
       "level": "B1",
       "weekday": 2,
@@ -1125,7 +1171,7 @@
     },
     {
       "id": "c51",
-      "name": "Konversations- und Wortschatztraining Deutsch B2 für Studierende und Auszubildende",
+      "name": "German B2 conversation and vocabulary for students and apprentices",
       "language": "German",
       "level": "B2",
       "weekday": 5,
@@ -1145,7 +1191,7 @@
     },
     {
       "id": "c52",
-      "name": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+      "name": "A2 exam preparation during the break for VABO students",
       "language": "German",
       "level": "A2",
       "weekday": 2,
@@ -1165,7 +1211,7 @@
     },
     {
       "id": "c53",
-      "name": "Deutsch+Beruf 2027",
+      "name": "German for work 2027",
       "language": "German",
       "level": "B1",
       "weekday": 0,
@@ -1185,7 +1231,7 @@
     },
     {
       "id": "c54",
-      "name": "A1-Intensiv in den Semesterferien",
+      "name": "Intensive A1 during the semester break",
       "language": "German",
       "level": "A1",
       "weekday": 1,
@@ -1200,7 +1246,7 @@
       "start": "2027-09-13",
       "end": "2027-10-08",
       "units": 4,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t5",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -1209,7 +1255,7 @@
     },
     {
       "id": "c55",
-      "name": "German for Beginners A2 for Students (Mo/Mi)",
+      "name": "German for Beginners A2 for Students (Mon/Wed)",
       "language": "German",
       "level": "A2",
       "weekday": 1,
@@ -1221,7 +1267,7 @@
       "start": "2027-10-11",
       "end": "2028-02-16",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t5",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -1230,7 +1276,7 @@
     },
     {
       "id": "c56",
-      "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "name": "German for Beginners A2 for Students (Mon/Wed) - Morning",
       "language": "German",
       "level": "A2",
       "weekday": 1,
@@ -1242,7 +1288,7 @@
       "start": "2027-10-11",
       "end": "2028-02-16",
       "units": 4,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t5",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -1251,7 +1297,7 @@
     },
     {
       "id": "c57",
-      "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "name": "German B1 for students and apprentices (Tue/Thu)",
       "language": "German",
       "level": "B1",
       "weekday": 2,
@@ -1272,7 +1318,7 @@
     },
     {
       "id": "c58",
-      "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "name": "German B2.1 for AVdual students (Wed)",
       "language": "German",
       "level": "B2",
       "weekday": 3,
@@ -1292,7 +1338,7 @@
     },
     {
       "id": "c59",
-      "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "name": "German B2 for students (Mon/Wed) - Morning",
       "language": "German",
       "level": "B2",
       "weekday": 1,
@@ -1313,7 +1359,7 @@
     },
     {
       "id": "c60",
-      "name": "German for Beginners A2 for Students (Di/Do)",
+      "name": "German for Beginners A2 for Students (Tue/Thu)",
       "language": "German",
       "level": "A2",
       "weekday": 2,
@@ -1334,7 +1380,7 @@
     },
     {
       "id": "c61",
-      "name": "Einführung in das telc-Prüfungsformat B2 (Mo/Mi)",
+      "name": "Introduction to the telc B2 exam (Mon/Wed)",
       "language": "German",
       "level": "B2",
       "weekday": 1,
@@ -1355,7 +1401,7 @@
     },
     {
       "id": "c62",
-      "name": "Deutsch A1 - Intensiv für Studierende (Mo und Fr)",
+      "name": "Intensive German A1 for students (Mon and Fri)",
       "language": "German",
       "level": "A1",
       "weekday": 1,
@@ -1367,7 +1413,7 @@
       "start": "2027-02-01",
       "end": "2027-02-26",
       "units": 5,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t6",
       "semester": "wise-2627",
       "semesterLabel": "26W-27S",
@@ -1376,7 +1422,7 @@
     },
     {
       "id": "c63",
-      "name": "German for Beginners A2 for Students (Di/Do)",
+      "name": "German for Beginners A2 for Students (Tue/Thu)",
       "language": "German",
       "level": "A2",
       "weekday": 2,
@@ -1388,7 +1434,7 @@
       "start": "2027-03-16",
       "end": "2027-07-20",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t6",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -1397,7 +1443,7 @@
     },
     {
       "id": "c64",
-      "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "name": "German B2 for students (Mon/Wed) - Morning",
       "language": "German",
       "level": "B2",
       "weekday": 1,
@@ -1409,7 +1455,7 @@
       "start": "2027-03-15",
       "end": "2027-07-14",
       "units": 4,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t6",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -1418,7 +1464,7 @@
     },
     {
       "id": "c65",
-      "name": "Einführung in das telc-Prüfungsformat B2 (2x4 UE und 2x5 UE)",
+      "name": "Introduction to the telc B2 exam (2 x 4 UE and 2 x 5 UE)",
       "language": "German",
       "level": "B2",
       "weekday": 1,
@@ -1438,7 +1484,7 @@
     },
     {
       "id": "c66",
-      "name": "Deutsch B2.2 für Avdual Schülerinnen und Schüler (Mi)",
+      "name": "German B2.2 for AVdual students (Wed)",
       "language": "German",
       "level": "B2",
       "weekday": 3,
@@ -1458,7 +1504,7 @@
     },
     {
       "id": "c67",
-      "name": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+      "name": "B1 exam preparation during the break (4 x 4 UE, including breaks)",
       "language": "German",
       "level": "B1",
       "weekday": 2,
@@ -1478,7 +1524,7 @@
     },
     {
       "id": "c68",
-      "name": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+      "name": "B1 exam preparation during the break (4 x 4 UE, including breaks)",
       "language": "German",
       "level": "B1",
       "weekday": 2,
@@ -1498,7 +1544,7 @@
     },
     {
       "id": "c69",
-      "name": "Vorbereitung B1 Sprachstanderhebung (B1-Intensivkurs Prüfungsvorbereitung) (6x3 UE) inkl. Pause (Di, Do)",
+      "name": "Intensive B1 exam preparation (6 x 3 UE, including breaks) (Tue, Thu)",
       "language": "German",
       "level": "B1",
       "weekday": 2,
@@ -1519,7 +1565,7 @@
     },
     {
       "id": "c70",
-      "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "name": "German B2.1 for AVdual students (Wed)",
       "language": "German",
       "level": "B2",
       "weekday": 3,
@@ -1530,7 +1576,7 @@
       "start": "2027-10-06",
       "end": "2028-02-02",
       "units": 4,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t6",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -1539,7 +1585,7 @@
     },
     {
       "id": "c71",
-      "name": "German for Beginners A1 for Students (Di/Do) am Mittag",
+      "name": "German for Beginners A1 for Students (Tue/Thu) at noon",
       "language": "German",
       "level": "A1",
       "weekday": 2,
@@ -1551,7 +1597,7 @@
       "start": "2027-10-12",
       "end": "2028-02-17",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t6",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -1560,7 +1606,7 @@
     },
     {
       "id": "c72",
-      "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "name": "German B2 for students (Mon/Wed) - Morning",
       "language": "German",
       "level": "B2",
       "weekday": 1,
@@ -1572,7 +1618,7 @@
       "start": "2027-10-11",
       "end": "2028-02-16",
       "units": 4,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t6",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -1581,7 +1627,7 @@
     },
     {
       "id": "c73",
-      "name": "German for Beginners A2 for Students (Di/Do)",
+      "name": "German for Beginners A2 for Students (Tue/Thu)",
       "language": "German",
       "level": "A2",
       "weekday": 2,
@@ -1602,7 +1648,7 @@
     },
     {
       "id": "c74",
-      "name": "Deutsch C1 für Studierende",
+      "name": "German C1 for students",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -1622,7 +1668,7 @@
     },
     {
       "id": "c75",
-      "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "name": "German C1 training for internationally trained teachers",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -1642,7 +1688,7 @@
     },
     {
       "id": "c76",
-      "name": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+      "name": "Introduction to the telc C1 exam (Tue/Thu)",
       "language": "German",
       "level": "C1",
       "weekday": 2,
@@ -1663,7 +1709,7 @@
     },
     {
       "id": "c77",
-      "name": "Deutsch A1 Intensiv für Studierende (Di-Do)",
+      "name": "Intensive German A1 for students (Tue–Thu)",
       "language": "German",
       "level": "A1",
       "weekday": 2,
@@ -1685,7 +1731,7 @@
     },
     {
       "id": "c78",
-      "name": "Deutsch B2 für Studierende und Auszubildende (Di/Do)",
+      "name": "German B2 for students and apprentices (Tue/Thu)",
       "language": "German",
       "level": "B2",
       "weekday": 2,
@@ -1697,7 +1743,7 @@
       "start": "2027-03-11",
       "end": "2027-07-15",
       "units": 4,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t7",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -1706,7 +1752,7 @@
     },
     {
       "id": "c79",
-      "name": "Deutsch B2 für Studierende und Auszubildende (Mo/Mi)",
+      "name": "German B2 for students and apprentices (Mon/Wed)",
       "language": "German",
       "level": "B2",
       "weekday": 1,
@@ -1718,7 +1764,7 @@
       "start": "2027-03-15",
       "end": "2027-07-14",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t7",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -1727,7 +1773,7 @@
     },
     {
       "id": "c80",
-      "name": "Deutsch C1 für Studierende (Mo/Mi am Mittag)",
+      "name": "German C1 for students (Mon/Wed at noon)",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -1739,7 +1785,7 @@
       "start": "2027-03-15",
       "end": "2027-07-14",
       "units": 4,
-      "room": "PC-Raum",
+      "room": "Computer Lab",
       "teacherId": "t7",
       "semester": "sose-27",
       "semesterLabel": "27S-27W",
@@ -1748,7 +1794,7 @@
     },
     {
       "id": "c81",
-      "name": "telc-Workshop: Dein Weg zum Prüfungserfolg (C1) (Di)",
+      "name": "telc C1 exam preparation workshop (Tue)",
       "language": "German",
       "level": "C1",
       "weekday": 2,
@@ -1768,7 +1814,7 @@
     },
     {
       "id": "c82",
-      "name": "Deutsch + Beruf 2027 (???)",
+      "name": "German for work 2027 (unconfirmed)",
       "language": "German",
       "level": "B1",
       "weekday": 0,
@@ -1788,7 +1834,7 @@
     },
     {
       "id": "c83",
-      "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "name": "German C1 training for internationally trained teachers",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -1808,7 +1854,7 @@
     },
     {
       "id": "c84",
-      "name": "Deutsch C1 für Studierende (Mo/Mi)",
+      "name": "German C1 for students (Mon/Wed)",
       "language": "German",
       "level": "C1",
       "weekday": 1,
@@ -1829,7 +1875,7 @@
     },
     {
       "id": "c85",
-      "name": "telc-Workshop: Dein Weg zum Prüfungserfolg (B2) (Do)",
+      "name": "telc B2 exam preparation workshop (Thu)",
       "language": "German",
       "level": "B2",
       "weekday": 4,
@@ -1849,7 +1895,7 @@
     },
     {
       "id": "c86",
-      "name": "Alumnikurs: Deutsch C1+ für zugewanderte Lehrkräfte",
+      "name": "German C1+ for internationally trained teachers, alumni course",
       "language": "German",
       "level": "C1",
       "weekday": 4,
@@ -1860,7 +1906,7 @@
       "start": "2027-09-30",
       "end": "2028-02-03",
       "units": 4,
-      "room": "Medienraum",
+      "room": "Media Room",
       "teacherId": "t7",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -1869,7 +1915,7 @@
     },
     {
       "id": "c87",
-      "name": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+      "name": "Introduction to the telc C1 exam (Tue/Thu)",
       "language": "German",
       "level": "C1",
       "weekday": 2,
@@ -1881,7 +1927,7 @@
       "start": "2027-10-01",
       "end": "2028-02-28",
       "units": 4,
-      "room": "Aula",
+      "room": "Auditorium",
       "teacherId": "t7",
       "semester": "wise-2728",
       "semesterLabel": "27W-28S",
@@ -2022,9 +2068,9 @@
     {
       "id": "c01",
       "type": "Course",
-      "label": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "label": "German C1 training for internationally trained teachers",
       "props": {
-        "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+        "name": "German C1 training for internationally trained teachers",
         "language": "German",
         "level": "C1",
         "time": "09:00-13:15",
@@ -2045,9 +2091,9 @@
     {
       "id": "c02",
       "type": "Course",
-      "label": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "label": "German B2.1 for AVdual students (Wed)",
       "props": {
-        "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+        "name": "German B2.1 for AVdual students (Wed)",
         "language": "German",
         "level": "B2",
         "time": "14:00-17:00",
@@ -2068,9 +2114,9 @@
     {
       "id": "c03",
       "type": "Course",
-      "label": "C1.2 für NSST (Mo/Mi) - ONLINE",
+      "label": "C1.2 for NSST (Mon/Wed) - Online",
       "props": {
-        "name": "C1.2 für NSST (Mo/Mi) - ONLINE",
+        "name": "C1.2 for NSST (Mon/Wed) - Online",
         "language": "German",
         "level": "C1",
         "time": "17:15-20:30",
@@ -2092,9 +2138,9 @@
     {
       "id": "c04",
       "type": "Course",
-      "label": "Deutsch A2-Intensiv in den Semesterferien",
+      "label": "Intensive German A2 during the semester break",
       "props": {
-        "name": "Deutsch A2-Intensiv in den Semesterferien",
+        "name": "Intensive German A2 during the semester break",
         "language": "German",
         "level": "A2",
         "time": "09:00-13:15",
@@ -2119,9 +2165,9 @@
     {
       "id": "c05",
       "type": "Course",
-      "label": "Fachsprache und Sprachpraxis für zugewanderte Lehrkräfte (Fr)",
+      "label": "Professional language and practice for internationally trained teachers (Fri)",
       "props": {
-        "name": "Fachsprache und Sprachpraxis für zugewanderte Lehrkräfte (Fr)",
+        "name": "Professional language and practice for internationally trained teachers (Fri)",
         "language": "German",
         "level": "B1",
         "time": "09:00-13:15",
@@ -2142,9 +2188,9 @@
     {
       "id": "c06",
       "type": "Course",
-      "label": "Deutsch B1 für Studierende (Mo/Mi)",
+      "label": "German B1 for students (Mon/Wed)",
       "props": {
-        "name": "Deutsch B1 für Studierende (Mo/Mi)",
+        "name": "German B1 for students (Mon/Wed)",
         "language": "German",
         "level": "B1",
         "time": "08:30-11:45",
@@ -2155,7 +2201,7 @@
         "start": "2027-03-15",
         "end": "2027-07-14",
         "units": 4,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 120,
@@ -2166,9 +2212,9 @@
     {
       "id": "c07",
       "type": "Course",
-      "label": "English for Academic Purposes (B2+) (Mo/Mi)",
+      "label": "English for Academic Purposes (B2+) (Mon/Wed)",
       "props": {
-        "name": "English for Academic Purposes (B2+) (Mo/Mi)",
+        "name": "English for Academic Purposes (B2+) (Mon/Wed)",
         "language": "English",
         "level": "B2",
         "time": "17:15-20:30",
@@ -2179,7 +2225,7 @@
         "start": "2027-04-26",
         "end": "2027-06-23",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 56,
@@ -2190,9 +2236,9 @@
     {
       "id": "c08",
       "type": "Course",
-      "label": "Communication in English B2/C1 (Fr)",
+      "label": "Communication in English B2/C1 (Fri)",
       "props": {
-        "name": "Communication in English B2/C1 (Fr)",
+        "name": "Communication in English B2/C1 (Fri)",
         "language": "English",
         "level": "C1",
         "time": "14:00-17:15",
@@ -2202,7 +2248,7 @@
         "start": "2027-04-16",
         "end": "2027-06-18",
         "units": 4,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 28,
@@ -2213,9 +2259,9 @@
     {
       "id": "c09",
       "type": "Course",
-      "label": "Grammatik kompakt C1 (Di)",
+      "label": "Compact C1 grammar (Tue)",
       "props": {
-        "name": "Grammatik kompakt C1 (Di)",
+        "name": "Compact C1 grammar (Tue)",
         "language": "German",
         "level": "C1",
         "time": "09:00-11:15",
@@ -2236,9 +2282,9 @@
     {
       "id": "c10",
       "type": "Course",
-      "label": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte (Do/Fr)",
+      "label": "German C1 training for internationally trained teachers (Thu/Fri)",
       "props": {
-        "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte (Do/Fr)",
+        "name": "German C1 training for internationally trained teachers (Thu/Fri)",
         "language": "German",
         "level": "C1",
         "time": "09:00-13:15",
@@ -2260,9 +2306,9 @@
     {
       "id": "c11",
       "type": "Course",
-      "label": "English for Academic Purposes (B2+) (Mo/Mi)",
+      "label": "English for Academic Purposes (B2+) (Mon/Wed)",
       "props": {
-        "name": "English for Academic Purposes (B2+) (Mo/Mi)",
+        "name": "English for Academic Purposes (B2+) (Mon/Wed)",
         "language": "English",
         "level": "B2",
         "time": "17:15-20:30",
@@ -2284,9 +2330,9 @@
     {
       "id": "c12",
       "type": "Course",
-      "label": "Communication in English B2/C1 (Fr)",
+      "label": "Communication in English B2/C1 (Fri)",
       "props": {
-        "name": "Communication in English B2/C1 (Fr)",
+        "name": "Communication in English B2/C1 (Fri)",
         "language": "English",
         "level": "C1",
         "time": "14:00-17:15",
@@ -2307,9 +2353,9 @@
     {
       "id": "c13",
       "type": "Course",
-      "label": "Grammatik kompakt C1 (Mo)",
+      "label": "Compact C1 grammar (Mon)",
       "props": {
-        "name": "Grammatik kompakt C1 (Mo)",
+        "name": "Compact C1 grammar (Mon)",
         "language": "German",
         "level": "C1",
         "time": "08:30-11:45",
@@ -2330,9 +2376,9 @@
     {
       "id": "c14",
       "type": "Course",
-      "label": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "label": "German B2.1 for AVdual students (Wed)",
       "props": {
-        "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+        "name": "German B2.1 for AVdual students (Wed)",
         "language": "German",
         "level": "B2",
         "time": "14:00-17:00",
@@ -2342,7 +2388,7 @@
         "start": "2027-10-06",
         "end": "2028-02-02",
         "units": 4,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 40,
@@ -2353,9 +2399,9 @@
     {
       "id": "c15",
       "type": "Course",
-      "label": "Deutsch B1 für Auszubildende und Studierende",
+      "label": "German B1 for apprentices and students",
       "props": {
-        "name": "Deutsch B1 für Auszubildende und Studierende",
+        "name": "German B1 for apprentices and students",
         "language": "German",
         "level": "B1",
         "time": "17:15-20:30",
@@ -2365,7 +2411,7 @@
         "start": "2026-10-14",
         "end": "2027-02-22",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "wise-2627",
         "semesterLabel": "26W-27S",
         "ue2027": 52,
@@ -2376,9 +2422,9 @@
     {
       "id": "c16",
       "type": "Course",
-      "label": "Deutsch B1 für Auszubildende und Studierende",
+      "label": "German B1 for apprentices and students",
       "props": {
-        "name": "Deutsch B1 für Auszubildende und Studierende",
+        "name": "German B1 for apprentices and students",
         "language": "German",
         "level": "B1",
         "time": "17:15-20:30",
@@ -2388,7 +2434,7 @@
         "start": "2027-03-15",
         "end": "2027-07-14",
         "units": 4,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 120,
@@ -2399,9 +2445,9 @@
     {
       "id": "c17",
       "type": "Course",
-      "label": "Deutsch B1 für Auszubildende und Studierende",
+      "label": "German B1 for apprentices and students",
       "props": {
-        "name": "Deutsch B1 für Auszubildende und Studierende",
+        "name": "German B1 for apprentices and students",
         "language": "German",
         "level": "B1",
         "time": "17:15-20:30",
@@ -2422,9 +2468,9 @@
     {
       "id": "c18",
       "type": "Course",
-      "label": "Deutsch C1 für Studierende und Auszubildende",
+      "label": "German C1 for students and apprentices",
       "props": {
-        "name": "Deutsch C1 für Studierende und Auszubildende",
+        "name": "German C1 for students and apprentices",
         "language": "German",
         "level": "C1",
         "time": "17:15-20:30",
@@ -2445,9 +2491,9 @@
     {
       "id": "c19",
       "type": "Course",
-      "label": "Alumnikurs für zugewanderte LK - Konversation C1+ (Fr 10x4 UE)",
+      "label": "C1+ conversation for internationally trained teachers (Fri, 10 x 4 UE)",
       "props": {
-        "name": "Alumnikurs für zugewanderte LK - Konversation C1+ (Fr 10x4 UE)",
+        "name": "C1+ conversation for internationally trained teachers (Fri, 10 x 4 UE)",
         "language": "German",
         "level": "C1",
         "time": "17:15-20:30",
@@ -2468,9 +2514,9 @@
     {
       "id": "c20",
       "type": "Course",
-      "label": "Deutsch C1 für Studierende und Auszubildende",
+      "label": "German C1 for students and apprentices",
       "props": {
-        "name": "Deutsch C1 für Studierende und Auszubildende",
+        "name": "German C1 for students and apprentices",
         "language": "German",
         "level": "C1",
         "time": "17:15-20:30",
@@ -2491,9 +2537,9 @@
     {
       "id": "c21",
       "type": "Course",
-      "label": "Einführung in das telc-Prüfungsformat C1 (5x4UE)",
+      "label": "Introduction to the telc C1 exam (5 x 4 UE)",
       "props": {
-        "name": "Einführung in das telc-Prüfungsformat C1 (5x4UE)",
+        "name": "Introduction to the telc C1 exam (5 x 4 UE)",
         "language": "German",
         "level": "C1",
         "time": "15:00-18:15",
@@ -2514,9 +2560,9 @@
     {
       "id": "c22",
       "type": "Course",
-      "label": "Deutsch C1 für Studierende und Auszubildende",
+      "label": "German C1 for students and apprentices",
       "props": {
-        "name": "Deutsch C1 für Studierende und Auszubildende",
+        "name": "German C1 for students and apprentices",
         "language": "German",
         "level": "C1",
         "time": "17:15-20:30",
@@ -2526,7 +2572,7 @@
         "start": "2027-10-11",
         "end": "2028-02-16",
         "units": 4,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 72,
@@ -2549,7 +2595,7 @@
         "start": "2026-10-12",
         "end": "2027-02-17",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "wise-2627",
         "semesterLabel": "26W-27S",
         "ue2027": 48,
@@ -2560,9 +2606,9 @@
     {
       "id": "c24",
       "type": "Course",
-      "label": "Deutsch B1 für Studierende und Auszubildende",
+      "label": "German B1 for students and apprentices",
       "props": {
-        "name": "Deutsch B1 für Studierende und Auszubildende",
+        "name": "German B1 for students and apprentices",
         "language": "German",
         "level": "B1",
         "time": "09:30-12:45",
@@ -2572,7 +2618,7 @@
         "start": "2026-10-12",
         "end": "2027-02-17",
         "units": 4,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "wise-2627",
         "semesterLabel": "26W-27S",
         "ue2027": 48,
@@ -2583,9 +2629,9 @@
     {
       "id": "c25",
       "type": "Course",
-      "label": "Deutsch B2 für Studierende und Auszubildende",
+      "label": "German B2 for students and apprentices",
       "props": {
-        "name": "Deutsch B2 für Studierende und Auszubildende",
+        "name": "German B2 for students and apprentices",
         "language": "German",
         "level": "B2",
         "time": "17:15-20:30",
@@ -2606,9 +2652,9 @@
     {
       "id": "c26",
       "type": "Course",
-      "label": "Grammatik B2-C1 Kompakt für Studierende und Auszubildende",
+      "label": "Compact B2–C1 grammar for students and apprentices",
       "props": {
-        "name": "Grammatik B2-C1 Kompakt für Studierende und Auszubildende",
+        "name": "Compact B2–C1 grammar for students and apprentices",
         "language": "German",
         "level": "C1",
         "time": "13:30-16:45",
@@ -2652,9 +2698,9 @@
     {
       "id": "c28",
       "type": "Course",
-      "label": "Deutsch B1 für Studierende und Auszubildende",
+      "label": "German B1 for students and apprentices",
       "props": {
-        "name": "Deutsch B1 für Studierende und Auszubildende",
+        "name": "German B1 for students and apprentices",
         "language": "German",
         "level": "B1",
         "time": "10:00-13:15",
@@ -2675,9 +2721,9 @@
     {
       "id": "c29",
       "type": "Course",
-      "label": "Deutsch B2 für Studierende und Auszubildende",
+      "label": "German B2 for students and apprentices",
       "props": {
-        "name": "Deutsch B2 für Studierende und Auszubildende",
+        "name": "German B2 for students and apprentices",
         "language": "German",
         "level": "B2",
         "time": "17:15-20:30",
@@ -2698,9 +2744,9 @@
     {
       "id": "c30",
       "type": "Course",
-      "label": "Konversations- und Wortschatztraining Deutsch C1 für Studierende und Auszubildende",
+      "label": "German C1 conversation and vocabulary for students and apprentices",
       "props": {
-        "name": "Konversations- und Wortschatztraining Deutsch C1 für Studierende und Auszubildende",
+        "name": "German C1 conversation and vocabulary for students and apprentices",
         "language": "German",
         "level": "C1",
         "time": "13:30-16:45",
@@ -2710,7 +2756,7 @@
         "start": "2027-04-09",
         "end": "2027-06-11",
         "units": 4,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 24,
@@ -2721,9 +2767,9 @@
     {
       "id": "c31",
       "type": "Course",
-      "label": "Grammatik B2 Kompakt für Studierende und Auszubildende",
+      "label": "Compact B2 grammar for students and apprentices",
       "props": {
-        "name": "Grammatik B2 Kompakt für Studierende und Auszubildende",
+        "name": "Compact B2 grammar for students and apprentices",
         "language": "German",
         "level": "B2",
         "time": "13:30-16:45",
@@ -2733,7 +2779,7 @@
         "start": "2027-06-18",
         "end": "2027-07-23",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 24,
@@ -2744,9 +2790,9 @@
     {
       "id": "c32",
       "type": "Course",
-      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+      "label": "Language support for the HSA German oral exam (Mon)",
       "props": {
-        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+        "name": "Language support for the HSA German oral exam (Mon)",
         "language": "German",
         "level": "B1",
         "time": "15:15-16:45",
@@ -2756,7 +2802,7 @@
         "start": "2027-02-15",
         "end": "2027-03-08",
         "units": 2,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 8,
@@ -2767,9 +2813,9 @@
     {
       "id": "c33",
       "type": "Course",
-      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+      "label": "Language support for the HSA German oral exam (Wed)",
       "props": {
-        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+        "name": "Language support for the HSA German oral exam (Wed)",
         "language": "German",
         "level": "B1",
         "time": "15:15-16:45",
@@ -2790,9 +2836,9 @@
     {
       "id": "c34",
       "type": "Course",
-      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+      "label": "Language support for the HSA German oral exam (Mon)",
       "props": {
-        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mo)",
+        "name": "Language support for the HSA German oral exam (Mon)",
         "language": "German",
         "level": "B1",
         "time": "15:15-16:45",
@@ -2813,9 +2859,9 @@
     {
       "id": "c35",
       "type": "Course",
-      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+      "label": "Language support for the HSA German oral exam (Wed)",
       "props": {
-        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Kommunikationsprüfung (Mi)",
+        "name": "Language support for the HSA German oral exam (Wed)",
         "language": "German",
         "level": "B1",
         "time": "15:15-16:45",
@@ -2836,9 +2882,9 @@
     {
       "id": "c36",
       "type": "Course",
-      "label": "Sprachsensible Vorbereitung auf die HSA Deutsch - Schriftliche Prüfung (Mo/Mi)",
+      "label": "Language support for the HSA German written exam (Mon/Wed)",
       "props": {
-        "name": "Sprachsensible Vorbereitung auf die HSA Deutsch - Schriftliche Prüfung (Mo/Mi)",
+        "name": "Language support for the HSA German written exam (Mon/Wed)",
         "language": "German",
         "level": "B1",
         "time": "15:15-16:45",
@@ -2860,9 +2906,9 @@
     {
       "id": "c37",
       "type": "Course",
-      "label": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+      "label": "A2 exam preparation during the break for VABO students",
       "props": {
-        "name": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+        "name": "A2 exam preparation during the break for VABO students",
         "language": "German",
         "level": "A2",
         "time": "09:00-12:30",
@@ -2883,9 +2929,9 @@
     {
       "id": "c38",
       "type": "Course",
-      "label": "Deutsch + Beruf 2027",
+      "label": "German for work 2027",
       "props": {
-        "name": "Deutsch + Beruf 2027",
+        "name": "German for work 2027",
         "language": "German",
         "level": "B1",
         "time": "08:30-12:45",
@@ -2895,7 +2941,7 @@
         "start": "2027-07-25",
         "end": "2027-08-14",
         "units": 6,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 65,
@@ -2906,9 +2952,9 @@
     {
       "id": "c39",
       "type": "Course",
-      "label": "Intensiv:Workshop Grammatik und Wortschatz B2",
+      "label": "Intensive B2 grammar and vocabulary workshop",
       "props": {
-        "name": "Intensiv:Workshop Grammatik und Wortschatz B2",
+        "name": "Intensive B2 grammar and vocabulary workshop",
         "language": "German",
         "level": "B2",
         "time": "17:15-20:30",
@@ -2922,7 +2968,7 @@
         "start": "2027-09-27",
         "end": "2027-10-08",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 50,
@@ -2945,7 +2991,7 @@
         "start": "2027-10-11",
         "end": "2028-02-16",
         "units": 4,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 72,
@@ -2956,9 +3002,9 @@
     {
       "id": "c41",
       "type": "Course",
-      "label": "Deutsch B1 für Studierende und Auszubildende",
+      "label": "German B1 for students and apprentices",
       "props": {
-        "name": "Deutsch B1 für Studierende und Auszubildende",
+        "name": "German B1 for students and apprentices",
         "language": "German",
         "level": "B1",
         "time": "17:15-20:30",
@@ -2979,9 +3025,9 @@
     {
       "id": "c42",
       "type": "Course",
-      "label": "Deutsch B2 für Studierende und Auszubildende",
+      "label": "German B2 for students and apprentices",
       "props": {
-        "name": "Deutsch B2 für Studierende und Auszubildende",
+        "name": "German B2 for students and apprentices",
         "language": "German",
         "level": "B2",
         "time": "17:15-20:30",
@@ -3002,9 +3048,9 @@
     {
       "id": "c43",
       "type": "Course",
-      "label": "Konversations- und Wortschatztraining Deutsch B2-C1 für Studierende und Auszubildende",
+      "label": "German B2–C1 conversation and vocabulary for students and apprentices",
       "props": {
-        "name": "Konversations- und Wortschatztraining Deutsch B2-C1 für Studierende und Auszubildende",
+        "name": "German B2–C1 conversation and vocabulary for students and apprentices",
         "language": "German",
         "level": "C1",
         "time": "17:15-20:30",
@@ -3025,9 +3071,9 @@
     {
       "id": "c44",
       "type": "Course",
-      "label": "German for Beginners A2 for Students (Mo/Mi)",
+      "label": "German for Beginners A2 for Students (Mon/Wed)",
       "props": {
-        "name": "German for Beginners A2 for Students (Mo/Mi)",
+        "name": "German for Beginners A2 for Students (Mon/Wed)",
         "language": "German",
         "level": "A2",
         "time": "17:15-20:30",
@@ -3049,9 +3095,9 @@
     {
       "id": "c45",
       "type": "Course",
-      "label": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "label": "German for Beginners A2 for Students (Mon/Wed) - Morning",
       "props": {
-        "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+        "name": "German for Beginners A2 for Students (Mon/Wed) - Morning",
         "language": "German",
         "level": "A2",
         "time": "09:30-12:45",
@@ -3073,9 +3119,9 @@
     {
       "id": "c46",
       "type": "Course",
-      "label": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "label": "German B1 for students and apprentices (Tue/Thu)",
       "props": {
-        "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+        "name": "German B1 for students and apprentices (Tue/Thu)",
         "language": "German",
         "level": "B1",
         "time": "17:15-20:30",
@@ -3086,7 +3132,7 @@
         "start": "2026-10-08",
         "end": "2027-02-23",
         "units": 4,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "wise-2627",
         "semesterLabel": "26W-27S",
         "ue2027": 48,
@@ -3097,9 +3143,9 @@
     {
       "id": "c47",
       "type": "Course",
-      "label": "Deutsch B1+ Intensiv für Studierende (Mo-Fr)",
+      "label": "Intensive German B1+ for students (Mon–Fri)",
       "props": {
-        "name": "Deutsch B1+ Intensiv für Studierende (Mo-Fr)",
+        "name": "Intensive German B1+ for students (Mon–Fri)",
         "language": "German",
         "level": "B1",
         "time": "13:30-16:45",
@@ -3113,7 +3159,7 @@
         "start": "2027-02-22",
         "end": "2027-03-10",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "wise-2627",
         "semesterLabel": "26W-27S",
         "ue2027": 65,
@@ -3124,9 +3170,9 @@
     {
       "id": "c48",
       "type": "Course",
-      "label": "German for Beginners A2 for Students (Mo/Mi)",
+      "label": "German for Beginners A2 for Students (Mon/Wed)",
       "props": {
-        "name": "German for Beginners A2 for Students (Mo/Mi)",
+        "name": "German for Beginners A2 for Students (Mon/Wed)",
         "language": "German",
         "level": "A2",
         "time": "17:15-20:30",
@@ -3137,7 +3183,7 @@
         "start": "2027-03-15",
         "end": "2027-07-14",
         "units": 4,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 120,
@@ -3148,9 +3194,9 @@
     {
       "id": "c49",
       "type": "Course",
-      "label": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "label": "German for Beginners A2 for Students (Mon/Wed) - Morning",
       "props": {
-        "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+        "name": "German for Beginners A2 for Students (Mon/Wed) - Morning",
         "language": "German",
         "level": "A2",
         "time": "10:00-13:15",
@@ -3172,9 +3218,9 @@
     {
       "id": "c50",
       "type": "Course",
-      "label": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "label": "German B1 for students and apprentices (Tue/Thu)",
       "props": {
-        "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+        "name": "German B1 for students and apprentices (Tue/Thu)",
         "language": "German",
         "level": "B1",
         "time": "17:15-20:30",
@@ -3196,9 +3242,9 @@
     {
       "id": "c51",
       "type": "Course",
-      "label": "Konversations- und Wortschatztraining Deutsch B2 für Studierende und Auszubildende",
+      "label": "German B2 conversation and vocabulary for students and apprentices",
       "props": {
-        "name": "Konversations- und Wortschatztraining Deutsch B2 für Studierende und Auszubildende",
+        "name": "German B2 conversation and vocabulary for students and apprentices",
         "language": "German",
         "level": "B2",
         "time": "13:30-16:45",
@@ -3219,9 +3265,9 @@
     {
       "id": "c52",
       "type": "Course",
-      "label": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+      "label": "A2 exam preparation during the break for VABO students",
       "props": {
-        "name": "A2-Ferienkurs für die Prüfungsvorbereitung für VABO SuS",
+        "name": "A2 exam preparation during the break for VABO students",
         "language": "German",
         "level": "A2",
         "time": "09:00-12:30",
@@ -3242,9 +3288,9 @@
     {
       "id": "c53",
       "type": "Course",
-      "label": "Deutsch+Beruf 2027",
+      "label": "German for work 2027",
       "props": {
-        "name": "Deutsch+Beruf 2027",
+        "name": "German for work 2027",
         "language": "German",
         "level": "B1",
         "time": "08:30-12:45",
@@ -3265,9 +3311,9 @@
     {
       "id": "c54",
       "type": "Course",
-      "label": "A1-Intensiv in den Semesterferien",
+      "label": "Intensive A1 during the semester break",
       "props": {
-        "name": "A1-Intensiv in den Semesterferien",
+        "name": "Intensive A1 during the semester break",
         "language": "German",
         "level": "A1",
         "time": "17:15-20:30",
@@ -3281,7 +3327,7 @@
         "start": "2027-09-13",
         "end": "2027-10-08",
         "units": 4,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 100,
@@ -3292,9 +3338,9 @@
     {
       "id": "c55",
       "type": "Course",
-      "label": "German for Beginners A2 for Students (Mo/Mi)",
+      "label": "German for Beginners A2 for Students (Mon/Wed)",
       "props": {
-        "name": "German for Beginners A2 for Students (Mo/Mi)",
+        "name": "German for Beginners A2 for Students (Mon/Wed)",
         "language": "German",
         "level": "A2",
         "time": "17:15-20:30",
@@ -3305,7 +3351,7 @@
         "start": "2027-10-11",
         "end": "2028-02-16",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 72,
@@ -3316,9 +3362,9 @@
     {
       "id": "c56",
       "type": "Course",
-      "label": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+      "label": "German for Beginners A2 for Students (Mon/Wed) - Morning",
       "props": {
-        "name": "German for Beginners A2 for Students (Mo/Mi) - Vormittag",
+        "name": "German for Beginners A2 for Students (Mon/Wed) - Morning",
         "language": "German",
         "level": "A2",
         "time": "10:00-13:15",
@@ -3329,7 +3375,7 @@
         "start": "2027-10-11",
         "end": "2028-02-16",
         "units": 4,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 72,
@@ -3340,9 +3386,9 @@
     {
       "id": "c57",
       "type": "Course",
-      "label": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+      "label": "German B1 for students and apprentices (Tue/Thu)",
       "props": {
-        "name": "Deutsch B1 für Studierende und Auszubildende (Di/Do)",
+        "name": "German B1 for students and apprentices (Tue/Thu)",
         "language": "German",
         "level": "B1",
         "time": "17:15-20:30",
@@ -3364,9 +3410,9 @@
     {
       "id": "c58",
       "type": "Course",
-      "label": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "label": "German B2.1 for AVdual students (Wed)",
       "props": {
-        "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+        "name": "German B2.1 for AVdual students (Wed)",
         "language": "German",
         "level": "B2",
         "time": "14:00-17:00",
@@ -3387,9 +3433,9 @@
     {
       "id": "c59",
       "type": "Course",
-      "label": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "label": "German B2 for students (Mon/Wed) - Morning",
       "props": {
-        "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+        "name": "German B2 for students (Mon/Wed) - Morning",
         "language": "German",
         "level": "B2",
         "time": "09:30-12:45",
@@ -3411,9 +3457,9 @@
     {
       "id": "c60",
       "type": "Course",
-      "label": "German for Beginners A2 for Students (Di/Do)",
+      "label": "German for Beginners A2 for Students (Tue/Thu)",
       "props": {
-        "name": "German for Beginners A2 for Students (Di/Do)",
+        "name": "German for Beginners A2 for Students (Tue/Thu)",
         "language": "German",
         "level": "A2",
         "time": "17:15-20:30",
@@ -3435,9 +3481,9 @@
     {
       "id": "c61",
       "type": "Course",
-      "label": "Einführung in das telc-Prüfungsformat B2 (Mo/Mi)",
+      "label": "Introduction to the telc B2 exam (Mon/Wed)",
       "props": {
-        "name": "Einführung in das telc-Prüfungsformat B2 (Mo/Mi)",
+        "name": "Introduction to the telc B2 exam (Mon/Wed)",
         "language": "German",
         "level": "B2",
         "time": "17:15-20:30",
@@ -3459,9 +3505,9 @@
     {
       "id": "c62",
       "type": "Course",
-      "label": "Deutsch A1 - Intensiv für Studierende (Mo und Fr)",
+      "label": "Intensive German A1 for students (Mon and Fri)",
       "props": {
-        "name": "Deutsch A1 - Intensiv für Studierende (Mo und Fr)",
+        "name": "Intensive German A1 for students (Mon and Fri)",
         "language": "German",
         "level": "A1",
         "time": "13:00-17:00",
@@ -3472,7 +3518,7 @@
         "start": "2027-02-01",
         "end": "2027-02-26",
         "units": 5,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "wise-2627",
         "semesterLabel": "26W-27S",
         "ue2027": 40,
@@ -3483,9 +3529,9 @@
     {
       "id": "c63",
       "type": "Course",
-      "label": "German for Beginners A2 for Students (Di/Do)",
+      "label": "German for Beginners A2 for Students (Tue/Thu)",
       "props": {
-        "name": "German for Beginners A2 for Students (Di/Do)",
+        "name": "German for Beginners A2 for Students (Tue/Thu)",
         "language": "German",
         "level": "A2",
         "time": "17:15-20:30",
@@ -3496,7 +3542,7 @@
         "start": "2027-03-16",
         "end": "2027-07-20",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 120,
@@ -3507,9 +3553,9 @@
     {
       "id": "c64",
       "type": "Course",
-      "label": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "label": "German B2 for students (Mon/Wed) - Morning",
       "props": {
-        "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+        "name": "German B2 for students (Mon/Wed) - Morning",
         "language": "German",
         "level": "B2",
         "time": "09:30-12:45",
@@ -3520,7 +3566,7 @@
         "start": "2027-03-15",
         "end": "2027-07-14",
         "units": 4,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 120,
@@ -3531,9 +3577,9 @@
     {
       "id": "c65",
       "type": "Course",
-      "label": "Einführung in das telc-Prüfungsformat B2 (2x4 UE und 2x5 UE)",
+      "label": "Introduction to the telc B2 exam (2 x 4 UE and 2 x 5 UE)",
       "props": {
-        "name": "Einführung in das telc-Prüfungsformat B2 (2x4 UE und 2x5 UE)",
+        "name": "Introduction to the telc B2 exam (2 x 4 UE and 2 x 5 UE)",
         "language": "German",
         "level": "B2",
         "time": "15:00-18:15",
@@ -3554,9 +3600,9 @@
     {
       "id": "c66",
       "type": "Course",
-      "label": "Deutsch B2.2 für Avdual Schülerinnen und Schüler (Mi)",
+      "label": "German B2.2 for AVdual students (Wed)",
       "props": {
-        "name": "Deutsch B2.2 für Avdual Schülerinnen und Schüler (Mi)",
+        "name": "German B2.2 for AVdual students (Wed)",
         "language": "German",
         "level": "B2",
         "time": "14:00-17:00",
@@ -3577,9 +3623,9 @@
     {
       "id": "c67",
       "type": "Course",
-      "label": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+      "label": "B1 exam preparation during the break (4 x 4 UE, including breaks)",
       "props": {
-        "name": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+        "name": "B1 exam preparation during the break (4 x 4 UE, including breaks)",
         "language": "German",
         "level": "B1",
         "time": "08:45-12:00",
@@ -3600,9 +3646,9 @@
     {
       "id": "c68",
       "type": "Course",
-      "label": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+      "label": "B1 exam preparation during the break (4 x 4 UE, including breaks)",
       "props": {
-        "name": "Vorbereitung B1 Sprachstanderhebung (Prüfungsvorbereitung/ Ferienkurs) (4x4UE) inkl. Pause",
+        "name": "B1 exam preparation during the break (4 x 4 UE, including breaks)",
         "language": "German",
         "level": "B1",
         "time": "12:45-16:00",
@@ -3623,9 +3669,9 @@
     {
       "id": "c69",
       "type": "Course",
-      "label": "Vorbereitung B1 Sprachstanderhebung (B1-Intensivkurs Prüfungsvorbereitung) (6x3 UE) inkl. Pause (Di, Do)",
+      "label": "Intensive B1 exam preparation (6 x 3 UE, including breaks) (Tue, Thu)",
       "props": {
-        "name": "Vorbereitung B1 Sprachstanderhebung (B1-Intensivkurs Prüfungsvorbereitung) (6x3 UE) inkl. Pause (Di, Do)",
+        "name": "Intensive B1 exam preparation (6 x 3 UE, including breaks) (Tue, Thu)",
         "language": "German",
         "level": "B1",
         "time": "14:00-16:30",
@@ -3647,9 +3693,9 @@
     {
       "id": "c70",
       "type": "Course",
-      "label": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+      "label": "German B2.1 for AVdual students (Wed)",
       "props": {
-        "name": "Deutsch B2.1. für Avdual Schülerinnen und Schüler (Mi)",
+        "name": "German B2.1 for AVdual students (Wed)",
         "language": "German",
         "level": "B2",
         "time": "14:00-17:00",
@@ -3659,7 +3705,7 @@
         "start": "2027-10-06",
         "end": "2028-02-02",
         "units": 4,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 40,
@@ -3670,9 +3716,9 @@
     {
       "id": "c71",
       "type": "Course",
-      "label": "German for Beginners A1 for Students (Di/Do) am Mittag",
+      "label": "German for Beginners A1 for Students (Tue/Thu) at noon",
       "props": {
-        "name": "German for Beginners A1 for Students (Di/Do) am Mittag",
+        "name": "German for Beginners A1 for Students (Tue/Thu) at noon",
         "language": "German",
         "level": "A1",
         "time": "12:30-15:45",
@@ -3683,7 +3729,7 @@
         "start": "2027-10-12",
         "end": "2028-02-17",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 72,
@@ -3694,9 +3740,9 @@
     {
       "id": "c72",
       "type": "Course",
-      "label": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+      "label": "German B2 for students (Mon/Wed) - Morning",
       "props": {
-        "name": "Deutsch B2 für Studierende (Mo/Mi) - Vormittag",
+        "name": "German B2 for students (Mon/Wed) - Morning",
         "language": "German",
         "level": "B2",
         "time": "09:30-12:45",
@@ -3707,7 +3753,7 @@
         "start": "2027-10-11",
         "end": "2028-02-16",
         "units": 4,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 72,
@@ -3718,9 +3764,9 @@
     {
       "id": "c73",
       "type": "Course",
-      "label": "German for Beginners A2 for Students (Di/Do)",
+      "label": "German for Beginners A2 for Students (Tue/Thu)",
       "props": {
-        "name": "German for Beginners A2 for Students (Di/Do)",
+        "name": "German for Beginners A2 for Students (Tue/Thu)",
         "language": "German",
         "level": "A2",
         "time": "17:15-20:30",
@@ -3742,9 +3788,9 @@
     {
       "id": "c74",
       "type": "Course",
-      "label": "Deutsch C1 für Studierende",
+      "label": "German C1 for students",
       "props": {
-        "name": "Deutsch C1 für Studierende",
+        "name": "German C1 for students",
         "language": "German",
         "level": "C1",
         "time": "14:00-17:15",
@@ -3765,9 +3811,9 @@
     {
       "id": "c75",
       "type": "Course",
-      "label": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "label": "German C1 training for internationally trained teachers",
       "props": {
-        "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+        "name": "German C1 training for internationally trained teachers",
         "language": "German",
         "level": "C1",
         "time": "09:00-13:15",
@@ -3788,9 +3834,9 @@
     {
       "id": "c76",
       "type": "Course",
-      "label": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+      "label": "Introduction to the telc C1 exam (Tue/Thu)",
       "props": {
-        "name": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+        "name": "Introduction to the telc C1 exam (Tue/Thu)",
         "language": "German",
         "level": "C1",
         "time": "17:15-20:30",
@@ -3812,9 +3858,9 @@
     {
       "id": "c77",
       "type": "Course",
-      "label": "Deutsch A1 Intensiv für Studierende (Di-Do)",
+      "label": "Intensive German A1 for students (Tue–Thu)",
       "props": {
-        "name": "Deutsch A1 Intensiv für Studierende (Di-Do)",
+        "name": "Intensive German A1 for students (Tue–Thu)",
         "language": "German",
         "level": "A1",
         "time": "13:00-17:00",
@@ -3837,9 +3883,9 @@
     {
       "id": "c78",
       "type": "Course",
-      "label": "Deutsch B2 für Studierende und Auszubildende (Di/Do)",
+      "label": "German B2 for students and apprentices (Tue/Thu)",
       "props": {
-        "name": "Deutsch B2 für Studierende und Auszubildende (Di/Do)",
+        "name": "German B2 for students and apprentices (Tue/Thu)",
         "language": "German",
         "level": "B2",
         "time": "13:45-17:00",
@@ -3850,7 +3896,7 @@
         "start": "2027-03-11",
         "end": "2027-07-15",
         "units": 4,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 120,
@@ -3861,9 +3907,9 @@
     {
       "id": "c79",
       "type": "Course",
-      "label": "Deutsch B2 für Studierende und Auszubildende (Mo/Mi)",
+      "label": "German B2 for students and apprentices (Mon/Wed)",
       "props": {
-        "name": "Deutsch B2 für Studierende und Auszubildende (Mo/Mi)",
+        "name": "German B2 for students and apprentices (Mon/Wed)",
         "language": "German",
         "level": "B2",
         "time": "17:15-20:30",
@@ -3874,7 +3920,7 @@
         "start": "2027-03-15",
         "end": "2027-07-14",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 120,
@@ -3885,9 +3931,9 @@
     {
       "id": "c80",
       "type": "Course",
-      "label": "Deutsch C1 für Studierende (Mo/Mi am Mittag)",
+      "label": "German C1 for students (Mon/Wed at noon)",
       "props": {
-        "name": "Deutsch C1 für Studierende (Mo/Mi am Mittag)",
+        "name": "German C1 for students (Mon/Wed at noon)",
         "language": "German",
         "level": "C1",
         "time": "13:15-16:30",
@@ -3898,7 +3944,7 @@
         "start": "2027-03-15",
         "end": "2027-07-14",
         "units": 4,
-        "room": "PC-Raum",
+        "room": "Computer Lab",
         "semester": "sose-27",
         "semesterLabel": "27S-27W",
         "ue2027": 120,
@@ -3909,9 +3955,9 @@
     {
       "id": "c81",
       "type": "Course",
-      "label": "telc-Workshop: Dein Weg zum Prüfungserfolg (C1) (Di)",
+      "label": "telc C1 exam preparation workshop (Tue)",
       "props": {
-        "name": "telc-Workshop: Dein Weg zum Prüfungserfolg (C1) (Di)",
+        "name": "telc C1 exam preparation workshop (Tue)",
         "language": "German",
         "level": "C1",
         "time": "11:15-14:30",
@@ -3932,9 +3978,9 @@
     {
       "id": "c82",
       "type": "Course",
-      "label": "Deutsch + Beruf 2027 (???)",
+      "label": "German for work 2027 (unconfirmed)",
       "props": {
-        "name": "Deutsch + Beruf 2027 (???)",
+        "name": "German for work 2027 (unconfirmed)",
         "language": "German",
         "level": "B1",
         "time": "17:15-20:30",
@@ -3955,9 +4001,9 @@
     {
       "id": "c83",
       "type": "Course",
-      "label": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+      "label": "German C1 training for internationally trained teachers",
       "props": {
-        "name": "C1-Deutschunterricht: Qualifizierung für zugewanderte Lehrkräfte",
+        "name": "German C1 training for internationally trained teachers",
         "language": "German",
         "level": "C1",
         "time": "09:00-13:15",
@@ -3978,9 +4024,9 @@
     {
       "id": "c84",
       "type": "Course",
-      "label": "Deutsch C1 für Studierende (Mo/Mi)",
+      "label": "German C1 for students (Mon/Wed)",
       "props": {
-        "name": "Deutsch C1 für Studierende (Mo/Mi)",
+        "name": "German C1 for students (Mon/Wed)",
         "language": "German",
         "level": "C1",
         "time": "14:00-17:15",
@@ -4002,9 +4048,9 @@
     {
       "id": "c85",
       "type": "Course",
-      "label": "telc-Workshop: Dein Weg zum Prüfungserfolg (B2) (Do)",
+      "label": "telc B2 exam preparation workshop (Thu)",
       "props": {
-        "name": "telc-Workshop: Dein Weg zum Prüfungserfolg (B2) (Do)",
+        "name": "telc B2 exam preparation workshop (Thu)",
         "language": "German",
         "level": "B2",
         "time": "13:30-16:45",
@@ -4025,9 +4071,9 @@
     {
       "id": "c86",
       "type": "Course",
-      "label": "Alumnikurs: Deutsch C1+ für zugewanderte Lehrkräfte",
+      "label": "German C1+ for internationally trained teachers, alumni course",
       "props": {
-        "name": "Alumnikurs: Deutsch C1+ für zugewanderte Lehrkräfte",
+        "name": "German C1+ for internationally trained teachers, alumni course",
         "language": "German",
         "level": "C1",
         "time": "17:15-20:30",
@@ -4037,7 +4083,7 @@
         "start": "2027-09-30",
         "end": "2028-02-03",
         "units": 4,
-        "room": "Medienraum",
+        "room": "Media Room",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 44,
@@ -4048,9 +4094,9 @@
     {
       "id": "c87",
       "type": "Course",
-      "label": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+      "label": "Introduction to the telc C1 exam (Tue/Thu)",
       "props": {
-        "name": "Einführung in das telc-Prüfungsformat C1 (Di/Do)",
+        "name": "Introduction to the telc C1 exam (Tue/Thu)",
         "language": "German",
         "level": "C1",
         "time": "17:15-20:30",
@@ -4061,7 +4107,7 @@
         "start": "2027-10-01",
         "end": "2028-02-28",
         "units": 4,
-        "room": "Aula",
+        "room": "Auditorium",
         "semester": "wise-2728",
         "semesterLabel": "27W-28S",
         "ue2027": 0,
