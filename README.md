@@ -1,32 +1,34 @@
 # Planbar
 
-**AI-assisted scheduling and substitute management for language schools.**
+**AI-assisted timetabling and substitute management for language schools**
 
-Planbar turns plain English requests and Excel workbooks into class timetables. When a teacher calls in sick, it finds qualified substitutes who can cover the same time slot. Once a substitute accepts and an administrator approves, Planbar updates both teachers’ schedules and workloads.
+Describe a class in plain English or import an Excel workbook. Planbar proposes a timetable that fits your teachers and rooms. When a teacher calls in sick, Planbar finds qualified substitutes for the same time and room. Once a substitute accepts and an administrator approves, both teachers’ schedules and workloads update.
 
 https://github.com/user-attachments/assets/1b3ef6c1-a067-4400-9d89-60d231afd48c
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    A[Course request] --> B[AI or local parser]
-    B --> D[Scheduling engine]
-    C[Excel import] --> D
-    D --> E[Admin approval]
-    E -->|Recheck conflicts| F[(SQLite)]
-    F --> G[Timetable]
+flowchart TD
+    A[Course request] --> B[Codex or local parser]
+    B --> C[Scheduling engine]
+    X[Excel import] --> C
+    E[Cover request] --> F[Eligible substitutes]
+    F --> G[Substitute accepts]
+    C -->|Schedule options| H[Admin approval]
+    G --> H
+    H -->|Recheck conflicts| I[(SQLite)]
 ```
 
-The scheduling engine checks teacher qualifications, availability, rooms and school closures. It balances annual teaching loads and rechecks conflicts before publication.
+Codex extracts course details from natural language. The demo uses a local parser. The scheduling engine checks qualifications, availability, room bookings and closures, then balances annual teaching loads. Only an administrator can publish a schedule.
 
 ## Tech stack
 
 | Layer | Technologies |
 | --- | --- |
-| Frontend | JavaScript, HTML, Tailwind CSS |
-| API and AI | Node.js, OpenAI Codex SDK (optional) |
-| Scheduling | Python, Google OR-Tools CP-SAT |
-| Data | SQLite, openpyxl, Pydantic |
+| Interface | JavaScript, HTML, Tailwind CSS |
+| API and language understanding | Node.js, OpenAI Codex SDK |
+| Constraint optimization | Python, Google OR-Tools CP-SAT |
+| Data and validation | SQLite, openpyxl, Pydantic |
 
-[Run the demo](OPERATIONS.md#run-the-demo) · [Scheduling rules](SCHEDULING.md)
+[Demo and logins](docs/quick-start.md) · [Local setup](docs/setup.md) · [Scheduling rules](docs/scheduling.md) · [Tests](docs/testing.md)

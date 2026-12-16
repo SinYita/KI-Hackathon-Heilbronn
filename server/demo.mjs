@@ -25,7 +25,7 @@ const { handleRequest } = await import('./index.mjs');
 const server = createServer(handleRequest);
 server.listen(Number(process.env.PLANBAR_DEMO_PORT ?? 8790), '127.0.0.1', () => {
   console.log('Planbar demo http://127.0.0.1:' + server.address().port);
-  console.log('Sign in with admin / demo-admin. Teacher logins are listed in README.md.');
+  console.log('Sign in with admin / demo-admin. See docs/quick-start.md for all demo logins.');
   console.log('Demo data is temporary. Press Ctrl+C to stop.');
 });
 for (const signal of ['SIGINT', 'SIGTERM']) {
