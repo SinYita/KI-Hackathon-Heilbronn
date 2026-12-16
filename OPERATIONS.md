@@ -1,6 +1,38 @@
 # Planbar operations
 
-[Back to the demo and logins](README.md#demo-logins)
+[Project overview](README.md) · [Demo logins](#demo-logins)
+
+## Run the demo
+
+Use Node.js 22 or newer and Python 3.11 or 3.12. Run these commands in a macOS or Linux terminal.
+
+```sh
+git clone https://github.com/SinYita/KI-Hackathon-Heilbronn.git
+cd KI-Hackathon-Heilbronn
+npm ci --prefix server
+python3 -m venv .venv
+.venv/bin/python -m pip install -r server/requirements-preview.txt -r server/requirements-schedule.txt
+npm run demo --prefix server
+```
+
+Open **[Planbar on port 8790](http://127.0.0.1:8790/)**. No API key, Codex sign-in or `.env` file is required. Each launch creates a temporary database. Press **Ctrl+C** and run the last command again to reset the demo.
+
+## Demo logins
+
+Use the **username** column at sign-in. These public passwords work only with the local demo command. Use sample data and keep the demo on your own computer.
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Administrator · Psyche | `admin` | `demo-admin` |
+| Class teacher · Lena Hoffmann | `t1` | `demo-t1` |
+| Substitute · Sofia Wagner | `t5` | `demo-t5` |
+| Markus Weber | `t2` | `demo-t2` |
+| Anna Schneider | `t3` | `demo-t3` |
+| Jonas Becker | `t4` | `demo-t4` |
+| Tim Fischer | `t6` | `demo-t6` |
+| Clara Meyer | `t7` | `demo-t7` |
+
+For a live presentation, use three separate browser profiles or browsers. Tabs in one profile share a login. You can also sign out and switch accounts in one window.
 
 Planbar runs locally. Administrators schedule language classes by describing a course, filling in a form or reviewing an Excel workbook. Teachers check their own timetable, set teaching hours and request changes.
 
@@ -14,7 +46,7 @@ npm start --prefix server
 
 Leave the terminal open and visit [Planbar](http://127.0.0.1:8787/). If the site is already running, use that instance. Press **Ctrl+C** in the server terminal to stop it.
 
-For an isolated walkthrough, follow the [demo instructions](README.md#run-the-demo). The demo uses its own temporary database and runs on port 8790.
+For an isolated walkthrough, follow the [demo instructions](#run-the-demo). The demo uses its own temporary database and runs on port 8790.
 
 ## First installation
 

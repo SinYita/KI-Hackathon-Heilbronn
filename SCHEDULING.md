@@ -1,6 +1,6 @@
 # Scheduling in Planbar Assistant
 
-For the public sample logins, use the [isolated demo](README.md#run-the-demo). For persistent schedules, follow the [first installation guide](OPERATIONS.md#first-installation) and configure an administrator. Run these commands from the project root.
+For the public sample logins, use the [isolated demo](OPERATIONS.md#run-the-demo). For persistent schedules, follow the [first installation guide](OPERATIONS.md#first-installation) and configure an administrator. Run these commands from the project root.
 
 ```sh
 npm ci --prefix server
